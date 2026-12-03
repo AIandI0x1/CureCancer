@@ -1,0 +1,108 @@
+name: Workstream proposal
+description: Propose one reproducible CureCancer workstream (one question, one dataset family, one PR).
+title: "[WS] "
+labels: ["workstream-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A workstream is **one question** answered by **one reproducible pipeline** landed as **one PR**.
+        Read `.github/EVIDENCE_CONTRACT.md` before filling this in: a proposal that cannot name its
+        data accession, its code path, its reproducing command and its run-log location is not ready.
+
+        Not medical advice. No patient-level data, no PII, ever.
+
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      description: One falsifiable sentence. "Does X associate with Y in Z?" — not "study X".
+      placeholder: Does MAPT expression differ by IDH status in TCGA diffuse glioma?
+    validations:
+      required: true
+
+  - type: textarea
+    id: falsifier
+    attributes:
+      label: What result would falsify the expected answer?
+      description: State it before you run anything. A proposal with no falsifier is a fishing trip.
+      placeholder: An independent cohort with HR near 1 after adjustment for 1p/19q and grade.
+    validations:
+      required: true
+
+  - type: input
+    id: accession
+    attributes:
+      label: Dataset accession(s)
+      description: >
+        Concrete accessions, not "public data". GEO GSE####, dbGaP phs######, TCGA study id,
+        DepMap release, ICGC/ARGO, SEER submission, EGA. If access is approval-gated, say so.
+      placeholder: GSE319253; cBioPortal lgg_tcga_pan_can_atlas_2018
+    validations:
+      required: true
+
+  - type: dropdown
+    id: access_model
+    attributes:
+      label: Access model
+      description: How the data is obtained. Controlled data is never committed — pointer + access route only.
+      options:
+        - Open — direct download, no approval
+        - Open — API, no approval
+        - Approval-gated (dbGaP / DACO / EGA) — pointer only
+        - Not yet confirmed — feasibility check is the first step
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method sketch
+      description: >
+        The statistical model or pipeline, named. Include the multiple-testing correction and the
+        covariates you expect to need. Thresholds fixed in code before group results are seen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: definition_of_done
+    attributes:
+      label: Definition of done
+      description: >
+        A stranger must be able to re-run it with one command. Name the command, the pinned
+        dependency file, and the run-log path that will be committed.
+      placeholder: |
+        ./run.sh re-creates results/results.json from the pinned snapshot;
+        results/run.log committed beside it; SHA256SUMS.pinned covers every input.
+    validations:
+      required: true
+
+  - type: textarea
+    id: confounders
+    attributes:
+      label: Known confounders and what this cannot show
+      description: >
+        Batch, age, purity, treatment, cell-type composition, selection effects. Naming them now is
+        cheaper than being asked at review.
+    validations:
+      required: true
+
+  - type: textarea
+    id: prior_art
+    attributes:
+      label: Prior art and replication target
+      description: Primary sources with DOIs or PMIDs. If this replicates a paper, name it and say which figure or table.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Attestations
+      options:
+        - label: This proposal commits to the four mandatory evidence fields (accession, code path, reproducing command, run-log location) defined in `.github/EVIDENCE_CONTRACT.md`.
+          required: true
+        - label: No patient-level data, no PII, and no medical advice will be produced by this workstream.
+          required: true
+        - label: This is one reviewable unit. If it grows into two questions, it will be split into two PRs.
+          required: true

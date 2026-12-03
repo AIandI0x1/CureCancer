@@ -19,9 +19,10 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 ## How to contribute
 
 - Read `CONTRIBUTING.md` for the workflow.
+- Read `.github/EVIDENCE_CONTRACT.md` for the evidence rules every PR must satisfy.
 - Read `ROADMAP.md` for where we are and what's next.
-- Open an issue to propose a workstream; open a PR to land one.
-- Every PR must link data + code + reproduction steps.
+- Open an issue to propose a workstream; open a PR to land one. Templates for both live in `.github/`.
+- Every PR must link data + code + reproduction steps + run log.
 
 ## Layout
 
@@ -29,16 +30,23 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 |---|---|
 | `ROADMAP.md` | Phases, current position, next workstreams |
 | `CONTRIBUTING.md` | How to propose and land work |
+| `.github/EVIDENCE_CONTRACT.md` | The evidence rules every PR must satisfy |
+| `.github/ISSUE_TEMPLATE/` | Workstream proposal and bug report templates |
+| `.github/PULL_REQUEST_TEMPLATE.md` | The PR evidence checklist |
 | `LANDSCAPE.md` | Ranked open datasets, publications, reproducible pipelines |
 | `LICENSE` | Terms of use (MIT) |
 
 ## Status
 
 - [x] Phase 1: public repo bootstrap (this repo exists)
-- [ ] Phase 2: repo structure + mission docs
-- [ ] Phase 3: research landscape survey
-- [ ] Phase 4: first reproducible workstream
-- [ ] Phase 5+: sustain — review, refresh, open new workstreams
+- [x] Phase 2: repo structure + mission docs — including issue templates, PR template and the evidence contract in `.github/`
+- [x] Phase 3: research landscape survey — `LANDSCAPE.md`
+- [x] Phase 4: first reproducible workstream — WS1, `workstreams/ws1-mapt-idh-glioma/`
+- [ ] Phase 5+: sustain — review, refresh, open new workstreams (ongoing; 4 workstreams merged, 1 open)
+
+Every PR must satisfy `.github/EVIDENCE_CONTRACT.md`: dataset accession, code path, reproducing
+command, and run-log location. `ROADMAP.md` records where the workstreams merged before the contract
+still fall short of it.
 
 ---
 
