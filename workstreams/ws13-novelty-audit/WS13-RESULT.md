@@ -41,13 +41,13 @@ lethal, vulnerability, depletion, ablation, required for).
 
 | Gene | Hits at exact claim | Dependency studies | Verdict |
 |---|---|---|---|
-| **DPH6** | 0 | 0 | **NOVEL** |
-| **C3orf38** | 1 | 0 (TMB risk model) | **NOVEL** |
-| DPH3 | 1 | 0 (fission yeast stress) | NOVEL |
-| CENPP | 4 | 0 (all kinetochore biology) | NOVEL |
-| DARS2 | 3 | 0 (prognostic models) | NOVEL |
-| ATP1B3 | 5 | 0 (expression/response studies) | NOVEL |
-| KNTC1 | 8 | 0 by markers, **but see below** | NOVEL (doubtful) |
+| **DPH6** | 0 | 0 | ~~NOVEL~~ **PRIOR ART AT PATHWAY LEVEL** (WS23) |
+| **C3orf38** | 1 | 0 (TMB risk model) | ~~NOVEL~~ **PRIOR ART** (WS23) |
+| DPH3 | 1 | 0 (fission yeast stress) | ~~NOVEL~~ **PRIOR ART** (WS23) |
+| CENPP | 4 | 0 (all kinetochore biology) | ~~NOVEL~~ **PRIOR ART** (WS23) |
+| DARS2 | 3 | 0 (prognostic models) | ~~NOVEL~~ **PRIOR ART** (WS23) |
+| ATP1B3 | 5 | 0 (expression/response studies) | ~~NOVEL~~ **PRIOR ART** (WS23) |
+| KNTC1 | 8 | 0 by markers, **but see below** | ~~NOVEL~~ **PRIOR ART** (WS23) |
 | **ELMO2** | 8 | **1** | **ALREADY STUDIED** |
 
 ## Two corrections to my own earlier claims
@@ -80,9 +80,34 @@ marker-based verdict alone would have shipped a wrong claim.
 | ELMO2 | **already published** | 2026 NSCLC vulnerability paper |
 | KNTC1 | **studied** | 4 knockdown papers, missed by my markers |
 
-**Two genes survive as genuinely open: DPH6 and C3orf38.** Both are also the two that ranked high
-on independent criteria (DPH6 window 0.311 with 0.2 TPM in normal blood; C3orf38 CNS-enriched
-33/82 at p=1.2e-09 and rank 20 of 18,530 for selective essentiality).
+**CORRECTION (2026-12-03, WS23): this section is withdrawn. Zero genes survive.**
+
+The paragraph that stood here claimed "two genes survive as genuinely open: DPH6 and C3orf38."
+**Both are wrong**, and the error is in this workstream's query design, not in the literature.
+
+Every query in pass 1 and pass 2 required the **gene symbol**. The papers that matter name the
+**pathway**. WS23 re-asked the same question one level up:
+
+```
+DPH6 AND (dependency OR essential OR CRISPR) AND cancer   ->  0 hits   (this workstream)
+diphthamide AND (dependency OR essential) AND cancer      -> 11 hits   (WS23)
+```
+
+**PMID 31437130**, *J Clin Invest* 2019;129(11):5005-5019, establishes CD123 expression plus an
+intact diphthamide pathway as the two determinants of tagraxofusp response, DPH1 CpG methylation as
+the resistance mechanism, azacitidine rescue, and an ADP-ribosylation assay as a candidate
+biomarker, with patient-derived xenografts and a phase 1 trial. That is the DPH6 hypothesis,
+published seven years before this repository proposed it.
+
+Re-tested at three breadths (narrow / pathway / therapy), **all seven genes this workstream called
+novel fail**: DPH6 0/11/125, DPH3 1/11/125, C3orf38 1/1/0, DARS2 3/1/9, ATP1B3 5/478/1183,
+KNTC1 8/769/67, CENPP 4/1246/165.
+
+**The final open count is zero, not two.** See `ws23/WS23-RESULT.md` and `FINDINGS.md` §2.5b.
+
+The limitation that predicted this was already written below, and was not acted on: *"Absence of a
+dependency study is not absence of dependency biology."* A caveat that does not change the verdict
+is decoration.
 
 ## Honest limitations
 

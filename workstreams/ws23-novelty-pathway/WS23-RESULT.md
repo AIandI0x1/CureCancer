@@ -1,7 +1,7 @@
 # WS23: the novelty audit was wrong, and the lead is not novel
 
 **Date:** 2026-12-03
-**Task:** G339:T035 (T11257)
+**Task:** G339:T035 (T11267)
 **Code:** `ws23_novelty_pathway.py`
 **Artifact:** `ws23_novelty_pathway.json`
 
