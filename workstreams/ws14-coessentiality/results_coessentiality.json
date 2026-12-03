@@ -1,0 +1,710 @@
+{
+  "created_at": "2026-12-03",
+  "dataset": {
+    "matrix": "DepMap Public 26Q3 Chronos gene effect",
+    "min_lines_for_correlation": 200,
+    "n_genes": 18530,
+    "n_genes_usable": 17930,
+    "n_lines": 1253
+  },
+  "honesty_limitations": [
+    "Correlation of dependency profiles is a functional hint, not a mechanism. Two genes can correlate because they are co-essential for unrelated reasons.",
+    "A gene with few dependent lines has a noisy profile; its correlations are weaker evidence.",
+    "Chronos scores carry noise, especially for lowly expressed genes.",
+    "Cell lines are not tumours; co-essentiality in lines need not hold in patients.",
+    "This does not establish what C3orf38 or DPH6 do; it only says which genes they move with.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "method": {
+    "reading": "Genes in the same complex or pathway tend to be essential in the same lines, so a high correlation is a functional hint, not proof.",
+    "similarity": "Pearson correlation of Chronos gene-effect vectors across shared non-missing lines",
+    "top_n": 25
+  },
+  "queries": {
+    "ATIC": {
+      "n_lines_used": 1253,
+      "query": "ATIC",
+      "top10_r_mean": 0.7139,
+      "top_partners": [
+        {
+          "gene": "PAICS",
+          "pearson_r": 0.8096
+        },
+        {
+          "gene": "MTHFD1",
+          "pearson_r": 0.7769
+        },
+        {
+          "gene": "GART",
+          "pearson_r": 0.7682
+        },
+        {
+          "gene": "PFAS",
+          "pearson_r": 0.744
+        },
+        {
+          "gene": "ADSL",
+          "pearson_r": 0.7433
+        },
+        {
+          "gene": "FPGS",
+          "pearson_r": 0.7065
+        },
+        {
+          "gene": "PPAT",
+          "pearson_r": 0.694
+        },
+        {
+          "gene": "SDHB",
+          "pearson_r": 0.6367
+        },
+        {
+          "gene": "PPCDC",
+          "pearson_r": 0.6348
+        },
+        {
+          "gene": "DHODH",
+          "pearson_r": 0.6246
+        },
+        {
+          "gene": "CAD",
+          "pearson_r": 0.603
+        },
+        {
+          "gene": "UMPS",
+          "pearson_r": 0.6005
+        },
+        {
+          "gene": "SDHA",
+          "pearson_r": 0.5778
+        },
+        {
+          "gene": "TFRC",
+          "pearson_r": 0.5705
+        },
+        {
+          "gene": "GMPS",
+          "pearson_r": 0.5701
+        },
+        {
+          "gene": "AHCY",
+          "pearson_r": 0.5622
+        },
+        {
+          "gene": "ADSS2",
+          "pearson_r": 0.558
+        },
+        {
+          "gene": "DHFR",
+          "pearson_r": 0.5543
+        },
+        {
+          "gene": "NAMPT",
+          "pearson_r": 0.5514
+        },
+        {
+          "gene": "DLST",
+          "pearson_r": 0.5415
+        },
+        {
+          "gene": "CTPS1",
+          "pearson_r": 0.5392
+        },
+        {
+          "gene": "RPIA",
+          "pearson_r": 0.5348
+        },
+        {
+          "gene": "RFK",
+          "pearson_r": 0.527
+        },
+        {
+          "gene": "IMPDH2",
+          "pearson_r": 0.5158
+        },
+        {
+          "gene": "TRPM7",
+          "pearson_r": 0.4861
+        }
+      ]
+    },
+    "C3orf38": {
+      "n_lines_used": 1253,
+      "query": "C3orf38",
+      "top10_r_mean": 0.2605,
+      "top_partners": [
+        {
+          "gene": "ITGAV",
+          "pearson_r": 0.2827
+        },
+        {
+          "gene": "VCL",
+          "pearson_r": 0.2782
+        },
+        {
+          "gene": "JUN",
+          "pearson_r": 0.2763
+        },
+        {
+          "gene": "WWTR1",
+          "pearson_r": 0.2614
+        },
+        {
+          "gene": "TLN1",
+          "pearson_r": 0.2613
+        },
+        {
+          "gene": "FERMT2",
+          "pearson_r": 0.2574
+        },
+        {
+          "gene": "NCKAP1",
+          "pearson_r": 0.2574
+        },
+        {
+          "gene": "ELMO2",
+          "pearson_r": 0.2512
+        },
+        {
+          "gene": "RAC1",
+          "pearson_r": 0.2401
+        },
+        {
+          "gene": "PTK2",
+          "pearson_r": 0.2388
+        },
+        {
+          "gene": "TSLIG2",
+          "pearson_r": 0.2372
+        },
+        {
+          "gene": "TEAD1",
+          "pearson_r": 0.2271
+        },
+        {
+          "gene": "LMNA",
+          "pearson_r": 0.2241
+        },
+        {
+          "gene": "MARK3",
+          "pearson_r": 0.2204
+        },
+        {
+          "gene": "SACS",
+          "pearson_r": 0.22
+        },
+        {
+          "gene": "ITGB5",
+          "pearson_r": 0.2195
+        },
+        {
+          "gene": "PPP2R5C",
+          "pearson_r": 0.2178
+        },
+        {
+          "gene": "FGFR1",
+          "pearson_r": 0.2166
+        },
+        {
+          "gene": "CTDNEP1",
+          "pearson_r": 0.2165
+        },
+        {
+          "gene": "FRRS1",
+          "pearson_r": 0.2124
+        },
+        {
+          "gene": "PKN2",
+          "pearson_r": 0.2116
+        },
+        {
+          "gene": "MSN",
+          "pearson_r": 0.2104
+        },
+        {
+          "gene": "CRK",
+          "pearson_r": 0.2103
+        },
+        {
+          "gene": "BCCIP",
+          "pearson_r": 0.2091
+        },
+        {
+          "gene": "ACTR3",
+          "pearson_r": 0.2068
+        }
+      ]
+    },
+    "DPH6": {
+      "n_lines_used": 1253,
+      "query": "DPH6",
+      "top10_r_mean": 0.3915,
+      "top_partners": [
+        {
+          "gene": "DPH1",
+          "pearson_r": 0.4637
+        },
+        {
+          "gene": "DPH2",
+          "pearson_r": 0.4457
+        },
+        {
+          "gene": "WDR4",
+          "pearson_r": 0.4389
+        },
+        {
+          "gene": "DPH5",
+          "pearson_r": 0.3785
+        },
+        {
+          "gene": "MRE11",
+          "pearson_r": 0.375
+        },
+        {
+          "gene": "SLC25A26",
+          "pearson_r": 0.3744
+        },
+        {
+          "gene": "TFB2M",
+          "pearson_r": 0.3693
+        },
+        {
+          "gene": "SSBP1",
+          "pearson_r": 0.3671
+        },
+        {
+          "gene": "DCPS",
+          "pearson_r": 0.3538
+        },
+        {
+          "gene": "HEMK2",
+          "pearson_r": 0.3486
+        },
+        {
+          "gene": "CDIN1",
+          "pearson_r": 0.3484
+        },
+        {
+          "gene": "ADAT2",
+          "pearson_r": 0.3473
+        },
+        {
+          "gene": "TRMT61A",
+          "pearson_r": 0.3418
+        },
+        {
+          "gene": "PGS1",
+          "pearson_r": 0.3347
+        },
+        {
+          "gene": "RAD50",
+          "pearson_r": 0.3297
+        },
+        {
+          "gene": "PGK1",
+          "pearson_r": 0.329
+        },
+        {
+          "gene": "SARS2",
+          "pearson_r": 0.3289
+        },
+        {
+          "gene": "NOP10",
+          "pearson_r": 0.3277
+        },
+        {
+          "gene": "GNB1L",
+          "pearson_r": 0.3275
+        },
+        {
+          "gene": "EIF5A",
+          "pearson_r": 0.3264
+        },
+        {
+          "gene": "KDM8",
+          "pearson_r": 0.3132
+        },
+        {
+          "gene": "FDXR",
+          "pearson_r": 0.3118
+        },
+        {
+          "gene": "DNAJC24",
+          "pearson_r": 0.3094
+        },
+        {
+          "gene": "DOHH",
+          "pearson_r": 0.3047
+        },
+        {
+          "gene": "RTCB",
+          "pearson_r": 0.3014
+        }
+      ]
+    },
+    "GART": {
+      "n_lines_used": 1253,
+      "query": "GART",
+      "top10_r_mean": 0.7248,
+      "top_partners": [
+        {
+          "gene": "PAICS",
+          "pearson_r": 0.8105
+        },
+        {
+          "gene": "MTHFD1",
+          "pearson_r": 0.8033
+        },
+        {
+          "gene": "PPAT",
+          "pearson_r": 0.8009
+        },
+        {
+          "gene": "ATIC",
+          "pearson_r": 0.7682
+        },
+        {
+          "gene": "PFAS",
+          "pearson_r": 0.7503
+        },
+        {
+          "gene": "ADSL",
+          "pearson_r": 0.726
+        },
+        {
+          "gene": "FPGS",
+          "pearson_r": 0.7142
+        },
+        {
+          "gene": "GMPS",
+          "pearson_r": 0.6364
+        },
+        {
+          "gene": "NAMPT",
+          "pearson_r": 0.6236
+        },
+        {
+          "gene": "DHODH",
+          "pearson_r": 0.615
+        },
+        {
+          "gene": "DHFR",
+          "pearson_r": 0.6114
+        },
+        {
+          "gene": "SDHB",
+          "pearson_r": 0.6087
+        },
+        {
+          "gene": "TFRC",
+          "pearson_r": 0.5899
+        },
+        {
+          "gene": "ADSS2",
+          "pearson_r": 0.5881
+        },
+        {
+          "gene": "CAD",
+          "pearson_r": 0.5721
+        },
+        {
+          "gene": "UMPS",
+          "pearson_r": 0.5639
+        },
+        {
+          "gene": "DLST",
+          "pearson_r": 0.5542
+        },
+        {
+          "gene": "TRPM7",
+          "pearson_r": 0.5274
+        },
+        {
+          "gene": "CTPS1",
+          "pearson_r": 0.5156
+        },
+        {
+          "gene": "IMPDH2",
+          "pearson_r": 0.5119
+        },
+        {
+          "gene": "PPCDC",
+          "pearson_r": 0.5023
+        },
+        {
+          "gene": "SDHA",
+          "pearson_r": 0.5006
+        },
+        {
+          "gene": "RFK",
+          "pearson_r": 0.4958
+        },
+        {
+          "gene": "AP2M1",
+          "pearson_r": 0.4938
+        },
+        {
+          "gene": "RPIA",
+          "pearson_r": 0.4831
+        }
+      ]
+    },
+    "NMNAT1": {
+      "n_lines_used": 1253,
+      "query": "NMNAT1",
+      "top10_r_mean": 0.4623,
+      "top_partners": [
+        {
+          "gene": "NAMPT",
+          "pearson_r": 0.5434
+        },
+        {
+          "gene": "GCLC",
+          "pearson_r": 0.507
+        },
+        {
+          "gene": "PPCDC",
+          "pearson_r": 0.4957
+        },
+        {
+          "gene": "DHODH",
+          "pearson_r": 0.4542
+        },
+        {
+          "gene": "FPGS",
+          "pearson_r": 0.4536
+        },
+        {
+          "gene": "ATP1B3",
+          "pearson_r": 0.4423
+        },
+        {
+          "gene": "RFK",
+          "pearson_r": 0.4381
+        },
+        {
+          "gene": "SH3GL1",
+          "pearson_r": 0.4319
+        },
+        {
+          "gene": "UMPS",
+          "pearson_r": 0.4315
+        },
+        {
+          "gene": "ATIC",
+          "pearson_r": 0.4254
+        },
+        {
+          "gene": "SDHB",
+          "pearson_r": 0.4239
+        },
+        {
+          "gene": "ADSL",
+          "pearson_r": 0.4153
+        },
+        {
+          "gene": "IPPK",
+          "pearson_r": 0.4095
+        },
+        {
+          "gene": "GART",
+          "pearson_r": 0.4085
+        },
+        {
+          "gene": "EBF1",
+          "pearson_r": 0.4052
+        },
+        {
+          "gene": "PAICS",
+          "pearson_r": 0.4022
+        },
+        {
+          "gene": "MTHFD1",
+          "pearson_r": 0.3952
+        },
+        {
+          "gene": "DLST",
+          "pearson_r": 0.3909
+        },
+        {
+          "gene": "SDHA",
+          "pearson_r": 0.3885
+        },
+        {
+          "gene": "ADSS2",
+          "pearson_r": 0.3858
+        },
+        {
+          "gene": "GSS",
+          "pearson_r": 0.384
+        },
+        {
+          "gene": "CAD",
+          "pearson_r": 0.3773
+        },
+        {
+          "gene": "IRF4",
+          "pearson_r": 0.3735
+        },
+        {
+          "gene": "SDHC",
+          "pearson_r": 0.3694
+        },
+        {
+          "gene": "AK2",
+          "pearson_r": 0.3658
+        }
+      ]
+    },
+    "RFK": {
+      "n_lines_used": 1253,
+      "query": "RFK",
+      "top10_r_mean": 0.5244,
+      "top_partners": [
+        {
+          "gene": "ADSL",
+          "pearson_r": 0.5527
+        },
+        {
+          "gene": "NAMPT",
+          "pearson_r": 0.5466
+        },
+        {
+          "gene": "PPCDC",
+          "pearson_r": 0.5372
+        },
+        {
+          "gene": "DHODH",
+          "pearson_r": 0.5356
+        },
+        {
+          "gene": "ATIC",
+          "pearson_r": 0.527
+        },
+        {
+          "gene": "PAICS",
+          "pearson_r": 0.5234
+        },
+        {
+          "gene": "FPGS",
+          "pearson_r": 0.5167
+        },
+        {
+          "gene": "GFPT1",
+          "pearson_r": 0.5069
+        },
+        {
+          "gene": "MTHFD1",
+          "pearson_r": 0.5022
+        },
+        {
+          "gene": "GART",
+          "pearson_r": 0.4958
+        },
+        {
+          "gene": "SDHB",
+          "pearson_r": 0.4948
+        },
+        {
+          "gene": "CAD",
+          "pearson_r": 0.4883
+        },
+        {
+          "gene": "PFAS",
+          "pearson_r": 0.4857
+        },
+        {
+          "gene": "UMPS",
+          "pearson_r": 0.4856
+        },
+        {
+          "gene": "TFRC",
+          "pearson_r": 0.4842
+        },
+        {
+          "gene": "PGM3",
+          "pearson_r": 0.4827
+        },
+        {
+          "gene": "GMPS",
+          "pearson_r": 0.477
+        },
+        {
+          "gene": "ADSS2",
+          "pearson_r": 0.4609
+        },
+        {
+          "gene": "TRPM7",
+          "pearson_r": 0.4457
+        },
+        {
+          "gene": "DLST",
+          "pearson_r": 0.4388
+        },
+        {
+          "gene": "NMNAT1",
+          "pearson_r": 0.4381
+        },
+        {
+          "gene": "PPAT",
+          "pearson_r": 0.434
+        },
+        {
+          "gene": "SDHA",
+          "pearson_r": 0.4275
+        },
+        {
+          "gene": "GCLC",
+          "pearson_r": 0.4255
+        },
+        {
+          "gene": "AHCY",
+          "pearson_r": 0.4196
+        }
+      ]
+    }
+  },
+  "validation": {
+    "all_pass": true,
+    "checks": {
+      "ATIC": {
+        "n_found": 8,
+        "passes": true,
+        "purine_pathway_partners_in_top25": [
+          "PAICS",
+          "MTHFD1",
+          "GART",
+          "PFAS",
+          "ADSL",
+          "PPAT",
+          "ADSS2",
+          "IMPDH2"
+        ]
+      },
+      "GART": {
+        "n_found": 8,
+        "passes": true,
+        "purine_pathway_partners_in_top25": [
+          "PAICS",
+          "MTHFD1",
+          "PPAT",
+          "ATIC",
+          "PFAS",
+          "ADSL",
+          "ADSS2",
+          "IMPDH2"
+        ]
+      },
+      "RFK": {
+        "flavin_nad_partners_in_top25": [
+          "NAMPT",
+          "NMNAT1"
+        ],
+        "n_found": 2,
+        "passes": true
+      }
+    },
+    "reading": "ATIC and GART are de novo purine synthesis; RFK is flavin/NAD metabolism. If the method measures co-essentiality their neighbourhoods must contain pathway partners. If not, the C3orf38 and DPH6 neighbourhoods mean nothing."
+  }
+}
