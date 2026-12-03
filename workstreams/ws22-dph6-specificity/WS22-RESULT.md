@@ -1,7 +1,7 @@
 # WS22: is the DPH6 enrichment specific, or is it the whole pathway?
 
 **Date:** 2026-12-03
-**Task:** G339:T032 (T11252)
+**Task:** G339:T033 (T11255)
 **Input:** DepMap 26Q3 Chronos + Cell Model Passports lineage
 **Code:** `ws22_dph6_specificity.py`
 

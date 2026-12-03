@@ -1,7 +1,7 @@
 # WS9: selective cancer dependencies from DepMap 26Q3
 
 **Date:** 2026-12-03
-**Task:** G339 (new workstream WS9)
+**Task:** G339:T019 (T11228)
 **Dataset:** DepMap Public 26Q3, Chronos gene effect — **1,253 cell lines × 18,530 genes**
 **Source:** figshare article 35199892, `gene_effect.csv`, 447,458,513 bytes, MD5 `dee72cb9293643bba795cab2c3354ef2` (matches figshare's published hash), SHA256 `bcdcd3c13574313e80e8875444ccbe4c5f52babe4ed9eafa99ee98c7231b2599`
 **Code:** `ws9_selective_dependencies.py`, `ws9_validation.py`

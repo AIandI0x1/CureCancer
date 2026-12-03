@@ -1,7 +1,7 @@
 # WS19: reproducibility audit — do the workstreams actually run?
 
 **Date:** 2026-12-03
-**Task:** G339:T014 (T11214), the REPRO task opened on turn one and never closed
+**Task:** G339:T029 (T11248)
 **Code:** `ws19_repro_audit.py`
 
 **Not medical advice. No clinical implication.**
