@@ -295,6 +295,14 @@ byte-identical.
 
 ## Part 3 — What remains open
 
+**The next step is wet lab, and the protocol is written.** `PROTOCOL-DPH6-tagraxofusp.md` states the
+prediction before the data: DPH6-dependent lines should be *more* sensitive to tagraxofusp than
+CD123-positive but pathway-independent lines, at matched receptor density. It lists the 15 both-gate
+lines, a discriminating control arm drawn from the 113 CD123-only lines, a DPH1/azacitidine rescue as
+mechanistic confirmation, and the three results that would close the DPH6 thread. This repository
+cannot run it.
+
+
 | Item | Status |
 |---|---|
 | DPH6 mechanism | **Unvalidated.** Co-essentiality points at diphthamide; no functional assay done. |

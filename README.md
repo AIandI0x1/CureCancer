@@ -34,6 +34,7 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 | `.github/ISSUE_TEMPLATE/` | Workstream proposal and bug report templates |
 | `.github/PULL_REQUEST_TEMPLATE.md` | The PR evidence checklist |
 | **`FINDINGS.md`** | **What has been established, refuted, and left open — read this first** |
+| **`PROTOCOL-DPH6-tagraxofusp.md`** | **The wet-lab test of the one surviving lead — prediction stated before the data** |
 | `LANDSCAPE.md` | Ranked open datasets, publications, reproducible pipelines |
 | `LICENSE` | Terms of use (MIT) |
 

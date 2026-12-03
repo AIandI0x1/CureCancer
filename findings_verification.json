@@ -172,8 +172,8 @@
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 18339,
-  "document_sha256": "229014bab551a6168e22b22477ef8492ce87dcaa99ddfae78d88af14c18d80cd",
+  "document_bytes": 18854,
+  "document_sha256": "634fb3c389080dde874c485bc9662f65437e0b372f1c9017a278495d65198691",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
   "n_checks": 33,
   "n_passed": 33
