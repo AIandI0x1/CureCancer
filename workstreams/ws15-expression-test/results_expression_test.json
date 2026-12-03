@@ -1,0 +1,83 @@
+{
+  "c3orf38_vs_module": {
+    "ACTN1": {
+      "partial_r_given_global": -0.20093370513442171,
+      "raw_r": -0.18852845522908793
+    },
+    "FERMT2": {
+      "partial_r_given_global": -0.10890331814059048,
+      "raw_r": -0.09225832988605268
+    },
+    "ITGAV": {
+      "partial_r_given_global": -0.2482675252706931,
+      "raw_r": -0.2273332075053418
+    },
+    "ITGB5": {
+      "partial_r_given_global": -0.2109505784495113,
+      "raw_r": -0.20196236240468196
+    },
+    "NCKAP1": {
+      "partial_r_given_global": -0.31634471743533304,
+      "raw_r": -0.29767479762905236
+    },
+    "PTK2": {
+      "partial_r_given_global": -0.2640869061821028,
+      "raw_r": -0.25562599705279787
+    },
+    "PXN": {
+      "partial_r_given_global": -0.13506119116762855,
+      "raw_r": -0.1318443277540008
+    },
+    "RAC1": {
+      "partial_r_given_global": -0.24982266458887564,
+      "raw_r": -0.23588976761251423
+    },
+    "TLN1": {
+      "partial_r_given_global": 0.11929961075061152,
+      "raw_r": 0.13095645748947476
+    },
+    "VCL": {
+      "partial_r_given_global": -0.05310713163922098,
+      "raw_r": -0.03857562215425498
+    },
+    "ZYX": {
+      "partial_r_given_global": 0.0008748578422249644,
+      "raw_r": 0.006625398781828345
+    }
+  },
+  "controls": {
+    "C3orf38~GAPDH (unrelated control)": 0.008805305084165166,
+    "GAPDH~ACTB (housekeeping pair)": 0.28596473198092537,
+    "ITGAV~ITGB5 (same module)": 0.6910439451860072,
+    "VCL~TLN1 (same module)": 0.281096378548542
+  },
+  "created_at": "2026-12-03",
+  "dataset": {
+    "dependency_matrix_used": "none - this is an independent data type",
+    "expression": "GSE36133 CCLE, Affymetrix U133Plus2, series matrix",
+    "n_samples": 917,
+    "platform": "GPL15308"
+  },
+  "honesty_limitations": [
+    "GSE36133 is the 2012 CCLE array set; DepMap 26Q3 is a different vintage and a different assay, so the two are not a matched pair.",
+    "Expression correlation measures co-regulation, not physical interaction or co-essentiality.",
+    "A gene can be co-essential without being co-expressed, so a null result here weakens but does not refute the WS14 hypothesis.",
+    "Affymetrix probe mapping is one probe per gene here; alternative probes could shift individual values.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "method": {
+    "falsifiable": "if C3orf38 does not co-vary with the module, the WS14 co-essentiality hypothesis is not supported by expression",
+    "test": "Pearson correlation of C3orf38 expression against focal-adhesion module members across cell lines"
+  },
+  "summary": {
+    "global_gradient_correction": "focal-adhesion genes load negatively on the global expression mean (ITGAV -0.235, VCL -0.226, RAC1 -0.171) while C3orf38 barely does (-0.058), so the raw correlation is confounded; the partial correlation removes that.",
+    "mean_partial_r": -0.15157302449232188,
+    "mean_raw_r": -0.13928281917786198,
+    "median_partial_r": -0.20093370513442171,
+    "n_module_partners_tested": 11,
+    "n_positive_partial": 2,
+    "passes_module_expectation": false
+  }
+}
