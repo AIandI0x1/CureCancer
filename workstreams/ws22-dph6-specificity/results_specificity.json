@@ -1,0 +1,92 @@
+{
+  "adjusted_for_pathway_mean": {
+    "coef": -0.16077736623874142,
+    "fraction_of_effect_retained": 0.9004463804109514,
+    "p": 8.717341511626032e-12,
+    "pathway_mean_coef": 0.7919597428135939,
+    "se": 0.02355286882753438,
+    "t": -6.826232821828708
+  },
+  "created_at": "2026-12-03",
+  "dataset": {
+    "genes": [
+      "DPH1",
+      "DPH2",
+      "DPH3",
+      "DPH5",
+      "DPH6",
+      "DPH7"
+    ],
+    "lineage": "Cell Model Passports",
+    "matrix": "DepMap Public 26Q3 Chronos gene effect",
+    "n_haematopoietic": 123,
+    "n_lines": 1035
+  },
+  "dph6_correlation_with_pathway": {
+    "DPH1": 0.46866875134750435,
+    "DPH2": 0.43397475040931943,
+    "DPH3": 0.17745958066295014,
+    "DPH5": 0.36924260137475123,
+    "DPH7": 0.06583766118506437
+  },
+  "honesty_limitations": [
+    "Adjusting for the pathway mean is a crude control; the members are not independent measurements.",
+    "Correlation between pathway members can arise from shared lineage effects rather than shared mechanism.",
+    "A pathway-level finding is still consistent with the tagraxofusp mechanism; it is simply a broader claim than a gene-level one.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "per_gene_haem_effect": {
+    "DPH1": {
+      "diff": -0.04297208488416426,
+      "mean_haem": -0.2936747580801065,
+      "mean_other": -0.25070267319594225,
+      "p": 0.07937609415361889,
+      "t": -1.7543176438813557
+    },
+    "DPH2": {
+      "diff": -0.05546140317561482,
+      "mean_haem": -0.25268393872442035,
+      "mean_other": -0.19722253554880553,
+      "p": 0.01662693156177697,
+      "t": -2.3948551673161167
+    },
+    "DPH3": {
+      "diff": 0.06496919876310248,
+      "mean_haem": -0.7337208416818565,
+      "mean_other": -0.798690040444959,
+      "p": 0.02061350118051992,
+      "t": 2.3149896009739535
+    },
+    "DPH5": {
+      "diff": -0.07569914486886178,
+      "mean_haem": -0.11879406293547581,
+      "mean_other": -0.04309491806661402,
+      "p": 0.0021235482880003114,
+      "t": -3.072386140180135
+    },
+    "DPH6": {
+      "diff": -0.1785529596613677,
+      "mean_haem": -0.3823725757785967,
+      "mean_other": -0.20381961611722899,
+      "p": 5.580894176721783e-09,
+      "t": -5.828855079869585
+    },
+    "DPH7": {
+      "diff": -0.0030619256707763547,
+      "mean_haem": 0.01789827536004373,
+      "mean_other": 0.020960201030820084,
+      "p": 0.8563780937304976,
+      "t": -0.18098660030774485
+    }
+  },
+  "unadjusted_haem_effect": {
+    "coef": -0.178552959661368,
+    "p": 2.010260562949454e-11,
+    "se": 0.026628726379271488,
+    "t": -6.70527599098237
+  },
+  "verdict": "DPH6-SPECIFIC: the haematopoietic enrichment survives adjusting for the rest of the diphthamide pathway, so DPH6 carries signal beyond its neighbours",
+  "why_this_matters": "WS16 reported DPH6 at 2.37x but DPH5 (1.59x) and DPH2 (1.50x) are also nominally enriched. If the whole pathway moves together, the finding is about diphthamide, not about DPH6. This separates the two readings."
+}
