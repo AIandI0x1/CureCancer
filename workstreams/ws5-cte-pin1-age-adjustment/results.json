@@ -1,0 +1,203 @@
+{
+  "age_confounding": {
+    "corr_stage_age": 0.6055576454999473,
+    "corr_stage_rin": -0.14766147731159887,
+    "mean_age_by_stage": {
+      "CTE_mild": 52.84615384615385,
+      "CTE_severe": 74.69811320754717,
+      "RHI": 49.1
+    },
+    "r2_stage_on_age_rin": 0.3668000095910279,
+    "vif_stage": 1.5792798723103558
+  },
+  "assay": "bulk RNA-seq, HTSeq counts",
+  "covariate_cascade": [
+    {
+      "covariates": [
+        "intercept",
+        "stage"
+      ],
+      "dof": 74,
+      "frac_genes_p_lt_0.05": 0.40179307002665376,
+      "model": "stage only",
+      "n_genes_q_lt_0.05": 5026,
+      "pin1_beta_stage": -0.5249181252921745,
+      "pin1_p": 0.000312390564841003,
+      "pin1_q_bh": 0.00810184078420053,
+      "pin1_se": 0.14561633967653143
+    },
+    {
+      "covariates": [
+        "intercept",
+        "stage",
+        "age"
+      ],
+      "dof": 73,
+      "frac_genes_p_lt_0.05": 0.1130603343833293,
+      "model": "stage + age",
+      "n_genes_q_lt_0.05": 1,
+      "pin1_beta_stage": -0.18974772107967577,
+      "pin1_p": 0.27123928825650157,
+      "pin1_q_bh": 0.7106428025867076,
+      "pin1_se": 0.17246451864171236
+    },
+    {
+      "covariates": [
+        "intercept",
+        "stage",
+        "rin"
+      ],
+      "dof": 73,
+      "frac_genes_p_lt_0.05": 0.3468378967773201,
+      "model": "stage + rin",
+      "n_genes_q_lt_0.05": 3257,
+      "pin1_beta_stage": -0.46577122932005033,
+      "pin1_p": 0.0009259305357695036,
+      "pin1_q_bh": 0.01702903440784644,
+      "pin1_se": 0.14062647288295294
+    },
+    {
+      "covariates": [
+        "intercept",
+        "stage",
+        "batch_B2",
+        "batch_B3",
+        "batch_B4"
+      ],
+      "dof": 71,
+      "frac_genes_p_lt_0.05": 0.3795977707778047,
+      "model": "stage + batch",
+      "n_genes_q_lt_0.05": 4027,
+      "pin1_beta_stage": -0.5071231711279871,
+      "pin1_p": 0.0006200227295315441,
+      "pin1_q_bh": 0.01383153407987396,
+      "pin1_se": 0.14816462020904106
+    },
+    {
+      "covariates": [
+        "intercept",
+        "stage",
+        "age",
+        "rin"
+      ],
+      "dof": 72,
+      "frac_genes_p_lt_0.05": 0.13869638962927067,
+      "model": "stage + age + rin",
+      "n_genes_q_lt_0.05": 15,
+      "pin1_beta_stage": -0.19461227891608293,
+      "pin1_p": 0.24548482763302992,
+      "pin1_q_bh": 0.6329032550395016,
+      "pin1_se": 0.16756894300422587
+    },
+    {
+      "covariates": [
+        "intercept",
+        "stage",
+        "age",
+        "rin",
+        "batch_B2",
+        "batch_B3",
+        "batch_B4"
+      ],
+      "dof": 69,
+      "frac_genes_p_lt_0.05": 0.13525563363217835,
+      "model": "stage + age + rin + batch",
+      "n_genes_q_lt_0.05": 0,
+      "pin1_beta_stage": -0.18876871052611155,
+      "pin1_p": 0.2687573882447901,
+      "pin1_q_bh": 0.6538326699400193,
+      "pin1_se": 0.17068795956387736
+    }
+  ],
+  "dataset": "GSE157330",
+  "genome_wide_context_full_model": {
+    "frac_genes_beta_negative": 0.5218803004603828,
+    "frac_genes_p_lt_0.05": 0.13525563363217835,
+    "median_beta_all_genes": -0.007089372136698292,
+    "n_genes_beta_negative": 10769,
+    "n_genes_q_lt_0.05": 0
+  },
+  "honesty_limitations": [
+    "GSE157330 has NO healthy control group: RHI donors are the lowest stage, not controls.",
+    "A significant negative stage trend would be consistent with, not identical to, the WS3/WS4 CTE-vs-control PIN1 decrease.",
+    "Stage is confounded with AT8 tau burden by construction; the trend cannot separate severity from exposure.",
+    "Bulk tissue: cell-composition shifts between stages can move a gene without any per-cell change.",
+    "Age and stage are correlated (r=0.61); the age-adjusted estimate is the defensible one, and it is null here."
+  ],
+  "n_by_stage": {
+    "CTE_mild(1)": 13,
+    "CTE_severe(2)": 53,
+    "RHI(0)": 10
+  },
+  "n_genes_tested": 20635,
+  "n_samples": 76,
+  "normalisation": "median-ratio size factors, then log2(CPM+1)",
+  "pin1_full_model": {
+    "beta_stage": -0.18876871052611155,
+    "by_stage": {
+      "CTE_mild": {
+        "mean_age": 52.84615384615385,
+        "mean_log2cpm": 7.7908951308134515,
+        "median_log2cpm": 7.869428410699644,
+        "n": 13
+      },
+      "CTE_severe": {
+        "mean_age": 74.69811320754717,
+        "mean_log2cpm": 6.561871509795309,
+        "median_log2cpm": 6.432453676973118,
+        "n": 53
+      },
+      "RHI": {
+        "mean_age": 49.1,
+        "mean_log2cpm": 7.280955682975628,
+        "median_log2cpm": 7.399172831447165,
+        "n": 10
+      }
+    },
+    "ci95": [
+      -0.5233171112713112,
+      0.1457796902190881
+    ],
+    "covariate_coefficients": {
+      "age": -0.019285606514779667,
+      "batch_B2": -0.255486144510839,
+      "batch_B3": -0.10666360752636116,
+      "batch_B4": 0.021966132932011894,
+      "intercept": 7.491174394914287,
+      "rin": 0.16756991676963615,
+      "stage": -0.18876871052611155
+    },
+    "covariates": [
+      "intercept",
+      "stage",
+      "age",
+      "rin",
+      "batch_B2",
+      "batch_B3",
+      "batch_B4"
+    ],
+    "dof": 69,
+    "gene_id": "ENSG00000127445.14",
+    "model": "stage + age + rin + batch",
+    "n_permutations": 10000,
+    "p": 0.2687573882447901,
+    "percentile_abs_beta": 15.619093772716258,
+    "percentile_beta_most_negative_first": 7.477586624666828,
+    "permutation_p": 0.1795,
+    "q_bh": 0.6538326699400193,
+    "se": 0.17068795956387736,
+    "t": -1.1059286841815443
+  },
+  "pmid": "36895005",
+  "stage_coding": {
+    "CTE_mild": 1,
+    "CTE_severe": 2,
+    "RHI": 0
+  },
+  "tissue": "prefrontal cortex (BA9)",
+  "upstream_adjustment_audit": {
+    "consequence": "The WS3/WS4 CTE-vs-control PIN1 decrease was not adjusted for age. In this cohort age differs by ~25 years between the lowest and highest stage, so an unadjusted PIN1 decrease is not separable from an age effect without the covariate model reported here.",
+    "ws3_test_h2_py_adjustment": "adjusted for neuronal-marker score only (composition), not age",
+    "ws4_analyze_py_age_handling": "none found (grep for age|covar|adjust|confound|rin|batch returns zero matches in workstreams/ws4-pin1-single-nucleus/analyze.py)"
+  }
+}
