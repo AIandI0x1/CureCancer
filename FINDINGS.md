@@ -29,6 +29,7 @@ Be precise about what DPH6 has and has not survived:
 |---|---|
 | Selective dependency ranking (WS9) | **failed** — its top-60 position does not replicate (rank 67/87 in split halves, WS21) |
 | Lineage enrichment (WS16) | **passed** — 2.37×, 95% CI [1.70, 3.13], 2000/2000 resamples |
+| Gene-specificity (WS22) | **passed** — 90% of the effect survives controlling for the other five DPH genes |
 | Therapeutic window (WS11) | passed — 0.2 TPM in normal blood |
 | Co-essentiality (WS14) | passed — recovers its own diphthamide complex blind |
 | Novelty (WS13) | passed — zero published dependency studies |
@@ -200,6 +201,7 @@ distinct.
 | Property | Value | Source |
 |---|---|---|
 | Lineage enrichment | Haematopoietic, **2.37×**, 95% CI **[1.70, 3.13]**, p=5.6e-09 | WS16, bootstrapped in WS21 |
+| Gene-specificity | **90% survives** controlling for the other five DPH genes (−0.1786 → −0.1608, p=8.7e-12) | WS22 |
 | Normal-tissue expression | **0.2 TPM** in whole blood | WS11 |
 | Therapeutic window | 0.311 | WS11 |
 | Co-essentiality | DPH1 0.464, DPH2 0.446, DPH5 0.379 — its own complex | WS14 |
@@ -229,6 +231,13 @@ from dependency data, with no knowledge of the paper.
 (SL-401), an IL-3/diphtheria-toxin fusion approved for BPDCN. Published resistance runs through this
 pathway — DPH1 silenced by CpG methylation, reversed by azacitidine (*J Clin Invest* 2019, PMID
 31437130). DPH6 sits inside that pathway.
+
+**Is it DPH6, or just the pathway?** WS16's per-gene table also showed DPH5 at 1.59× and DPH2 at
+1.50×, so the enrichment could have been the whole diphthamide pathway trending up rather than DPH6
+specifically. WS22 tested it: adjusting for the mean of the other five DPH genes, **90% of DPH6's
+effect survives** (−0.1786 → −0.1608, p=8.7e-12), and DPH6's effect is **2.4× larger than DPH5's**,
+the next strongest. DPH3 runs the opposite direction (+0.0650) because it is pan-essential. So the
+finding is gene-level, not pathway-level.
 
 **What is NOT claimed:** that DPH6 is a drug target. Dependency on the pathway is what makes the
 *toxin* work, not DPH6 a molecule to inhibit. And WS17 tested the sensitivity inference and it
@@ -341,6 +350,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS19 | do the workstreams actually reproduce? | **4 of 4 reproduce**, 3 byte-identically |
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 | WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
+| WS22 | is the DPH6 enrichment gene-specific or pathway-level? | **gene-specific** — 90% survives pathway control |
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.

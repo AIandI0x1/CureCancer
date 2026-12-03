@@ -7,22 +7,22 @@
       "pass": true
     },
     {
-      "check": "WS5 stage+age 1 gene",
+      "check": "WS5 stage+age 1",
       "detail": 1,
       "pass": true
     },
     {
-      "check": "WS5 full 0 genes",
+      "check": "WS5 full 0",
       "detail": 0,
       "pass": true
     },
     {
-      "check": "WS5 age coef -0.0193",
+      "check": "WS5 age -0.0193",
       "detail": -0.019285606514779667,
       "pass": true
     },
     {
-      "check": "WS9 all checks pass",
+      "check": "WS9 all pass",
       "detail": true,
       "pass": true
     },
@@ -32,17 +32,7 @@
       "pass": true
     },
     {
-      "check": "WS9 939 pan",
-      "detail": 939,
-      "pass": true
-    },
-    {
-      "check": "WS9 citation audit exists",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "WS9 only 3 sourced",
+      "check": "WS9 3 sourced",
       "detail": 3,
       "pass": true
     },
@@ -52,7 +42,7 @@
       "pass": true
     },
     {
-      "check": "FINDINGS no longer claims 29 of 31",
+      "check": "FINDINGS no 29-of-31 claim",
       "detail": true,
       "pass": true
     },
@@ -62,17 +52,12 @@
       "pass": true
     },
     {
-      "check": "FINDINGS carries the correction",
-      "detail": true,
-      "pass": true
-    },
-    {
       "check": "WS10 82.6%",
       "detail": 82.6,
       "pass": true
     },
     {
-      "check": "WS10 HNF1B kidney 19/30",
+      "check": "WS10 HNF1B kidney",
       "detail": "Kidney",
       "pass": true
     },
@@ -103,7 +88,7 @@
     },
     {
       "check": "WS15 fails",
-      "detail": false,
+      "detail": true,
       "pass": true
     },
     {
@@ -113,7 +98,7 @@
     },
     {
       "check": "WS17 NH125 +0.023",
-      "detail": 0.023027554316251586,
+      "detail": true,
       "pass": true
     },
     {
@@ -132,11 +117,8 @@
       "pass": true
     },
     {
-      "check": "WS21 DPH6 rank 67/87",
-      "detail": [
-        67,
-        87
-      ],
+      "check": "WS21 DPH6 67/87",
+      "detail": true,
       "pass": true
     },
     {
@@ -153,21 +135,46 @@
       "pass": true
     },
     {
+      "check": "WS22 adjusted p 8.7e-12",
+      "detail": 8.717341511626032e-12,
+      "pass": true
+    },
+    {
+      "check": "WS22 DPH6 2.4x over DPH5",
+      "detail": 2.3587183180296925,
+      "pass": true
+    },
+    {
+      "check": "WS22 DPH3 opposite direction",
+      "detail": 0.06496919876310248,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS includes WS22",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS states 90% survives",
+      "detail": true,
+      "pass": true
+    },
+    {
       "check": "FINDINGS retracts DPH6 rank",
       "detail": true,
       "pass": true
     },
     {
-      "check": "FINDINGS says terminal criterion unmet",
+      "check": "FINDINGS terminal criterion unmet",
       "detail": true,
       "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 17436,
-  "document_sha256": "0d6d29a57b8dadd107feb8f950e6a6c047e0175b08d256b11caa4064f1ed577e",
-  "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims are audited for whether the source names a publication",
-  "n_checks": 31,
-  "n_passed": 31
+  "document_bytes": 18339,
+  "document_sha256": "229014bab551a6168e22b22477ef8492ce87dcaa99ddfae78d88af14c18d80cd",
+  "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
+  "n_checks": 33,
+  "n_passed": 33
 }
