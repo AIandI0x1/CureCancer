@@ -87,16 +87,26 @@ Synapse search. The diff is `searched_at_utc` (2026-11-27 → 2026-12-03) and re
 time)"*. A time-varying search log is not a reproducibility failure; the analysis downstream of it
 is byte-identical.
 
-### ws4-pin1-single-nucleus
+### ws4-pin1-single-nucleus: RUNS, byte-identical output
 
-Requires ~25 GB scratch, ~15 GB RAM and about an hour (6 GB download, 20 GB unpacked). Launched in
-the background on a host with 659 GB free. Result recorded below when it completes.
+Requires ~25 GB scratch, ~15 GB RAM and about an hour (6 GB download, 20 GB unpacked). Ran to
+completion on a host with 659 GB free: **exit 0 after ~22 GB of data.**
+
+`git diff` on `results/results.json`: **empty — byte-identical.** The only file that differs is
+`results/run.log`, by a single comment line recording which run produced it.
 
 ## What this establishes
 
-**The workstreams are reproducible once their pinned dependencies are installed.** Three of three
-testable so far reproduce their committed numbers, two of them byte-identically. The blocker is
-installable, pinned, and documented — not a broken pipeline.
+**All four workstreams run to completion and reproduce their committed results.**
+
+| Workstream | Exit | Reproduction |
+|---|---|---|
+| ws1-mapt-idh-glioma | 0 | numerically exact (hr 0.83/0.95, n 615/198) |
+| ws2-pin1-depmap | 0 | **byte-identical** (empty git diff) |
+| ws3-cte-expression-search | 0 | **byte-identical** analysis (h2_results.json) |
+| ws4-pin1-single-nucleus | 0 | **byte-identical** (empty git diff on results.json) |
+
+The blocker is installable, pinned, and documented — not a broken pipeline.
 
 **What it does not establish:** that a stranger with no setup can run them. They cannot. The repo
 needs a one-line setup step in each README (`python3 -m venv .venv && pip install -r
@@ -107,7 +117,7 @@ audit names it rather than papering over it.
 
 1. This measures importability and end-to-end execution, not numerical correctness against an
    independent implementation.
-2. ws4 had not completed when this was written; its status is recorded separately.
+2. ws4 completed after the first draft; its result is included above.
 3. Network-dependent workstreams can fail at fetch time for reasons this audit cannot see.
 4. Running in a venv on this host is not the same as running on a fresh machine with a different
    OS, Python build, or BLAS.
