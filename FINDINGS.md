@@ -18,10 +18,11 @@ in `workstreams/`. Nothing here is a summary of intent; it is a summary of resul
 
 ## The one-paragraph version
 
-Twenty-one workstreams ran against public data. **Two hypotheses were tested and refuted** (PIN1 in
-CTE; C3orf38 in integrin signalling). **One lead survived most filters and one of them it failed**:
-**DPH6**, a haematopoietic-enriched selective dependency in the diphthamide pathway — the same
-pathway an FDA-approved drug's payload requires.
+Twenty-three workstreams ran against public data. **Two hypotheses were tested and refuted** (PIN1 in
+CTE; C3orf38 in integrin signalling). **No lead survived.** The one candidate that came closest,
+**DPH6**, is a haematopoietic-enriched selective dependency in the diphthamide pathway — the same
+pathway an FDA-approved drug's payload requires — and it failed two of seven filters, including the
+one that matters most: it is not novel.
 
 Be precise about what DPH6 has and has not survived:
 
@@ -38,6 +39,12 @@ Be precise about what DPH6 has and has not survived:
 
 Everything else in the candidate list is either already published work or a validation that the
 methods recover known biology.
+
+**The bottom line, stated without softening:** this repository has not produced a novel cancer
+target. It produced a reproducible pipeline, six refuted or retracted claims, and a set of
+measurements that agree with work published elsewhere. The DPH6 hypothesis in particular was
+published in *J Clin Invest* in 2019 and carried into a phase 1 trial (PMID 31437130). What is
+genuinely new here is the audit trail, not the biology.
 
 ---
 

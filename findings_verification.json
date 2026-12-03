@@ -188,13 +188,28 @@
       "check": "FINDINGS includes WS23",
       "detail": true,
       "pass": true
+    },
+    {
+      "check": "FINDINGS says no lead survived",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS says 23 workstreams",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS states no novel target produced",
+      "detail": true,
+      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 21410,
-  "document_sha256": "6ad8046c568d7d1d588366a2ce216797622abbfdd3abe5abe4f64991d572018f",
+  "document_bytes": 21936,
+  "document_sha256": "9eaf1624db3568de9700cfcf7e5d018d48de66e4cf5c6f7f0c1cfa5f2ea3e029",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
-  "n_checks": 37,
-  "n_passed": 37
+  "n_checks": 40,
+  "n_passed": 40
 }
