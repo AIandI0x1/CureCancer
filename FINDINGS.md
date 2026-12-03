@@ -7,6 +7,13 @@ in `workstreams/`. Nothing here is a summary of intent; it is a summary of resul
 
 **Not medical advice. No clinical implication. No drug, no therapy, no treatment recommendation.**
 
+> **The terminal criterion is unmet and unapproached.** This repository completes only when cancer
+> is actually cured, confirmed by peer-reviewed clinical evidence that curative therapy exists and
+> is deployed. Nothing below moves that. No workstream, candidate, or metric in this document is a
+> cure, a treatment, or progress toward one in any measurable clinical sense. What follows is
+> research infrastructure: reproducible analyses of public data, several of which close
+> hypotheses rather than open them.
+
 ---
 
 ## The one-paragraph version
