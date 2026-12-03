@@ -1,0 +1,155 @@
+{
+  "checked_at": "2026-12-03T21:31:09Z",
+  "dead_urls": [
+    "https://usegalaxy.org/"
+  ],
+  "document": "LANDSCAPE.md",
+  "honest_limitation": "A LIVE verdict means the URL returned 2xx/3xx, not that the content still supports the claim LANDSCAPE.md makes about it. Version checks confirm the release string appears at the source, not that the document's description of that release is accurate.",
+  "n_dead": 1,
+  "n_live": 14,
+  "n_unverified": 3,
+  "n_urls": 18,
+  "results": [
+    {
+      "reason": "requires a free API key; an unauthenticated GET returns 401 by design",
+      "status": 200,
+      "url": "https://api.seer.cancer.gov/",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://cancer.usegalaxy.org/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "DACO login wall; the landing page may render client-side",
+      "status": 200,
+      "url": "https://daco.icgc-argo.org/",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://depmap.org/portal/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://docs.cbioportal.org/web-api-and-clients/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://docs.gdc.cancer.gov/API/Users_Guide/Search_and_Retrieval/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://github.com/cBioPortal/cbioportal/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://github.com/icgc-argo",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://nf-co.re/oncoanalyser/latest/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://nf-co.re/sarek/latest/docs/usage/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "SPA; the HTML shell loads but data endpoints need auth",
+      "status": 200,
+      "url": "https://platform.icgc-argo.org/",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://portal.gdc.cancer.gov/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://seer.cancer.gov/data-software/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://seer.cancer.gov/data-software/documentation/seerstat/nov2025/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "HTTP 502",
+      "status": 502,
+      "url": "https://usegalaxy.org/",
+      "verdict": "DEAD"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://www.bioconductor.org/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://www.cbioportal.org/",
+      "verdict": "LIVE"
+    },
+    {
+      "reason": "",
+      "status": 200,
+      "url": "https://www.icgc-argo.org/news/42/release-14",
+      "verdict": "LIVE"
+    },
+    {
+      "claim": "DepMap 26Q3 is the current release",
+      "reason": "'26Q3' present at source",
+      "url": "https://api.figshare.com/v2/articles/35199892",
+      "verdict": "HOLDS"
+    },
+    {
+      "claim": "ICGC ARGO Release 14",
+      "reason": "source resolves",
+      "url": "https://www.icgc-argo.org/news/42/release-14",
+      "verdict": "HOLDS"
+    },
+    {
+      "claim": "SEER*Stat Nov 2025 submission",
+      "reason": "source resolves",
+      "url": "https://seer.cancer.gov/data-software/documentation/seerstat/nov2025/",
+      "verdict": "HOLDS"
+    }
+  ],
+  "unverified": [
+    {
+      "reason": "requires a free API key; an unauthenticated GET returns 401 by design",
+      "url": "https://api.seer.cancer.gov/"
+    },
+    {
+      "reason": "DACO login wall; the landing page may render client-side",
+      "url": "https://daco.icgc-argo.org/"
+    },
+    {
+      "reason": "SPA; the HTML shell loads but data endpoints need auth",
+      "url": "https://platform.icgc-argo.org/"
+    }
+  ],
+  "version_claims_changed": []
+}

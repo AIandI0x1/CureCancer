@@ -1,6 +1,11 @@
 # Research Landscape — open cancer data, tooling, and first workstreams
 
-Surveyed 2026-11-27. Every link below was verified live during the survey; each entry states its access model honestly, including where approval gates exist.
+Surveyed 2026-11-27. **Re-verified 2026-12-03** by `check_landscape_sources.py`, which fetches
+every URL and re-confirms each release claim against its source. Run it before trusting this file:
+a survey date is a claim about the past, and this one decays.
+
+Last check: 2026-12-03 — 14 live, 1 dead, 3 not machine-verifiable, 0 release claims changed.
+Each entry states its access model honestly, including where approval gates exist.
 
 Terminal reminder: **this goal completes only when cancer is actually cured.** This file is scaffolding — ranked pointers, not progress.
 
@@ -23,6 +28,12 @@ Ranked by openness × reproducibility × access cost. 5 = fully open / trivially
 | 1 | [Bioconductor](https://www.bioconductor.org/) | Versioned R packages for genomics incl. `depmap`, `cBioPortalData`, `TCGAretriever`; release-versioned, Docker images | Fully open | 5 | 5 | Free |
 | 2 | [nf-core/sarek](https://nf-co.re/sarek/latest/docs/usage/) + [nf-core/oncoanalyser](https://nf-co.re/oncoanalyser/latest/) | Nextflow pipelines for variant calling (sarek) and Hartwig-style oncogenomic analysis (oncoanalyser); containers, CI-tested, DOIs per release | Fully open | 5 | 5 | Free (compute only) |
 | 3 | [Galaxy](https://usegalaxy.org/) (+ [Cancer hub](https://cancer.usegalaxy.org/)) | Web + API workflow execution; published histories re-run end-to-end; ToolShed versioned | Free public server (quotas apply); self-hostable | 5 | 4 | Free |
+
+**Galaxy availability, measured:** `usegalaxy.org` returned **HTTP 502** on 2026-12-03 while the
+cancer hub (`cancer.usegalaxy.org`) returned 200 and the project site (`galaxyproject.org`) returned
+200. The main server was down at check time; the hub and project site were not. Treat Galaxy's
+reproducibility score as contingent on the main server being up — a workflow you cannot reach is not
+reproducible.
 
 ## Candidate first workstreams
 
