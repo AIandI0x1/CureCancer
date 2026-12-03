@@ -33,6 +33,7 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 | `.github/EVIDENCE_CONTRACT.md` | The evidence rules every PR must satisfy |
 | `.github/ISSUE_TEMPLATE/` | Workstream proposal and bug report templates |
 | `.github/PULL_REQUEST_TEMPLATE.md` | The PR evidence checklist |
+| **`FINDINGS.md`** | **What has been established, refuted, and left open — read this first** |
 | `LANDSCAPE.md` | Ranked open datasets, publications, reproducible pipelines |
 | `LICENSE` | Terms of use (MIT) |
 
@@ -42,7 +43,25 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 - [x] Phase 2: repo structure + mission docs — including issue templates, PR template and the evidence contract in `.github/`
 - [x] Phase 3: research landscape survey — `LANDSCAPE.md`
 - [x] Phase 4: first reproducible workstream — WS1, `workstreams/ws1-mapt-idh-glioma/`
-- [ ] Phase 5+: sustain — review, refresh, open new workstreams (ongoing; 4 workstreams merged, 1 open)
+- [x] Phase 5: sustain — 11 workstreams, each with script + artifact + one-command reproduction
+- [ ] **Cure cancer** — the terminal criterion. Not met, not close, and no proxy substitutes for it.
+
+## What we have actually established
+
+Read **[`FINDINGS.md`](FINDINGS.md)** first. It is the single entry point: what was refuted, what
+survived, what remains open, and the three method errors that were caught along the way.
+
+The short version, so nobody has to guess:
+
+- **Two hypotheses were tested and refuted.** The CTE PIN1 decrease is an age effect (94% of it).
+  The C3orf38 integrin hypothesis does not survive independent expression data.
+- **One lead survived every filter:** DPH6, a haematopoietic-enriched selective dependency
+  (2.37×, p=5.6e-09) in the diphthamide pathway — the pathway an approved drug's payload requires.
+  Its mechanism is **unvalidated**, and the one attempt to validate it failed.
+- **Everything else** in the candidate list is either already-published work or a validation that
+  the methods recover known biology.
+
+Refutations are in this repo on purpose. They are worth more than a list of hopeful candidates.
 
 Every PR must satisfy `.github/EVIDENCE_CONTRACT.md`: dataset accession, code path, reproducing
 command, and run-log location. `ROADMAP.md` records where the workstreams merged before the contract

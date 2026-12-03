@@ -46,9 +46,21 @@ one-command TCGA reproducer — shipped as a minimal reproducible pipeline:
 Keep the repo alive: review contributions, refresh the landscape quarterly, open new workstreams.
 The goal stays open until the terminal criterion is met.
 
-Merged workstreams so far: WS1 (TCGA glioma, PR #5), WS2 (DepMap PIN1 dependency, PR #6), WS3 (CTE
-expression search + H2, PR #7), WS4 (CTE single-nucleus PIN1, PR #9). WS5 (CTE PIN1 age adjustment,
-PR #10) is open.
+Merged workstreams: WS1 (TCGA glioma, PR #5), WS2 (DepMap PIN1 dependency, PR #6), WS3 (CTE
+expression search + H2, PR #7), WS4 (CTE single-nucleus PIN1, PR #9), GOV (issue templates +
+evidence contract, PR #11).
+
+Open workstreams, all reproducible and awaiting review: WS5 age adjustment (#10), WS5 snRNA
+global-shift (#12), WS9 selective dependencies (#13), WS10 lineage (#14), WS11 therapeutic window
+(#15), WS12 co-dependency (#16), WS13 novelty audit (#17), WS14 co-essentiality (#18), WS15
+expression test (#19), WS16 DPH pathway (#20), WS17 drug proxy (#21).
+
+**Where this actually stands is in [`FINDINGS.md`](FINDINGS.md), not here.** The short version:
+two hypotheses were tested and refuted (CTE PIN1 is an age effect; the C3orf38 integrin hypothesis
+fails on expression data), and one lead survived every filter (DPH6, haematopoietic-enriched at
+2.37×, p=5.6e-09, in the diphthamide pathway) with its mechanism still unvalidated.
+
+The terminal criterion is unchanged and unmet. No phase below moves it.
 
 ---
 
