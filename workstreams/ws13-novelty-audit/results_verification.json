@@ -1,0 +1,320 @@
+{
+  "already_studied_after_reading_titles": [
+    "ELMO2"
+  ],
+  "created_at": "2026-12-03",
+  "honesty_limitations": [
+    "Title classification is a heuristic: a dependency study could be titled in a way that misses the markers, and a tangential paper could use one of them.",
+    "Only the titles of up to 20 records per gene were read; a gene with more hits than that was not exhaustively checked.",
+    "Gene symbol ambiguity is not resolved here; a synonym-based paper would be missed.",
+    "Absence of a dependency study is not absence of dependency biology."
+  ],
+  "medical_advice": false,
+  "method": {
+    "classification": "a title counts as a dependency study only if it contains one of: dependency, dependencies, essential, essentiality, crispr, knockout, knock-out, synthetic lethal, vulnerability, loss-of-function, depletion, ablation, required for",
+    "queried_at": "2026-12-03T15:18:19Z",
+    "query_template": "{g} AND (dependency OR essential OR CRISPR) AND cancer",
+    "source": "NCBI PubMed E-utilities esearch + esummary",
+    "why_counts_are_not_enough": "C3orf38 returns exactly 1 hit at the exact claim, but that hit is a tumour-mutational-burden risk model that mentions the gene in passing. A count threshold would call it 'already studied' and be wrong."
+  },
+  "novel_after_reading_titles": [
+    "DPH6",
+    "C3orf38",
+    "DPH3",
+    "CENPP",
+    "DARS2",
+    "ATP1B3",
+    "KNTC1"
+  ],
+  "results": [
+    {
+      "gene": "DPH6",
+      "n_dependency_studies": 0,
+      "pubmed_count": 0,
+      "query": "DPH6 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [],
+      "records_read": 0,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "C3orf38",
+      "n_dependency_studies": 0,
+      "pubmed_count": 1,
+      "query": "C3orf38 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2022",
+          "journal": "Frontiers in immunology",
+          "pmid": "36003381",
+          "title": "A novel tumor mutational burden-based risk model predicts prognosis and correlates with immune infiltration in ovarian cancer."
+        }
+      ],
+      "records_read": 1,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "DPH3",
+      "n_dependency_studies": 0,
+      "pubmed_count": 1,
+      "query": "DPH3 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2017 Aug 3",
+          "journal": "Scientific reports",
+          "pmid": "28775286",
+          "title": "Elp3 and Dph3 of Schizosaccharomyces pombe mediate cellular stress responses through tRNA(Lys)(UUU) modifications."
+        }
+      ],
+      "records_read": 1,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "CENPP",
+      "n_dependency_studies": 0,
+      "pubmed_count": 4,
+      "query": "CENPP AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2021 Sep 21",
+          "journal": "Cell reports",
+          "pmid": "34551298",
+          "title": "Bub1 and CENP-U redundantly recruit Plk1 to stabilize kinetochore-microtubule attachments and ensure accurate chromosome segregation."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2021 Oct",
+          "journal": "Oncology letters",
+          "pmid": "34429772",
+          "title": "CDK4 has the ability to regulate Aurora B and Cenpp expression in mouse keratinocytes."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2017 Nov",
+          "journal": "Cancer science",
+          "pmid": "28795467",
+          "title": "CENP-R acts bilaterally as a tumor suppressor and as an oncogene in the two-stage skin carcinogenesis model."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2006 May",
+          "journal": "Nature cell biology",
+          "pmid": "16622419",
+          "title": "The human CENP-A centromeric nucleosome-associated complex."
+        }
+      ],
+      "records_read": 4,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "DARS2",
+      "n_dependency_studies": 0,
+      "pubmed_count": 3,
+      "query": "DARS2 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2026",
+          "journal": "Journal of inflammation research",
+          "pmid": "41859393",
+          "title": "Aging Inhibits Emergency Angiogenesis and Exacerbates Neuronal Damage by Downregulating DARS2."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2025 Dec 9",
+          "journal": "Discover oncology",
+          "pmid": "41364147",
+          "title": "Integrated multi-omics analysis identifies DARS2, MRTO4, and MRPL37 as novel biomarkers and potential therapeutic targets for bladder cancer."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2021 Mar 8",
+          "journal": "BMC cancer",
+          "pmid": "33685397",
+          "title": "The construction and validation of an RNA binding protein-related prognostic model for bladder cancer."
+        }
+      ],
+      "records_read": 3,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "ATP1B3",
+      "n_dependency_studies": 0,
+      "pubmed_count": 5,
+      "query": "ATP1B3 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2026 Aug",
+          "journal": "Cancer medicine",
+          "pmid": "42509645",
+          "title": "ATF4, ZIK1, and PNMA3 Transcriptomic Signatures Predict Chemoradiotherapy Response in Cervical Cancer."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2024 Oct 15",
+          "journal": "Cancer research",
+          "pmid": "39024560",
+          "title": "Targeting the Sodium-Potassium Pump as a Therapeutic Strategy in Acute Myeloid Leukemia."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2019 Jul 22",
+          "journal": "Epigenetics & chromatin",
+          "pmid": "31331374",
+          "title": "Interplay between FACT subunit SPT16 and TRIM33 can remodel chromatin at macrophage distal regulatory elements."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2017 Oct 13",
+          "journal": "Oncotarget",
+          "pmid": "29137423",
+          "title": "Expression of the \u03b23 subunit of Na(+)/K(+)-ATPase is increased in gastric cancer and regulates gastric cancer cell progression and prognosis via the PI3/AKT pathway."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2013",
+          "journal": "PloS one",
+          "pmid": "24236063",
+          "title": "Identification and characterization of angiogenesis targets through proteomic profiling of endothelial cells in human cancer tissues."
+        }
+      ],
+      "records_read": 5,
+      "verdict": "NOVEL"
+    },
+    {
+      "gene": "ELMO2",
+      "n_dependency_studies": 1,
+      "pubmed_count": 8,
+      "query": "ELMO2 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "DEPENDENCY_STUDY",
+          "date": "2026 Apr 17",
+          "journal": "Nature communications",
+          "pmid": "41997974",
+          "title": "ELMO2 is a therapeutic vulnerability in mesenchymal-like and drug-resistant non-small cell lung cancer."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2022 Dec 12",
+          "journal": "Cancers",
+          "pmid": "36551595",
+          "title": "Proteome-Wide Identification of RNA-Dependent Proteins in Lung Cancer Cells."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2020",
+          "journal": "PeerJ",
+          "pmid": "32292657",
+          "title": "ELMO2 association with G\u03b1i2 regulates pancreatic cancer cell chemotaxis and metastasis."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2019 Oct 1",
+          "journal": "Nature communications",
+          "pmid": "31575859",
+          "title": "Phosphatidylserine on viable sperm and phagocytic machinery in oocytes regulate mammalian fertilization."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2018 Oct 5",
+          "journal": "The Journal of biological chemistry",
+          "pmid": "30108175",
+          "title": "HGF-induced formation of the MET-AXL-ELMO2-DOCK180 complex promotes RAC1 activation, receptor clustering, and cancer cell migration and invasion."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2015 Jan",
+          "journal": "Molecular and cellular biology",
+          "pmid": "25332238",
+          "title": "Axl phosphorylates Elmo scaffold proteins to promote Rac activation and cell invasion."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2010 Aug 9",
+          "journal": "The Journal of cell biology",
+          "pmid": "20679435",
+          "title": "Ephexin4 and EphA2 mediate cell migration through a RhoG-dependent mechanism."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2010 May 7",
+          "journal": "Journal of proteome research",
+          "pmid": "20222723",
+          "title": "Quantitative analysis of HGF and EGF-dependent phosphotyrosine signaling networks."
+        }
+      ],
+      "records_read": 8,
+      "verdict": "ALREADY STUDIED"
+    },
+    {
+      "gene": "KNTC1",
+      "n_dependency_studies": 0,
+      "pubmed_count": 8,
+      "query": "KNTC1 AND (dependency OR essential OR CRISPR) AND cancer",
+      "records": [
+        {
+          "class": "TANGENTIAL",
+          "date": "2026 Mar 17",
+          "journal": "bioRxiv : the preprint server for biology",
+          "pmid": "41889881",
+          "title": "Fidelity-Ensuring Consistency of Mitosis is Safeguarded by the 53BP1-USP28-p53 Pathway."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2025 Mar 1",
+          "journal": "Disease models & mechanisms",
+          "pmid": "39829138",
+          "title": "KNTC1 introduces segmental heterogeneity to mitochondria."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2024 Feb",
+          "journal": "Chinese clinical oncology",
+          "pmid": "38453655",
+          "title": "Bioinformatics identification of characteristic genes of cervical cancer via an artificial neural network."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2023 Sep",
+          "journal": "3 Biotech",
+          "pmid": "37621322",
+          "title": "KNTC1 knockdown inhibits proliferation and metastases of liver cancer."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2023 Jan",
+          "journal": "Cellular signalling",
+          "pmid": "36273753",
+          "title": "Silencing of KNTC1 inhibits hepatocellular carcinoma cells progression via suppressing PI3K/Akt pathway."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2022",
+          "journal": "Oxidative medicine and cellular longevity",
+          "pmid": "36035209",
+          "title": "Identification and Validation of Three Hub Genes Involved in Cell Proliferation and Prognosis of Castration-Resistant Prostate Cancer."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2019 Mar",
+          "journal": "International journal of oncology",
+          "pmid": "30628654",
+          "title": "shRNA\u2011mediated knockdown of KNTC1 suppresses cell viability and induces apoptosis in esophageal squamous cell carcinoma."
+        },
+        {
+          "class": "TANGENTIAL",
+          "date": "2018 Jul",
+          "journal": "Nature cell biology",
+          "pmid": "29915359",
+          "title": "Dynamic kinetochore size regulation promotes microtubule capture and chromosome biorientation in mitosis."
+        }
+      ],
+      "records_read": 8,
+      "verdict": "NOVEL"
+    }
+  ]
+}
