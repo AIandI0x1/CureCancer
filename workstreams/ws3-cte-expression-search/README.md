@@ -28,6 +28,13 @@ Method: log2 CPM, technical replicates averaged per donor (n 6 vs 6), Welch t an
 - PIN1 is lower in CTE cortex, in the direction H2 predicts, and the difference survives a crude adjustment for neuronal content.
 - Cell-cycle and DNA-repair sets do not move detectably. H2 is supported only for PIN1, not for the broader programme.
 
+## Reproduce
+```
+pip install -r requirements.txt
+./run.sh
+```
+`run.sh` runs a live GEO/Synapse search (`results/hits.json` — dated, counts change between runs), fetches the pinned GSE319253 counts, verifies them against `SHA256SUMS.pinned`, then runs the H2 test. The analysis output (`results/h2_results.json`) is deterministic; only the search log varies.
+
 ## What this does NOT show
 - 6 vs 6 donors from one study; no replication yet. CPM, not TMM/DESeq2 normalisation. 30 genes reported without multiplicity correction (PIN1 was the single pre-specified primary readout).
 - Bulk tissue: cell-type composition differs (astrocyte marker up, neuronal markers down); the adjustment uses three marker genes only.
