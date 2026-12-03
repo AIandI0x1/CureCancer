@@ -1,0 +1,192 @@
+{
+  "created_at": "2026-12-03",
+  "dataset": {
+    "matrix": "DepMap Public 26Q3 Chronos gene effect",
+    "n_genes_scored_both": 1898,
+    "n_lines_half_A": 626,
+    "n_lines_half_B": 626,
+    "n_lines_total": 1253,
+    "split_seed": 20261203
+  },
+  "honesty_limitations": [
+    "Halves share the same underlying biology, so replication is expected to some degree; the null control is what separates real structure from chance.",
+    "Splitting lines in half halves the power of each score, so replication here is a lower bound on the full-data ranking's stability.",
+    "Spearman on all scored genes is dominated by the large mass of low-scoring genes; the top-N overlap is the metric that matters for a candidate list.",
+    "This tests stability, not correctness. A stably wrong ranking would replicate perfectly.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "lead_replication": {
+    "ATIC": {
+      "in_top60_A": false,
+      "in_top60_B": true,
+      "in_top60_both": false,
+      "present": true,
+      "rank_half_A": 100,
+      "rank_half_B": 32,
+      "rank_swing": 68
+    },
+    "ATP1B3": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 8,
+      "rank_half_B": 8,
+      "rank_swing": 0
+    },
+    "C3orf38": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 22,
+      "rank_half_B": 22,
+      "rank_swing": 0
+    },
+    "CBFB": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 2,
+      "rank_half_B": 18,
+      "rank_swing": 16
+    },
+    "DPH6": {
+      "in_top60_A": false,
+      "in_top60_B": false,
+      "in_top60_both": false,
+      "present": true,
+      "rank_half_A": 67,
+      "rank_half_B": 87,
+      "rank_swing": 20
+    },
+    "ELMO2": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 5,
+      "rank_half_B": 3,
+      "rank_swing": 2
+    },
+    "GART": {
+      "in_top60_A": false,
+      "in_top60_B": true,
+      "in_top60_both": false,
+      "present": true,
+      "rank_half_A": 95,
+      "rank_half_B": 33,
+      "rank_swing": 62
+    },
+    "KLF5": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 3,
+      "rank_half_B": 1,
+      "rank_swing": 2
+    },
+    "MTHFD1": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 21,
+      "rank_half_B": 20,
+      "rank_swing": 1
+    },
+    "NMNAT1": {
+      "in_top60_A": true,
+      "in_top60_B": true,
+      "in_top60_both": true,
+      "present": true,
+      "rank_half_A": 1,
+      "rank_half_B": 2,
+      "rank_swing": 1
+    },
+    "RFK": {
+      "in_top60_A": false,
+      "in_top60_B": true,
+      "in_top60_both": false,
+      "present": true,
+      "rank_half_A": 129,
+      "rank_half_B": 13,
+      "rank_swing": 116
+    }
+  },
+  "medical_advice": false,
+  "method": {
+    "replication_metric": "Spearman rank correlation of the two independently computed score vectors",
+    "score": "identical formula to ws9_selective_dependencies.py (|mean effect in responsive| x separation x prevalence weight)",
+    "top_overlap": "intersection of each half's top-N genes"
+  },
+  "null_control": {
+    "n_permutations": 200,
+    "null_max_rho": 0.0695664876220588,
+    "null_mean_rho": 0.001025379143896335,
+    "null_p95_rho": 0.0342267845486057,
+    "observed_exceeds_null_max": true
+  },
+  "replication": {
+    "spearman_all_genes": 0.9279176197306633,
+    "top200_overlap": 136,
+    "top20_genes_in_both": [
+      "ATP1B3",
+      "CBFB",
+      "CYB5B",
+      "ELMO2",
+      "KLF5",
+      "NMNAT1",
+      "SREBF1",
+      "STAMBP",
+      "STX4",
+      "TUBB4B"
+    ],
+    "top20_overlap": 10,
+    "top60_genes_in_both": [
+      "ACSL3",
+      "ARHGEF7",
+      "ATP1B3",
+      "C3orf38",
+      "CARS2",
+      "CBFB",
+      "CMIP",
+      "CYB5B",
+      "DARS2",
+      "DCPS",
+      "DERL2",
+      "DNAJC19",
+      "ELMO2",
+      "FIS1",
+      "FOSL1",
+      "IRS2",
+      "KLF5",
+      "KNTC1",
+      "MARCHF5",
+      "MARK2",
+      "MTHFD1",
+      "NMNAT1",
+      "PDS5A",
+      "POLE3",
+      "PTDSS1",
+      "RNASEH2A",
+      "SREBF1",
+      "STAMBP",
+      "STX4",
+      "STXBP3",
+      "TIPARP",
+      "TUBB4B",
+      "UXS1",
+      "YAP1",
+      "ZEB2",
+      "ZFP36L1"
+    ],
+    "top60_overlap": 36,
+    "top60_overlap_expected_by_chance": 1.8967334035827186,
+    "top60_overlap_ratio_vs_chance": 18.98
+  },
+  "verdict": "REPLICATES: the selectivity ranking computed on one half of the lines predicts the ranking on the other half well above chance"
+}
