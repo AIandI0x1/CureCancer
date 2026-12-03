@@ -52,15 +52,25 @@ DPH_GENES = ["DPH1", "DPH2", "DPH3", "DPH5", "DPH6", "DPH7"]
 CD123_QUANTILE = 0.75
 
 
-def load_cmp_tissue(path):
-    """ACH id -> tissue, from the Cell Model Passports model list."""
+def load_cmp_meta(path):
+    """ACH id -> {tissue, cancer_type, model_name} from Cell Model Passports.
+
+    Disease labels are read from the source rather than typed from memory: an
+    earlier draft of the WS20 write-up asserted EOL-1 was "eosinophilic
+    leukaemia" when CMP labels it Acute Myeloid Leukemia. Prose labels drift;
+    the source does not.
+    """
     out = {}
     try:
         with gzip.open(path, "rt", encoding="utf-8", errors="replace") as fh:
             for row in csv.DictReader(fh):
                 b = (row.get("BROAD_ID") or "").strip()
                 if re.match(r"ACH-\d{6}$", b):
-                    out[b] = (row.get("tissue") or "").strip()
+                    out[b] = {
+                        "tissue": (row.get("tissue") or "").strip(),
+                        "cancer_type": (row.get("cancer_type") or "").strip(),
+                        "model_name": (row.get("model_name") or "").strip(),
+                    }
     except FileNotFoundError:
         pass
     return out
@@ -157,9 +167,12 @@ def main():
         print("FATAL: too few joined lines to analyse", file=sys.stderr)
         sys.exit(2)
 
-    cmp_tissue = load_cmp_tissue(CMP)
+    cmp_meta = load_cmp_meta(CMP)
     for r in joined:
-        r["tissue"] = cmp_tissue.get(r["depmap_id"], "")
+        meta = cmp_meta.get(r["depmap_id"], {})
+        r["tissue"] = meta.get("tissue", "")
+        r["cancer_type"] = meta.get("cancer_type", "")
+        r["cmp_model_name"] = meta.get("model_name", "")
 
     expr = np.array([r["il3ra_expr"] for r in joined])
     dep = np.array([r["dph_pathway_score"] for r in joined])
@@ -262,9 +275,11 @@ def main():
         "lineage_stratified_independence": strat_results,
         "candidates_both_gates": sorted(
             [{"cell_line": r["cell_line"], "depmap_id": r["depmap_id"],
+              "tissue": r["tissue"], "cancer_type": r["cancer_type"],
+              "cmp_model_name": r["cmp_model_name"],
               "il3ra_expr": r["il3ra_expr"], "dph_score": r["dph_pathway_score"]}
              for r in joined if r["both_gates_open"]],
-            key=lambda r: -r["il3ra_expr"])[:40],
+            key=lambda r: -r["il3ra_expr"]),
         "what_this_cannot_say": [
             "Receptor mRNA expression is not surface protein. A line with high IL3RA transcript may lack CD123 on the surface.",
             "DPH-pathway dependency indicates the pathway is required, not that diphthamide is fully modified or that the toxin will ADP-ribosylate efficiently.",
@@ -296,9 +311,10 @@ def main():
         print(f"  {r['tissue'][:28]:28} n={r['n']:3} both={r['both']:2} "
               f"P(path|cd123hi)={r['p_pathway_given_cd123_high']} p={r['p']:.3f}")
     print()
-    print("top candidates with both gates open:")
-    for r in out["candidates_both_gates"][:12]:
-        print(f"  {r['cell_line']:20} IL3RA={r['il3ra_expr']:6.2f}  DPH={r['dph_score']:+.3f}")
+    print(f"all {len(out['candidates_both_gates'])} candidates with both gates open:")
+    for r in out["candidates_both_gates"]:
+        print(f"  {r['cell_line']:14} IL3RA={r['il3ra_expr']:6.2f}  DPH={r['dph_score']:+.3f}  "
+              f"{r['tissue'][:26]:26} {r['cancer_type'][:34]}")
     print(f"\nwrote {OUT}", file=sys.stderr)
 
 

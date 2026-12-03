@@ -1,94 +1,139 @@
 {
   "candidates_both_gates": [
     {
+      "cancer_type": "Acute Myeloid Leukemia",
       "cell_line": "EOL-1",
+      "cmp_model_name": "EoL-1-cell",
       "depmap_id": "ACH-000198",
       "dph_score": -0.7188850716810496,
-      "il3ra_expr": 7.0375
+      "il3ra_expr": 7.0375,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Acute Myeloid Leukemia",
       "cell_line": "OCI-AML2",
+      "cmp_model_name": "OCI-AML2",
       "depmap_id": "ACH-000113",
       "dph_score": -0.5591953222944247,
-      "il3ra_expr": 6.671
+      "il3ra_expr": 6.671,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "B-Lymphoblastic Leukemia",
       "cell_line": "NALM-6",
+      "cmp_model_name": "NALM-6",
       "depmap_id": "ACH-000938",
       "dph_score": -0.6215053778073488,
-      "il3ra_expr": 5.4857
+      "il3ra_expr": 5.4857,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Acute Myeloid Leukemia",
       "cell_line": "NB-4",
+      "cmp_model_name": "NB4",
       "depmap_id": "ACH-000294",
       "dph_score": -0.5295290099739536,
-      "il3ra_expr": 5.4712
+      "il3ra_expr": 5.4712,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Ovarian Carcinoma",
       "cell_line": "ES-2",
+      "cmp_model_name": "ES-2",
       "depmap_id": "ACH-000906",
       "dph_score": -0.5316294255993753,
-      "il3ra_expr": 5.2046
+      "il3ra_expr": 5.2046,
+      "tissue": "Ovary"
     },
     {
+      "cancer_type": "Melanoma",
       "cell_line": "IGR-1",
+      "cmp_model_name": "IGR-1",
       "depmap_id": "ACH-000882",
       "dph_score": -0.602193323711507,
-      "il3ra_expr": 5.1001
+      "il3ra_expr": 5.1001,
+      "tissue": "Skin"
     },
     {
+      "cancer_type": "B-Cell Non-Hodgkin's Lymphoma",
       "cell_line": "SU-DHL-8",
+      "cmp_model_name": "SU-DHL-8",
       "depmap_id": "ACH-000656",
       "dph_score": -0.5065106754171825,
-      "il3ra_expr": 5.0623
+      "il3ra_expr": 5.0623,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Head and Neck Carcinoma",
       "cell_line": "BICR 56",
+      "cmp_model_name": "BICR56",
       "depmap_id": "ACH-000771",
       "dph_score": -0.5332841289816947,
-      "il3ra_expr": 5.062
+      "il3ra_expr": 5.062,
+      "tissue": "Head and Neck"
     },
     {
+      "cancer_type": "Ewing's Sarcoma",
       "cell_line": "RD-ES",
+      "cmp_model_name": "RD-ES",
       "depmap_id": "ACH-000041",
       "dph_score": -0.5041007643134434,
-      "il3ra_expr": 5.0363
+      "il3ra_expr": 5.0363,
+      "tissue": "Bone"
     },
     {
+      "cancer_type": "Pancreatic Carcinoma",
       "cell_line": "MIA PaCa-2",
+      "cmp_model_name": "MIA-PaCa-2",
       "depmap_id": "ACH-000601",
       "dph_score": -0.5687631723354051,
-      "il3ra_expr": 5.025
+      "il3ra_expr": 5.025,
+      "tissue": "Pancreas"
     },
     {
+      "cancer_type": "B-Lymphoblastic Leukemia",
       "cell_line": "RCH-ACV",
+      "cmp_model_name": "RCH-ACV",
       "depmap_id": "ACH-000922",
       "dph_score": -0.7782965177459742,
-      "il3ra_expr": 5.0119
+      "il3ra_expr": 5.0119,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Neuroblastoma",
       "cell_line": "SK-N-AS",
+      "cmp_model_name": "SK-N-AS",
       "depmap_id": "ACH-000260",
       "dph_score": -0.7706856105340097,
-      "il3ra_expr": 4.9425
+      "il3ra_expr": 4.9425,
+      "tissue": "Peripheral Nervous System"
     },
     {
+      "cancer_type": "Pancreatic Carcinoma",
       "cell_line": "T3M-4",
+      "cmp_model_name": "T3M-4",
       "depmap_id": "ACH-000085",
       "dph_score": -0.5032897972362281,
-      "il3ra_expr": 4.9295
+      "il3ra_expr": 4.9295,
+      "tissue": "Pancreas"
     },
     {
+      "cancer_type": "B-Cell Non-Hodgkin's Lymphoma",
       "cell_line": "A3/KAW",
+      "cmp_model_name": "A3-KAW",
       "depmap_id": "ACH-000697",
       "dph_score": -0.615578495009038,
-      "il3ra_expr": 4.9286
+      "il3ra_expr": 4.9286,
+      "tissue": "Haematopoietic and Lymphoid"
     },
     {
+      "cancer_type": "Breast Carcinoma",
       "cell_line": "CAL-51",
+      "cmp_model_name": "CAL-51",
       "depmap_id": "ACH-000856",
       "dph_score": -0.7681749267441065,
-      "il3ra_expr": 4.8732
+      "il3ra_expr": 4.8732,
+      "tissue": "Breast"
     }
   ],
   "created_at": "2026-12-03",
