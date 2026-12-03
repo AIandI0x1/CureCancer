@@ -1,0 +1,320 @@
+{
+  "clinical_context": {
+    "direction_of_this_result": "a line DEPENDENT on DPH genes needs an intact diphthamide pathway, which is the state in which a DT-based payload can kill it. So DPH-pathway dependency is a candidate SENSITIVITY axis, not a resistance axis.",
+    "drug": "tagraxofusp (SL-401), IL-3 fused to truncated diphtheria toxin, FDA-approved for BPDCN",
+    "mechanism": "the diphtheria toxin payload ADP-ribosylates diphthamide on eEF2; without diphthamide the toxin has no target",
+    "published_resistance": "J Clin Invest 2019 PMID 31437130 - resistance arises from diphthamide pathway deficiency, DPH1 silenced by CpG methylation, reversed by azacitidine",
+    "what_this_is_not": "not a claim that any gene here is a drug target, and not a treatment recommendation"
+  },
+  "created_at": "2026-12-03",
+  "dataset": {
+    "lineage": "Sanger Cell Model Passports model list (BROAD_ID)",
+    "matrix": "DepMap Public 26Q3 Chronos gene effect",
+    "n_lines": 1253,
+    "n_lines_joined": 1035
+  },
+  "dph_vs_haematopoietic": {
+    "frac_dependent_haem": 0.0975609756097561,
+    "frac_dependent_other": 0.06140350877192982,
+    "mean_score_haem": -0.29389131697340204,
+    "mean_score_other": -0.24542826372378831,
+    "n_haem": 123,
+    "n_other": 912,
+    "pathway": "DPH pathway",
+    "welch_p": 0.0016622783809142616,
+    "welch_t": -3.144751719105076
+  },
+  "genes": {
+    "dph_pathway": [
+      "DPH1",
+      "DPH2",
+      "DPH3",
+      "DPH5",
+      "DPH6",
+      "DPH7"
+    ],
+    "purine_control": [
+      "ATIC",
+      "GART",
+      "MTHFD1"
+    ]
+  },
+  "honesty_limitations": [
+    "Dependency (CRISPR essentiality) and toxin sensitivity are different measurements; this analysis does not measure tagraxofusp response.",
+    "No drug-sensitivity data was joined here; the PRISM repurposing screen would be the direct test and was not available in this session.",
+    "The direction argument (dependency implies intact pathway implies toxin sensitivity) is a hypothesis, not a measured relationship.",
+    "Lineage labels come from CMP tissue, which is coarser than Oncotree; BPDCN lines specifically are not identified.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "lineage_ranking_by_dph_dependency": [
+    {
+      "frac_dependent": 0.19444444444444445,
+      "lineage": "Peripheral Nervous System",
+      "mean_dph_score": -0.34213367902980424,
+      "n": 36
+    },
+    {
+      "frac_dependent": 0.08333333333333333,
+      "lineage": "Thyroid",
+      "mean_dph_score": -0.31488985389745766,
+      "n": 12
+    },
+    {
+      "frac_dependent": 0.13414634146341464,
+      "lineage": "Central Nervous System",
+      "mean_dph_score": -0.30692775839845826,
+      "n": 82
+    },
+    {
+      "frac_dependent": 0.09090909090909091,
+      "lineage": "Bladder",
+      "mean_dph_score": -0.3058759839967113,
+      "n": 33
+    },
+    {
+      "frac_dependent": 0.0975609756097561,
+      "lineage": "Haematopoietic and Lymphoid",
+      "mean_dph_score": -0.29389131697340204,
+      "n": 123
+    },
+    {
+      "frac_dependent": 0.021739130434782608,
+      "lineage": "Soft Tissue",
+      "mean_dph_score": -0.2878317978588863,
+      "n": 46
+    },
+    {
+      "frac_dependent": 0.15217391304347827,
+      "lineage": "Pancreas",
+      "mean_dph_score": -0.2801741355185391,
+      "n": 46
+    },
+    {
+      "frac_dependent": 0.1111111111111111,
+      "lineage": "Bone",
+      "mean_dph_score": -0.2793484841277483,
+      "n": 36
+    },
+    {
+      "frac_dependent": 0.06666666666666667,
+      "lineage": "Kidney",
+      "mean_dph_score": -0.26976282271090507,
+      "n": 30
+    },
+    {
+      "frac_dependent": 0.05263157894736842,
+      "lineage": "Skin",
+      "mean_dph_score": -0.26651600655355534,
+      "n": 57
+    },
+    {
+      "frac_dependent": 0.041666666666666664,
+      "lineage": "Liver",
+      "mean_dph_score": -0.2578868041955414,
+      "n": 24
+    },
+    {
+      "frac_dependent": 0.0,
+      "lineage": "Esophagus",
+      "mean_dph_score": -0.24767218283516707,
+      "n": 32
+    },
+    {
+      "frac_dependent": 0.07017543859649122,
+      "lineage": "Head and Neck",
+      "mean_dph_score": -0.24653761741125915,
+      "n": 57
+    },
+    {
+      "frac_dependent": 0.07407407407407407,
+      "lineage": "Ovary",
+      "mean_dph_score": -0.24233835028562153,
+      "n": 54
+    },
+    {
+      "frac_dependent": 0.03125,
+      "lineage": "Biliary Tract",
+      "mean_dph_score": -0.2277321575354211,
+      "n": 32
+    },
+    {
+      "frac_dependent": 0.0392156862745098,
+      "lineage": "Large Intestine",
+      "mean_dph_score": -0.20662874726969208,
+      "n": 51
+    },
+    {
+      "frac_dependent": 0.029411764705882353,
+      "lineage": "Stomach",
+      "mean_dph_score": -0.2047259279761091,
+      "n": 34
+    },
+    {
+      "frac_dependent": 0.0072992700729927005,
+      "lineage": "Lung",
+      "mean_dph_score": -0.19284663092007773,
+      "n": 137
+    },
+    {
+      "frac_dependent": 0.045454545454545456,
+      "lineage": "Endometrium",
+      "mean_dph_score": -0.18438090039963406,
+      "n": 22
+    },
+    {
+      "frac_dependent": 0.04081632653061224,
+      "lineage": "Breast",
+      "mean_dph_score": -0.1781776414721496,
+      "n": 49
+    },
+    {
+      "frac_dependent": 0.0,
+      "lineage": "Cervix",
+      "mean_dph_score": -0.16471234894276332,
+      "n": 17
+    }
+  ],
+  "medical_advice": false,
+  "method": {
+    "contrast": "Haematopoietic and Lymphoid vs all other lineages",
+    "essential_cut": -0.5,
+    "pathway_score": "mean Chronos gene effect across pathway members per cell line"
+  },
+  "per_gene_dph": {
+    "DPH1": {
+      "frac_dep_haem": 0.18699186991869918,
+      "frac_dep_other": 0.17324561403508773,
+      "mean_haem": -0.2936747580801065,
+      "mean_other": -0.25070267319594225,
+      "n_haem": 123,
+      "n_other": 912
+    },
+    "DPH2": {
+      "frac_dep_haem": 0.16260162601626016,
+      "frac_dep_other": 0.10855263157894737,
+      "mean_haem": -0.25268393872442035,
+      "mean_other": -0.19722253554880553,
+      "n_haem": 123,
+      "n_other": 912
+    },
+    "DPH3": {
+      "frac_dep_haem": 0.8536585365853658,
+      "frac_dep_other": 0.8497807017543859,
+      "mean_haem": -0.7337208416818565,
+      "mean_other": -0.798690040444959,
+      "n_haem": 123,
+      "n_other": 912
+    },
+    "DPH5": {
+      "frac_dep_haem": 0.04878048780487805,
+      "frac_dep_other": 0.03070175438596491,
+      "mean_haem": -0.11879406293547581,
+      "mean_other": -0.04309491806661402,
+      "n_haem": 123,
+      "n_other": 912
+    },
+    "DPH6": {
+      "frac_dep_haem": 0.3252032520325203,
+      "frac_dep_other": 0.13706140350877194,
+      "mean_haem": -0.3823725757785967,
+      "mean_other": -0.20381961611722899,
+      "n_haem": 123,
+      "n_other": 912
+    },
+    "DPH7": {
+      "frac_dep_haem": 0.0,
+      "frac_dep_other": 0.007675438596491228,
+      "mean_haem": 0.01789827536004373,
+      "mean_other": 0.020960201030820084,
+      "n_haem": 123,
+      "n_other": 912
+    }
+  },
+  "purine_control_vs_haematopoietic": {
+    "frac_dependent_haem": 0.6178861788617886,
+    "frac_dependent_other": 0.13048245614035087,
+    "mean_score_haem": -0.5985889757797699,
+    "mean_score_other": -0.09414632585900588,
+    "n_haem": 123,
+    "n_other": 912,
+    "pathway": "de novo purine (control)",
+    "welch_p": 0.0,
+    "welch_t": -15.416157402522806
+  },
+  "single_gene_contrasts": {
+    "DPH1": {
+      "enrichment_ratio": 1.0793454769990736,
+      "frac_dependent_haem": 0.18699186991869918,
+      "frac_dependent_other": 0.17324561403508773,
+      "gene": "DPH1",
+      "mean_haem": -0.2936747580801065,
+      "mean_other": -0.25070267319594225,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 0.0793760941536189,
+      "welch_t": -1.7543176438813557
+    },
+    "DPH2": {
+      "enrichment_ratio": 1.4979058881497904,
+      "frac_dependent_haem": 0.16260162601626016,
+      "frac_dependent_other": 0.10855263157894737,
+      "gene": "DPH2",
+      "mean_haem": -0.25268393872442035,
+      "mean_other": -0.19722253554880553,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 0.01662693156177697,
+      "welch_t": -2.3948551673161167
+    },
+    "DPH3": {
+      "enrichment_ratio": 1.0045633359559403,
+      "frac_dependent_haem": 0.8536585365853658,
+      "frac_dependent_other": 0.8497807017543859,
+      "gene": "DPH3",
+      "mean_haem": -0.7337208416818565,
+      "mean_other": -0.798690040444959,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 0.020613501180519966,
+      "welch_t": 2.3149896009739535
+    },
+    "DPH5": {
+      "enrichment_ratio": 1.588850174216028,
+      "frac_dependent_haem": 0.04878048780487805,
+      "frac_dependent_other": 0.03070175438596491,
+      "gene": "DPH5",
+      "mean_haem": -0.11879406293547581,
+      "mean_other": -0.04309491806661402,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 0.002123548288000321,
+      "welch_t": -3.072386140180135
+    },
+    "DPH6": {
+      "enrichment_ratio": 2.372682926829268,
+      "frac_dependent_haem": 0.3252032520325203,
+      "frac_dependent_other": 0.13706140350877194,
+      "gene": "DPH6",
+      "mean_haem": -0.3823725757785967,
+      "mean_other": -0.20381961611722899,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 5.5808941912260934e-09,
+      "welch_t": -5.828855079869585
+    },
+    "DPH7": {
+      "enrichment_ratio": 0.0,
+      "frac_dependent_haem": 0.0,
+      "frac_dependent_other": 0.007675438596491228,
+      "gene": "DPH7",
+      "mean_haem": 0.01789827536004373,
+      "mean_other": 0.020960201030820084,
+      "n_haem": 123,
+      "n_other": 912,
+      "welch_p": 0.8563780937304976,
+      "welch_t": -0.18098660030774485
+    }
+  },
+  "why_single_gene_matters": "Averaging the pathway dilutes a specific dependency: DPH3 is pan-essential everywhere (85% in both groups) and DPH5/DPH7 are inert, so the pathway mean understates any one member. DPH6 tested alone is the informative unit."
+}
