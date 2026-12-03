@@ -1,0 +1,133 @@
+{
+  "analysis": "cell-type-resolved PIN1, donor-level, marker-rule assignment",
+  "composition_by_group": {
+    "CTE": {
+      "fractions": {
+        "Astrocyte": 0.21896763050866344,
+        "Excitatory": 0.3994372945567998,
+        "Inhibitory": 0.10847400969413337,
+        "Microglia": 0.03849796646052705,
+        "OPC": 0.027146359128642265,
+        "Oligodendrocyte": 0.20747673965123406
+      },
+      "n_donors": 11,
+      "total_confident_nuclei": 71796
+    },
+    "Control": {
+      "fractions": {
+        "Astrocyte": 0.20327942779120892,
+        "Excitatory": 0.39190289486540314,
+        "Inhibitory": 0.10938106750510454,
+        "Microglia": 0.041011637083338555,
+        "OPC": 0.03016372086031742,
+        "Oligodendrocyte": 0.2242612518946274
+      },
+      "n_donors": 8,
+      "total_confident_nuclei": 79831
+    },
+    "RHI": {
+      "fractions": {
+        "Astrocyte": 0.2566650032512211,
+        "Excitatory": 0.4153850806756491,
+        "Inhibitory": 0.10257224515719277,
+        "Microglia": 0.037260505980734625,
+        "OPC": 0.028943428752892075,
+        "Oligodendrocyte": 0.15917373618231034
+      },
+      "n_donors": 9,
+      "total_confident_nuclei": 66129
+    }
+  },
+  "created_at": "2026-12-03",
+  "dataset": "GSE261807",
+  "honesty_limitations": [
+    "Marker-rule assignment is cruder than clustering; ambiguous nuclei are dropped, which can bias cell-type means if the ambiguity is group-dependent.",
+    "Library size is computed over the marker panel plus PIN1 only, not the whole transcriptome, so normalisation is approximate.",
+    "GSE261807 has no donor age field, so this remains unadjusted for age.",
+    "Not medical advice, no clinical implication."
+  ],
+  "medical_advice": false,
+  "method_note": "Nuclei assigned by nearest marker-panel score with a 0.05 margin requirement; PIN1 measured as log1p(CP4x10k) within each nucleus, then averaged per donor per cell type. Donor is the unit of replication.",
+  "min_nuclei_per_donor": 20,
+  "n_donors": 28,
+  "per_cell_type": {
+    "Astrocyte": {
+      "ci95_welch": [
+        -0.0633897479399047,
+        0.24302941458613192
+      ],
+      "mean_CTE": 0.6241313901292508,
+      "mean_Control": 0.5343115568061372,
+      "n_CTE_donors": 11,
+      "n_Control_donors": 8,
+      "permutation_p": 0.2884,
+      "pin1_diff_log2": 0.08981983332311361,
+      "welch_p": 0.25053158556921384
+    },
+    "Excitatory": {
+      "ci95_welch": [
+        -0.8883287484484509,
+        0.41316626605271944
+      ],
+      "mean_CTE": 2.005276494942475,
+      "mean_Control": 2.2428577361403406,
+      "n_CTE_donors": 11,
+      "n_Control_donors": 8,
+      "permutation_p": 0.494,
+      "pin1_diff_log2": -0.23758124119786572,
+      "welch_p": 0.4742532595257578
+    },
+    "Inhibitory": {
+      "ci95_welch": [
+        -0.8689917557966509,
+        0.018846357923246904
+      ],
+      "mean_CTE": 1.700737630190523,
+      "mean_Control": 2.125810329127225,
+      "n_CTE_donors": 11,
+      "n_Control_donors": 8,
+      "permutation_p": 0.0646,
+      "pin1_diff_log2": -0.42507269893670196,
+      "welch_p": 0.06054699178467304
+    },
+    "Microglia": {
+      "ci95_welch": [
+        -0.19027039810414945,
+        0.26800870858035586
+      ],
+      "mean_CTE": 0.5718329694317134,
+      "mean_Control": 0.5329638141936102,
+      "n_CTE_donors": 10,
+      "n_Control_donors": 8,
+      "permutation_p": 0.806,
+      "pin1_diff_log2": 0.03886915523810319,
+      "welch_p": 0.7395293908988244
+    },
+    "OPC": {
+      "ci95_welch": [
+        -0.16605142383107097,
+        0.18701412630728897
+      ],
+      "mean_CTE": 0.5983968164491045,
+      "mean_Control": 0.5879154652109955,
+      "n_CTE_donors": 11,
+      "n_Control_donors": 8,
+      "permutation_p": 0.9108,
+      "pin1_diff_log2": 0.010481351238109005,
+      "welch_p": 0.9073578316398678
+    },
+    "Oligodendrocyte": {
+      "ci95_welch": [
+        -0.12658484246412446,
+        0.15655149277173727
+      ],
+      "mean_CTE": 0.542231931109982,
+      "mean_Control": 0.5272486059561756,
+      "n_CTE_donors": 11,
+      "n_Control_donors": 8,
+      "permutation_p": 0.8502,
+      "pin1_diff_log2": 0.014983325153806404,
+      "welch_p": 0.8356639483775011
+    }
+  }
+}

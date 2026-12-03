@@ -50,3 +50,8 @@ echo "[ws5] global-shift correction"
 python3 ws5_gse261807_globalshift.py "$DATA_DIR/gse261807" results_pseudobulk.json results_globalshift.json
 
 echo "[ws5] done -> results_pseudobulk.json, results_globalshift.json"
+
+echo "[ws5] cell-type-resolved test"
+python3 ws5_gse261807_celltype.py "$DATA_DIR/gse261807" results_celltype.json
+
+echo "[ws5] done -> results_pseudobulk.json, results_globalshift.json, results_celltype.json"
