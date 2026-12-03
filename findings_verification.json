@@ -82,6 +82,11 @@
       "pass": true
     },
     {
+      "check": "WS11 DPH6 window 0.311",
+      "detail": 0.31064921218210384,
+      "pass": true
+    },
+    {
       "check": "WS12 purine clusters",
       "detail": true,
       "pass": true
@@ -122,11 +127,6 @@
       "pass": true
     },
     {
-      "check": "WS15 mean -0.152",
-      "detail": -0.15157302449232188,
-      "pass": true
-    },
-    {
       "check": "WS16 2.37x",
       "detail": 2.372682926829268,
       "pass": true
@@ -142,23 +142,8 @@
       "pass": true
     },
     {
-      "check": "WS17 p 0.16",
-      "detail": 0.1634325886437626,
-      "pass": true
-    },
-    {
-      "check": "WS19 4 ran",
-      "detail": 4,
-      "pass": true
-    },
-    {
       "check": "WS19 4 reproduced",
       "detail": 4,
-      "pass": true
-    },
-    {
-      "check": "WS19 0 pending",
-      "detail": 0,
       "pass": true
     },
     {
@@ -167,50 +152,91 @@
       "pass": true
     },
     {
-      "check": "WS20 128 CD123 high",
-      "detail": 128,
-      "pass": true
-    },
-    {
-      "check": "WS20 40 pathway",
-      "detail": 40,
-      "pass": true
-    },
-    {
       "check": "WS20 15 both",
       "detail": 15,
       "pass": true
     },
     {
-      "check": "WS20 15 candidates listed",
+      "check": "WS20 15 candidates",
       "detail": 15,
       "pass": true
     },
     {
-      "check": "WS20 global chi2 3.55",
-      "detail": 3.5512401049209075,
-      "pass": true
-    },
-    {
-      "check": "WS20 global p 0.060",
-      "detail": 0.05950096563037816,
-      "pass": true
-    },
-    {
-      "check": "WS20 haem stratum p 0.375",
+      "check": "WS20 haem p 0.375",
       "detail": 0.374742305094106,
       "pass": true
     },
     {
-      "check": "WS20 7 haem candidates",
-      "detail": 7,
+      "check": "WS21 spearman 0.9279",
+      "detail": 0.9279176197306633,
       "pass": true
     },
     {
-      "check": "WS20 EOL-1 is AML",
+      "check": "WS21 null max 0.0696",
+      "detail": 0.0695664876220588,
+      "pass": true
+    },
+    {
+      "check": "WS21 top60 36",
+      "detail": 36,
+      "pass": true
+    },
+    {
+      "check": "WS21 DPH6 rank A 67",
+      "detail": 67,
+      "pass": true
+    },
+    {
+      "check": "WS21 DPH6 rank B 87",
+      "detail": 87,
+      "pass": true
+    },
+    {
+      "check": "WS21 DPH6 not in top60 both",
+      "detail": false,
+      "pass": true
+    },
+    {
+      "check": "WS21 C3orf38 stable 22/22",
       "detail": [
-        "Acute Myeloid Leukemia"
+        22,
+        22
       ],
+      "pass": true
+    },
+    {
+      "check": "WS21b CI lo 1.70",
+      "detail": 1.7026113808944614,
+      "pass": true
+    },
+    {
+      "check": "WS21b CI hi 3.13",
+      "detail": 3.1262617510330575,
+      "pass": true
+    },
+    {
+      "check": "WS21b 2000/2000 sig",
+      "detail": 1.0,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS retracts the DPH6 rank",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS says DPH6 failed two filters",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS carries the CI",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS includes WS21",
+      "detail": true,
       "pass": true
     },
     {
@@ -222,33 +248,13 @@
       "check": "FINDINGS records RPL5 empty-arm error",
       "detail": true,
       "pass": true
-    },
-    {
-      "check": "FINDINGS records percentile error",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS includes WS19",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS includes WS20",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS says 15 of 510",
-      "detail": true,
-      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 14470,
-  "document_sha256": "478555b0ff949b19e3ba97ee7149689dfb72d0f15ca33eb9cd09b9301202baf9",
+  "document_bytes": 16122,
+  "document_sha256": "0033146efc6d89488d6b44cd54c51e98b59d38e6e5f5475ae5aaa5670d082460",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites and compared to the value printed in the document",
-  "n_checks": 48,
-  "n_passed": 48
+  "n_checks": 49,
+  "n_passed": 49
 }

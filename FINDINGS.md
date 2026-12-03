@@ -18,12 +18,25 @@ in `workstreams/`. Nothing here is a summary of intent; it is a summary of resul
 
 ## The one-paragraph version
 
-Ten workstreams ran against public data. **Two hypotheses were tested and refuted** (PIN1 in CTE;
-C3orf38 in integrin signalling). **One dependency survived every filter** and is the only lead this
-repository can currently defend: **DPH6**, a haematopoietic-enriched selective dependency in the
-diphthamide pathway — the same pathway an FDA-approved drug's payload requires. Its mechanism is
-**unvalidated**, and the one attempt to validate it failed. Everything else in the candidate list is
-either already published work or a validation that the methods recover known biology.
+Twenty-one workstreams ran against public data. **Two hypotheses were tested and refuted** (PIN1 in
+CTE; C3orf38 in integrin signalling). **One lead survived most filters and one of them it failed**:
+**DPH6**, a haematopoietic-enriched selective dependency in the diphthamide pathway — the same
+pathway an FDA-approved drug's payload requires.
+
+Be precise about what DPH6 has and has not survived:
+
+| Filter | Outcome |
+|---|---|
+| Selective dependency ranking (WS9) | **failed** — its top-60 position does not replicate (rank 67/87 in split halves, WS21) |
+| Lineage enrichment (WS16) | **passed** — 2.37×, 95% CI [1.70, 3.13], 2000/2000 resamples |
+| Therapeutic window (WS11) | passed — 0.2 TPM in normal blood |
+| Co-essentiality (WS14) | passed — recovers its own diphthamide complex blind |
+| Novelty (WS13) | passed — zero published dependency studies |
+| Drug-sensitivity inference (WS17) | **failed** — the eEF2 proxy went the wrong way |
+| Mechanism | **unvalidated** |
+
+Everything else in the candidate list is either already published work or a validation that the
+methods recover known biology.
 
 ---
 
@@ -165,12 +178,25 @@ distinct.
 
 | Property | Value | Source |
 |---|---|---|
-| Selective dependency rank | top 60 of 18,530 | WS9 |
-| Lineage enrichment | Haematopoietic, **2.37×**, 0.325 vs 0.137, p=5.6e-09 | WS16 |
+| Lineage enrichment | Haematopoietic, **2.37×**, 95% CI **[1.70, 3.13]**, p=5.6e-09 | WS16, bootstrapped in WS21 |
 | Normal-tissue expression | **0.2 TPM** in whole blood | WS11 |
 | Therapeutic window | 0.311 | WS11 |
 | Co-essentiality | DPH1 0.464, DPH2 0.446, DPH5 0.379 — its own complex | WS14 |
 | Published dependency studies | **0** | WS13 |
+| ~~Selective dependency rank~~ | ~~top 60 of 18,530~~ — **retracted, does not replicate** | WS21 |
+
+**A retracted number.** Earlier versions of this document listed DPH6's "selective dependency rank"
+as top 60 of 18,530. WS21 split the lines into two halves and recomputed the ranking independently
+on each: **DPH6 ranks 67 in one half and 87 in the other.** It never enters the top 60 in either.
+That position was a boundary effect, not a stable feature, and it must not be cited.
+
+What survives is the **enrichment**, which is a different statistic on a different contrast and was
+bootstrapped separately: 2.37×, 95% CI [1.70, 3.13], significant in **2000 of 2000** resamples.
+
+The general lesson from WS21 is worth keeping: the ranking as a whole replicates strongly
+(Spearman +0.928 against a null maximum of 0.070), but individual genes at the boundary of a
+top-N list do not. **A gene's presence in a top-N list is not evidence; its effect size with an
+interval is.**
 
 **The co-essentiality result is the strongest single piece of evidence in this repository.** The
 top four partners are the diphthamide biosynthesis machinery — which is exactly how DPH6 was
@@ -293,6 +319,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS17 | does dependency predict drug sensitivity | **refuted** |
 | WS19 | do the workstreams actually reproduce? | **4 of 4 reproduce**, 3 byte-identically |
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
+| WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.
