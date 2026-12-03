@@ -1,0 +1,90 @@
+{
+  "contrast": "CTE vs Control, donor-level pseudobulk",
+  "created_at": "2026-12-03",
+  "dataset": "GSE261807",
+  "expression_matched_null": {
+    "baseline_decile_of_pin1": 7,
+    "n_genes_in_band": 2446,
+    "pin1_percentile_within_band_most_negative": 38.634505314799675,
+    "reading": "If PIN1 sits mid-band, its decrease is what a gene of its expression level does under this global shift, not a PIN1-specific effect."
+  },
+  "fully_adjusted_permutation": {
+    "model": "group + global_mean + log10_nuclei",
+    "n_permutations": 10000,
+    "permutation_p": 0.6735,
+    "pin1_beta": -0.06341807970593666
+  },
+  "global_shift_diagnostics": {
+    "frac_genes_p_lt_0.05_unadjusted": 0.2175424248619914,
+    "mean_global_log2expr_CTE": 3.064243722249762,
+    "mean_global_log2expr_Control": 3.2044425120694298,
+    "mean_nuclei_CTE": 6896.454545454545,
+    "mean_nuclei_Control": 10367.0,
+    "reading": "23.5% of genes at p<0.05 against a 5% null means a genome-wide shift is present; a single-gene claim must be read against that."
+  },
+  "honesty_limitations": [
+    "GSE261807 carries NO donor age field in GEO (only tissue and group), so this contrast cannot be age-adjusted. The bulk-tissue result showed age explains 94% of the PIN1 decrease, so an unadjusted snRNA contrast cannot be treated as independent evidence of a disease effect.",
+    "The series is explicitly a YOUNG cohort ('young athletes'), which limits the age range and therefore the confounding, but does not eliminate it.",
+    "Control donors average 33% more nuclei than CTE donors; nuclei count is modelled here as a covariate but may not capture all composition differences.",
+    "Pseudobulk discards cell-type resolution; a change confined to one cell type is diluted.",
+    "Not medical advice, no clinical implication."
+  ],
+  "medical_advice": false,
+  "models": [
+    {
+      "dof": 17,
+      "frac_genes_p_lt_0.05": 0.2175424248619914,
+      "model": "unadjusted",
+      "n_covariates": 2,
+      "n_genes_q_lt_0.05": 242,
+      "pin1_beta": -0.45221376902751304,
+      "pin1_p": 0.021761358047208246,
+      "pin1_pct_rank_most_negative": 11.494581885095073,
+      "pin1_q": 0.16910518304559188,
+      "pin1_se": 0.1970853204766276,
+      "pin1_t": -2.294507616974655
+    },
+    {
+      "dof": 16,
+      "frac_genes_p_lt_0.05": 0.08595379268043345,
+      "model": "group + global_mean",
+      "n_covariates": 3,
+      "n_genes_q_lt_0.05": 2,
+      "pin1_beta": -0.10426119039705695,
+      "pin1_p": 0.5115865702336311,
+      "pin1_pct_rank_most_negative": 28.43590267838888,
+      "pin1_q": 0.8737236940473111,
+      "pin1_se": 0.1588453302933756,
+      "pin1_t": -0.6563692505438732
+    },
+    {
+      "dof": 16,
+      "frac_genes_p_lt_0.05": 0.07842976896340216,
+      "model": "group + log10_nuclei",
+      "n_covariates": 3,
+      "n_genes_q_lt_0.05": 7,
+      "pin1_beta": -0.32896064852886076,
+      "pin1_p": 0.1418353232610533,
+      "pin1_pct_rank_most_negative": 16.71232876712329,
+      "pin1_q": 0.7099961341364117,
+      "pin1_se": 0.22393651508935913,
+      "pin1_t": -1.468990657453042
+    },
+    {
+      "dof": 15,
+      "frac_genes_p_lt_0.05": 0.0770803516663259,
+      "model": "group + global_mean + log10_nuclei",
+      "n_covariates": 4,
+      "n_genes_q_lt_0.05": 2,
+      "pin1_beta": -0.06341807970593681,
+      "pin1_p": 0.7141645135913985,
+      "pin1_pct_rank_most_negative": 37.06808423635248,
+      "pin1_q": 0.9508119817335108,
+      "pin1_se": 0.17314628192008719,
+      "pin1_t": -0.36626879308448784
+    }
+  ],
+  "n_CTE": 11,
+  "n_Control": 8,
+  "n_genes_tested": 24455
+}

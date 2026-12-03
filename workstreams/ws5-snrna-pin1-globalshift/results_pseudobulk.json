@@ -1,0 +1,127 @@
+{
+  "composition_check": {
+    "corr_pin1_vs_nuclei_per_donor": 0.3218397615322195,
+    "interpretation": "Pseudobulk sums all nuclei per donor, so a per-cell PIN1 change survives this test while a pure cell-type-mix change would show as a group difference in nuclei counts or in marker genes, not as a per-cell PIN1 shift.",
+    "nuclei_by_group": {
+      "CTE": {
+        "max": 12568.0,
+        "mean": 6896.454545454545,
+        "min": 2042.0
+      },
+      "Control": {
+        "max": 14345.0,
+        "mean": 10367.0,
+        "min": 6117.0
+      },
+      "RHI": {
+        "max": 14124.0,
+        "mean": 7854.333333333333,
+        "min": 2558.0
+      }
+    }
+  },
+  "contrast_CTE_vs_Control": {
+    "ci95_welch": [
+      -0.8332917916320768,
+      -0.07113574642294956
+    ],
+    "genome_wide": {
+      "frac_genes_p_lt_0.05": 0.23451236965855654,
+      "n_genes_q_lt_0.05": 443,
+      "n_genes_tested": 24455,
+      "pin1_pct_rank_most_negative_first": 11.789000204457166
+    },
+    "n_CTE": 11,
+    "n_Control": 8,
+    "n_permutations": 10000,
+    "permutation_p": 0.0364,
+    "pin1_diff_log2": -0.4522137690275132,
+    "pin1_mean_log2cpm_CTE": 4.730405820636123,
+    "pin1_mean_log2cpm_Control": 5.182619589663636,
+    "welch_p": 0.020025340302612937,
+    "welch_se": 0.1944275625533488,
+    "welch_t": -2.325872747097936
+  },
+  "contrast_three_level": {
+    "anova_F": 2.54094081631962,
+    "anova_df": [
+      2,
+      25
+    ],
+    "by_group": {
+      "CTE": {
+        "mean_log2cpm": 4.730405820636123,
+        "mean_nuclei": 6896.454545454545,
+        "median_log2cpm": 4.715430145055658,
+        "n_donors": 11,
+        "sd": 0.4379185026432275
+      },
+      "Control": {
+        "mean_log2cpm": 5.182619589663636,
+        "mean_nuclei": 10367.0,
+        "median_log2cpm": 5.174677830957842,
+        "n_donors": 8,
+        "sd": 0.4036652374769007
+      },
+      "RHI": {
+        "mean_log2cpm": 4.846376972810075,
+        "mean_nuclei": 7854.333333333333,
+        "median_log2cpm": 4.9138496786997505,
+        "n_donors": 9,
+        "sd": 0.47004450612715754
+      }
+    },
+    "note": "F reported without a p-value approximation; the donor-level permutation above is the primary inference."
+  },
+  "created_at": "2026-12-03",
+  "dataset": {
+    "accession": "GSE261807",
+    "assay": "10x snRNA-seq, cellranger-6.0.1, dorsolateral frontal cortex",
+    "donor_ids": [
+      "GSM8152382_S1_CTE",
+      "GSM8152383_S2_CTE",
+      "GSM8152384_S3_RHI",
+      "GSM8152385_S4_CTE",
+      "GSM8152386_S5_RHI",
+      "GSM8152387_S7_CTE",
+      "GSM8152388_S8_Control",
+      "GSM8152389_S9_Control",
+      "GSM8152390_S11_RHI",
+      "GSM8152391_S12_RHI",
+      "GSM8152392_S14_Control",
+      "GSM8152393_S15_Control",
+      "GSM8152394_S16_CTE",
+      "GSM8152395_S17_CTE",
+      "GSM8152396_S18_Control",
+      "GSM8152397_S19_RHI",
+      "GSM8152398_S20_CTE",
+      "GSM8152399_S22_RHI",
+      "GSM8152400_S23_CTE",
+      "GSM8152401_S24_Control",
+      "GSM8152402_S26_CTE",
+      "GSM8152403_S27_Control",
+      "GSM8152404_S28_RHI",
+      "GSM8152405_S30_CTE",
+      "GSM8152406_S31_Control",
+      "GSM8152407_S32_RHI",
+      "GSM8152408_S34_CTE",
+      "GSM8152409_S35_RHI"
+    ],
+    "groups": {
+      "CTE": 11,
+      "Control": 8,
+      "RHI": 9
+    },
+    "n_donors": 28,
+    "normalisation": "pseudobulk per donor, median-ratio size factors, log2(CPM+1)",
+    "pmid": "40963024",
+    "unit_of_replication": "donor (nuclei within a donor are not independent)"
+  },
+  "honesty_limitations": [
+    "Pseudobulk per donor discards cell-type resolution: a change confined to one cell type is diluted by the others.",
+    "No age covariate is included in this contrast; the bulk-tissue result already showed age dominates a PIN1 difference, so an unadjusted snRNA contrast must be read with that in mind.",
+    "n=19 donors for the primary contrast is small; the permutation p is the defensible inference, not the Welch p.",
+    "This is not medical advice and carries no clinical implication."
+  ],
+  "medical_advice": false
+}
