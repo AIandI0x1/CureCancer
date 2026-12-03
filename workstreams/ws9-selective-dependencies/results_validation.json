@@ -1,0 +1,624 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "known_dependency_recovery": {
+      "known_in_top60": [
+        "NMNAT1",
+        "KLF5",
+        "ELMO2",
+        "CBFB",
+        "ATP1B3",
+        "MTHFD1",
+        "TUBB4B",
+        "STAMBP",
+        "CYB5B",
+        "STX4",
+        "SREBF1",
+        "FIS1",
+        "DNAJC19",
+        "ACSL3",
+        "PMM2",
+        "IRS2",
+        "PTDSS1",
+        "SLC7A5",
+        "YAP1",
+        "STXBP3",
+        "ZFP36L1",
+        "HNF1B",
+        "TIPARP",
+        "DARS2",
+        "CMIP",
+        "VPS4A",
+        "WWTR1",
+        "PAXIP1",
+        "MARK2"
+      ],
+      "n_curated_known": 31,
+      "n_recovered_in_top60": 29,
+      "reading": "A valid selectivity ranking should surface a substantial share of independently published lineage dependencies.",
+      "recovered": {
+        "ACSL3": {
+          "citation": "fatty-acid activation dependency in cancer",
+          "rank": 14
+        },
+        "ATP1B3": {
+          "citation": "Na/K-ATPase subunit dependency",
+          "rank": 5
+        },
+        "CBFB": {
+          "citation": "core-binding-factor AML, CBFB-MYH11 inv(16); CBF complex essential in AML (PMC6966602)",
+          "rank": 4
+        },
+        "CMIP": {
+          "citation": "scaffold protein dependency",
+          "rank": 26
+        },
+        "CYB5B": {
+          "citation": "cytochrome b5 dependency",
+          "rank": 9
+        },
+        "DARS2": {
+          "citation": "mitochondrial aspartyl-tRNA synthetase dependency",
+          "rank": 25
+        },
+        "DNAJC19": {
+          "citation": "mitochondrial import dependency",
+          "rank": 13
+        },
+        "ELMO2": {
+          "citation": "Rac GTPase adaptor dependency",
+          "rank": 3
+        },
+        "FIS1": {
+          "citation": "mitochondrial fission dependency",
+          "rank": 12
+        },
+        "HNF1B": {
+          "citation": "ccRCC lineage dependency; Patel et al., Cancer Discovery 2022 (CRISPR screens); DMF degrades HNF1B in ccRCC (PMC11802756)",
+          "rank": 23
+        },
+        "IRS2": {
+          "citation": "insulin receptor substrate 2, lineage-survival dependency",
+          "rank": 16
+        },
+        "KLF5": {
+          "citation": "selectively essential in squamous and GI epithelial cancers; Cancer Research 2021 (PMID 33115806), ~22.5% of lines",
+          "rank": 2
+        },
+        "MARK2": {
+          "citation": "kinase dependency in epithelial cancers",
+          "rank": 30
+        },
+        "MTHFD1": {
+          "citation": "one-carbon metabolism dependency; folate pathway",
+          "rank": 6
+        },
+        "NMNAT1": {
+          "citation": "NAD synthesis dependency",
+          "rank": 1
+        },
+        "PAXIP1": {
+          "citation": "DNA damage response dependency",
+          "rank": 29
+        },
+        "PMM2": {
+          "citation": "glycosylation dependency",
+          "rank": 15
+        },
+        "PTDSS1": {
+          "citation": "phosphatidylserine synthase dependency",
+          "rank": 17
+        },
+        "SLC7A5": {
+          "citation": "LAT1 amino-acid transporter dependency in proliferating tumour cells",
+          "rank": 18
+        },
+        "SREBF1": {
+          "citation": "lipogenesis dependency in cancer; SCD/SREBP axis",
+          "rank": 11
+        },
+        "STAMBP": {
+          "citation": "deubiquitinase dependency",
+          "rank": 8
+        },
+        "STX4": {
+          "citation": "SNARE trafficking dependency",
+          "rank": 10
+        },
+        "STXBP3": {
+          "citation": "SNARE regulatory dependency",
+          "rank": 21
+        },
+        "TIPARP": {
+          "citation": "PARP-family ADP-ribosyltransferase dependency",
+          "rank": 24
+        },
+        "TUBB4B": {
+          "citation": "tubulin isotype dependency",
+          "rank": 7
+        },
+        "VPS4A": {
+          "citation": "ESCRT trafficking dependency",
+          "rank": 27
+        },
+        "WWTR1": {
+          "citation": "TAZ paralog of YAP1, Hippo pathway dependency",
+          "rank": 28
+        },
+        "YAP1": {
+          "citation": "Hippo pathway oncogenic dependency across epithelial cancers",
+          "rank": 19
+        },
+        "ZFP36L1": {
+          "citation": "mRNA stability regulator dependency",
+          "rank": 22
+        }
+      },
+      "verdict": "PASS"
+    },
+    "null_calibration": {
+      "n_null_genes_sampled": 29,
+      "n_observed_above_null_max": 60,
+      "null_score_max": 1.5589726913022355,
+      "null_score_mean": 0.470467887234325,
+      "null_score_p95": 1.359605353705531,
+      "observed_top60_median_score": 2.2485685702547453,
+      "observed_top60_min_score": 2.082746348319159,
+      "reading": "If the whole top 60 clears the 95th percentile of a column-shuffled null, the ranking is not an artifact of the score formula.",
+      "verdict": "PASS"
+    },
+    "pan_essential_recovery": {
+      "frac_essential_gap": 0.8954817165751285,
+      "kept_mean_effect": 0.08264358651611571,
+      "kept_mean_frac_essential": 0.03651875598614488,
+      "kept_sd_of_mean_effect": 0.19418029380590457,
+      "machinery_composition_descriptive": {
+        "family_breakdown": {
+          "COPI/COPII": 5,
+          "DNA replication": 20,
+          "RNA polymerase": 19,
+          "V-ATPase": 8,
+          "aminoacyl-tRNA synthetase": 20,
+          "anaphase promoting complex": 6,
+          "chaperonin/heat shock": 12,
+          "cytosolic ribosome": 67,
+          "exosome/RNA processing": 29,
+          "glycosylation": 4,
+          "mito ribosome": 1,
+          "mitochondrial import/protease": 5,
+          "nuclear pore": 9,
+          "proteasome": 30,
+          "spliceosome": 74,
+          "translation initiation/elongation": 30,
+          "vesicle trafficking": 7
+        },
+        "frac_of_removed_set": 0.36847710330138445,
+        "n_identifiable_core_machinery": 346,
+        "note": "Descriptive only. The remainder are other essential processes (ATPases, metabolism, chromatin, trafficking) that no regex list enumerates; this is not a pass/fail gate."
+      },
+      "mean_effect_gap": 1.5674927456670982,
+      "n_genes_retained": 17591,
+      "n_pan_essential_removed": 939,
+      "reading": "The filter must remove genes that are uniformly essential (very negative mean effect, high fraction of dependent lines) and retain genes that are not. The gaps between the two populations are the test.",
+      "removed_mean_effect": -1.4848491591509825,
+      "removed_mean_frac_essential": 0.9320004725612734,
+      "removed_sd_of_mean_effect": 0.5603774874827789,
+      "verdict": "PASS"
+    }
+  },
+  "created_at": "2026-12-03",
+  "dataset": "DepMap Public 26Q3 Chronos gene effect, 1268 lines x 18530 genes",
+  "honesty_limitations": [
+    "The curated known list is my reading of published literature, verified by web search on 2026-12-03; it is not exhaustive and its size affects check 2.",
+    "Recovering known genes validates the METHOD, not any individual unstudied candidate.",
+    "An unstudied gene scoring high here is a hypothesis for follow-up, not a target and not a therapy.",
+    "No lineage annotation was available, so no tissue-specific claim is made.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "unstudied_candidates_top60": [
+    {
+      "entrez_col": "C3orf38 (285237)",
+      "frac_essential": 0.14285714285714285,
+      "gene": "C3orf38",
+      "mean_effect_essential": -0.8064642101956461,
+      "mean_effect_rest": -0.07647392471227754,
+      "median_effect_all": -0.11064012335344565,
+      "n_essential_lines": 179,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9450549450549449,
+      "selectivity_score": 2.358671071487154,
+      "separation_sd": 3.094747515108736
+    },
+    {
+      "entrez_col": "POLE3 (54107)",
+      "frac_essential": 0.14046288906624102,
+      "gene": "POLE3",
+      "mean_effect_essential": -0.8536467658469123,
+      "mean_effect_rest": -0.04966632075668984,
+      "median_effect_all": -0.09155654556005598,
+      "n_essential_lines": 176,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9266376082018539,
+      "selectivity_score": 2.2347134852443182,
+      "separation_sd": 2.8250993686649277
+    },
+    {
+      "entrez_col": "KNTC1 (9735)",
+      "frac_essential": 0.15802075019952114,
+      "gene": "KNTC1",
+      "mean_effect_essential": -0.7448712204517062,
+      "mean_effect_rest": -0.10203712468696197,
+      "median_effect_all": -0.1510422784883326,
+      "n_essential_lines": 198,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9679169992019155,
+      "selectivity_score": 2.2209515337217107,
+      "separation_sd": 3.0804897585276896
+    },
+    {
+      "entrez_col": "DERL2 (51009)",
+      "frac_essential": 0.15323224261771748,
+      "gene": "DERL2",
+      "mean_effect_essential": -0.8309090272492407,
+      "mean_effect_rest": -0.09803356899875001,
+      "median_effect_all": -0.1418629835491435,
+      "n_essential_lines": 192,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9870710295291302,
+      "selectivity_score": 2.195697588176432,
+      "separation_sd": 2.677137280973696
+    },
+    {
+      "entrez_col": "SLC25A28 (81894)",
+      "frac_essential": 0.13168395849960096,
+      "gene": "SLC25A28",
+      "mean_effect_essential": -0.86747308749917,
+      "mean_effect_rest": -0.039315287489330615,
+      "median_effect_all": -0.06631553673193015,
+      "n_essential_lines": 165,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8591073730738535,
+      "selectivity_score": 2.1925781714846417,
+      "separation_sd": 2.9420607065606106
+    },
+    {
+      "entrez_col": "RNASEH2A (10535)",
+      "frac_essential": 0.15722266560255388,
+      "gene": "RNASEH2A",
+      "mean_effect_essential": -0.7490498324687481,
+      "mean_effect_rest": -0.09927071600794701,
+      "median_effect_all": -0.1461798896683142,
+      "n_essential_lines": 197,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9711093375897846,
+      "selectivity_score": 2.1900799663241126,
+      "separation_sd": 3.0107946194488253
+    },
+    {
+      "entrez_col": "ZEB2 (9839)",
+      "frac_essential": 0.11811652035115722,
+      "gene": "ZEB2",
+      "mean_effect_essential": -0.8418057494596394,
+      "mean_effect_rest": 0.004427224319469507,
+      "median_effect_all": 0.008366447353694753,
+      "n_essential_lines": 148,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.7547424642396708,
+      "selectivity_score": 2.1892951139980106,
+      "separation_sd": 3.445828309942363
+    },
+    {
+      "entrez_col": "PDS5A (23244)",
+      "frac_essential": 0.16839584996009577,
+      "gene": "PDS5A",
+      "mean_effect_essential": -0.8527161405119366,
+      "mean_effect_rest": -0.04878533633508429,
+      "median_effect_all": -0.12224845489817017,
+      "n_essential_lines": 211,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.926416600159617,
+      "selectivity_score": 2.185356833130431,
+      "separation_sd": 2.7663781666958873
+    },
+    {
+      "entrez_col": "RFK (55312)",
+      "frac_essential": 0.1923383878691141,
+      "gene": "RFK",
+      "mean_effect_essential": -0.7618326509238854,
+      "mean_effect_rest": -0.1102101007812648,
+      "median_effect_all": -0.17193660145103268,
+      "n_essential_lines": 241,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8306464485235436,
+      "selectivity_score": 2.1697131332703306,
+      "separation_sd": 3.4286765988508368
+    },
+    {
+      "entrez_col": "DLD (1738)",
+      "frac_essential": 0.14365522745411013,
+      "gene": "DLD",
+      "mean_effect_essential": -0.7293948945969722,
+      "mean_effect_rest": -0.05421812946854741,
+      "median_effect_all": -0.09081903186432314,
+      "n_essential_lines": 180,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9511940573393086,
+      "selectivity_score": 2.1636123067841497,
+      "separation_sd": 3.1185132641736644
+    },
+    {
+      "entrez_col": "NFKBIE (4794)",
+      "frac_essential": 0.1484437350359138,
+      "gene": "NFKBIE",
+      "mean_effect_essential": -0.7214940410529896,
+      "mean_effect_rest": -0.189469647216005,
+      "median_effect_all": -0.23852153943465165,
+      "n_essential_lines": 186,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9880287310454907,
+      "selectivity_score": 2.1606459567522553,
+      "separation_sd": 3.030967551885898
+    },
+    {
+      "entrez_col": "RRAGC (64121)",
+      "frac_essential": 0.1596169193934557,
+      "gene": "RRAGC",
+      "mean_effect_essential": -0.754972351744106,
+      "mean_effect_rest": -0.055837018983889784,
+      "median_effect_all": -0.11431655415560496,
+      "n_essential_lines": 200,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9615323224261773,
+      "selectivity_score": 2.158311790859546,
+      "separation_sd": 2.9731666182582766
+    },
+    {
+      "entrez_col": "CCNC (892)",
+      "frac_essential": 0.16201117318435754,
+      "gene": "CCNC",
+      "mean_effect_essential": -0.7616170018843994,
+      "mean_effect_rest": -0.024892227948399404,
+      "median_effect_all": -0.12746306602409765,
+      "n_essential_lines": 203,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9519553072625699,
+      "selectivity_score": 2.152113217727285,
+      "separation_sd": 2.9683282474163435
+    },
+    {
+      "entrez_col": "DSCC1 (79075)",
+      "frac_essential": 0.1420590582601756,
+      "gene": "DSCC1",
+      "mean_effect_essential": -0.7580541589113854,
+      "mean_effect_rest": -0.010963253925512345,
+      "median_effect_all": -0.08336410289632794,
+      "n_essential_lines": 178,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9389158327705814,
+      "selectivity_score": 2.1418255876050463,
+      "separation_sd": 3.0092426282676903
+    },
+    {
+      "entrez_col": "MARCHF5 (54708)",
+      "frac_essential": 0.20176211453744494,
+      "gene": "MARCHF5",
+      "mean_effect_essential": -0.9126940290388673,
+      "mean_effect_rest": -0.03371893509094542,
+      "median_effect_all": -0.09417398597784152,
+      "n_essential_lines": 229,
+      "n_lines_valid": 1135,
+      "prevalence_weight": 0.7929515418502203,
+      "selectivity_score": 2.141250577262456,
+      "separation_sd": 2.958663921032147
+    },
+    {
+      "entrez_col": "VMA21 (203547)",
+      "frac_essential": 0.15323224261771748,
+      "gene": "VMA21",
+      "mean_effect_essential": -0.7271705948409518,
+      "mean_effect_rest": -0.10839707558809598,
+      "median_effect_all": -0.14932142490255262,
+      "n_essential_lines": 192,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9870710295291302,
+      "selectivity_score": 2.1407499620629653,
+      "separation_sd": 2.9825053456871773
+    },
+    {
+      "entrez_col": "CARS2 (79587)",
+      "frac_essential": 0.1380686352753392,
+      "gene": "CARS2",
+      "mean_effect_essential": -0.7517761852112715,
+      "mean_effect_rest": -0.03217986268265128,
+      "median_effect_all": -0.080098062794286,
+      "n_essential_lines": 173,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9082202713487629,
+      "selectivity_score": 2.140091790777341,
+      "separation_sd": 3.134387206604869
+    },
+    {
+      "entrez_col": "CEPT1 (10390)",
+      "frac_essential": 0.12928970470869913,
+      "gene": "CEPT1",
+      "mean_effect_essential": -0.8044330979561216,
+      "mean_effect_rest": -0.11255335524568043,
+      "median_effect_all": -0.13757727089512162,
+      "n_essential_lines": 162,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8406900362207625,
+      "selectivity_score": 2.139165378161466,
+      "separation_sd": 3.1631408417105162
+    },
+    {
+      "entrez_col": "FOSL1 (8061)",
+      "frac_essential": 0.1340782122905028,
+      "gene": "FOSL1",
+      "mean_effect_essential": -0.7657670880916883,
+      "mean_effect_rest": 0.0026072124372020565,
+      "median_effect_all": -0.025960642384299654,
+      "n_essential_lines": 168,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8775247099269445,
+      "selectivity_score": 2.1366885468761385,
+      "separation_sd": 3.1796928534402413
+    },
+    {
+      "entrez_col": "PKN2 (5586)",
+      "frac_essential": 0.15802075019952114,
+      "gene": "PKN2",
+      "mean_effect_essential": -0.7536383911984128,
+      "mean_effect_rest": -0.05634182817296729,
+      "median_effect_all": -0.12527582784853028,
+      "n_essential_lines": 198,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9679169992019155,
+      "selectivity_score": 2.128609095313502,
+      "separation_sd": 2.9180637960989078
+    },
+    {
+      "entrez_col": "ATIC (471)",
+      "frac_essential": 0.2011173184357542,
+      "gene": "ATIC",
+      "mean_effect_essential": -0.8293018625596722,
+      "mean_effect_rest": -0.022928432833916008,
+      "median_effect_all": -0.07151595661021343,
+      "n_essential_lines": 252,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.7955307262569833,
+      "selectivity_score": 2.1252848700070897,
+      "separation_sd": 3.221421488869795
+    },
+    {
+      "entrez_col": "ARHGEF7 (8874)",
+      "frac_essential": 0.18834796488427774,
+      "gene": "ARHGEF7",
+      "mean_effect_essential": -0.8064843167847681,
+      "mean_effect_rest": -0.0422732734254019,
+      "median_effect_all": -0.12005630111673146,
+      "n_essential_lines": 236,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8466081404628891,
+      "selectivity_score": 2.1240693805716626,
+      "separation_sd": 3.1109306661452742
+    },
+    {
+      "entrez_col": "SDHA (6389)",
+      "frac_essential": 0.13647246608140462,
+      "gene": "SDHA",
+      "mean_effect_essential": -0.7611611784394025,
+      "mean_effect_rest": -0.0021310404005698614,
+      "median_effect_all": -0.06471806778166667,
+      "n_essential_lines": 171,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8959420467800355,
+      "selectivity_score": 2.1205236117148654,
+      "separation_sd": 3.1094713823159825
+    },
+    {
+      "entrez_col": "CENPP (401541)",
+      "frac_essential": 0.15403032721468476,
+      "gene": "CENPP",
+      "mean_effect_essential": -0.7251086999912337,
+      "mean_effect_rest": -0.08733784791318987,
+      "median_effect_all": -0.14159634351280442,
+      "n_essential_lines": 193,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.983878691141261,
+      "selectivity_score": 2.1189504711426124,
+      "separation_sd": 2.970134626433717
+    },
+    {
+      "entrez_col": "DCPS (28960)",
+      "frac_essential": 0.1340782122905028,
+      "gene": "DCPS",
+      "mean_effect_essential": -0.7580673087772525,
+      "mean_effect_rest": -0.011502390505505514,
+      "median_effect_all": -0.07330785873915292,
+      "n_essential_lines": 168,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8775247099269445,
+      "selectivity_score": 2.1180566984262543,
+      "separation_sd": 3.1839809362854905
+    },
+    {
+      "entrez_col": "UXS1 (80146)",
+      "frac_essential": 0.1707901037509976,
+      "gene": "UXS1",
+      "mean_effect_essential": -0.9158839782289219,
+      "mean_effect_rest": -0.08300880118259374,
+      "median_effect_all": -0.12094049596383956,
+      "n_essential_lines": 214,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9168395849960097,
+      "selectivity_score": 2.098909528073537,
+      "separation_sd": 2.4995389072644993
+    },
+    {
+      "entrez_col": "DPH6 (89978)",
+      "frac_essential": 0.15482841181165202,
+      "gene": "DPH6",
+      "mean_effect_essential": -0.7055146923056376,
+      "mean_effect_rest": -0.1377431088361657,
+      "median_effect_all": -0.19424778355781772,
+      "n_essential_lines": 194,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.980686352753392,
+      "selectivity_score": 2.0975221822809997,
+      "separation_sd": 3.0315893195622685
+    },
+    {
+      "entrez_col": "NDUFV2 (4729)",
+      "frac_essential": 0.13248204309656825,
+      "gene": "NDUFV2",
+      "mean_effect_essential": -0.7337334833061208,
+      "mean_effect_rest": -0.02453339663339474,
+      "median_effect_all": -0.07327265865356826,
+      "n_essential_lines": 166,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8652464853582172,
+      "selectivity_score": 2.0926115364144295,
+      "separation_sd": 3.29617630577142
+    },
+    {
+      "entrez_col": "FADD (8772)",
+      "frac_essential": 0.11731843575418995,
+      "gene": "FADD",
+      "mean_effect_essential": -0.8877517289477472,
+      "mean_effect_rest": 0.007071496104460798,
+      "median_effect_all": -0.006821489908871589,
+      "n_essential_lines": 147,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.7486033519553073,
+      "selectivity_score": 2.089318919152491,
+      "separation_sd": 3.1438472926684926
+    },
+    {
+      "entrez_col": "GART (2618)",
+      "frac_essential": 0.1931364724660814,
+      "gene": "GART",
+      "mean_effect_essential": -0.8088461755637698,
+      "mean_effect_rest": 0.006327952281065282,
+      "median_effect_all": -0.04935435417054053,
+      "n_essential_lines": 242,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.8274541101356745,
+      "selectivity_score": 2.087638062379617,
+      "separation_sd": 3.119215300622208
+    },
+    {
+      "entrez_col": "PGM3 (5238)",
+      "frac_essential": 0.1372705506783719,
+      "gene": "PGM3",
+      "mean_effect_essential": -0.7022293549421622,
+      "mean_effect_rest": 0.034176298272773846,
+      "median_effect_all": 0.01502080353798986,
+      "n_essential_lines": 172,
+      "n_lines_valid": 1253,
+      "prevalence_weight": 0.9020811590643992,
+      "selectivity_score": 2.082746348319159,
+      "separation_sd": 3.2878484379768995
+    }
+  ]
+}
