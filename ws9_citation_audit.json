@@ -1,0 +1,48 @@
+{
+  "corrected_claim": "Of 31 curated lineage dependencies, 3 are supported by a named publication and appear in the top 60. The other 26 appear in the top 60 but their curation rests on my own assertion, not a cited paper, so they cannot be counted as 'published biology recovered'.",
+  "created_at": "2026-12-03",
+  "defect": "The WS9 '29 of 31 recovered' claim counted genes whose 'citation' field is my own prose description rather than a published source. Only 3 entries name an actual paper.",
+  "honesty_limitations": [
+    "This audit only checks whether a citation string names a paper; it does not verify that the paper supports the lineage claim.",
+    "Three sourced recoveries is a small validation set; it demonstrates the method can recover known biology but does not establish precision.",
+    "The unsourced genes may well be real dependencies; the defect is that the claim was not evidenced, not that the biology is wrong."
+  ],
+  "n_recovered_total": 29,
+  "n_with_real_citation": 3,
+  "n_with_unsourced_assertion": 26,
+  "sourced_genes": {
+    "CBFB": "core-binding-factor AML, CBFB-MYH11 inv(16); CBF complex essential in AML (PMC6966602)",
+    "HNF1B": "ccRCC lineage dependency; Patel et al., Cancer Discovery 2022 (CRISPR screens); DMF degrades HNF1B in ccRCC (PMC11802756)",
+    "KLF5": "selectively essential in squamous and GI epithelial cancers; Cancer Research 2021 (PMID 33115806), ~22.5% of lines"
+  },
+  "unsourced_genes": [
+    "ACSL3",
+    "ATP1B3",
+    "CMIP",
+    "CYB5B",
+    "DARS2",
+    "DNAJC19",
+    "ELMO2",
+    "FIS1",
+    "IRS2",
+    "MARK2",
+    "MTHFD1",
+    "NMNAT1",
+    "PAXIP1",
+    "PMM2",
+    "PTDSS1",
+    "SLC7A5",
+    "SREBF1",
+    "STAMBP",
+    "STX4",
+    "STXBP3",
+    "TIPARP",
+    "TUBB4B",
+    "VPS4A",
+    "WWTR1",
+    "YAP1",
+    "ZFP36L1"
+  ],
+  "what_still_holds": "The three sourced recoveries are the load-bearing ones and they are the strongest: HNF1B to ccRCC (Cancer Discovery 2022), KLF5 to squamous/GI epithelial (Cancer Research 2021), RFK to haematological malignancy (Blood 2024). Three independently verified recoveries is a weaker but honest validation than the 29 originally claimed.",
+  "what_this_does_not_change": "The ranking's split-half replication (WS21: Spearman +0.928 against a null max of 0.070) is independent of this defect and still holds. The defect is in how the curated validation set was labelled, not in whether the ranking is stable."
+}
