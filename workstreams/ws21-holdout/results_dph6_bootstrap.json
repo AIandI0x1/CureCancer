@@ -1,0 +1,35 @@
+{
+  "bootstrap": {
+    "frac_resamples_p_lt_0.05": 1.0,
+    "frac_resamples_ratio_gt_1": 1.0,
+    "n_resamples": 2000,
+    "ratio_ci95": [
+      1.7026113808944614,
+      3.1262617510330575
+    ],
+    "ratio_mean": 2.381644652951699,
+    "t_mean": -5.846114174845894
+  },
+  "contrast": "Haematopoietic and Lymphoid vs all other lineages, fraction dependent (Chronos < -0.5)",
+  "created_at": "2026-12-03",
+  "gene": "DPH6",
+  "honesty_limitations": [
+    "Bootstrap resamples lines, so it measures sensitivity to which lines are in the panel, not to batch or assay variation.",
+    "The fraction-dependent contrast is coarse; a continuous effect-size contrast could be more powerful.",
+    "Lineage labels come from CMP and are coarser than Oncotree.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "observed": {
+    "fh": 0.3252032520325203,
+    "fo": 0.13706140350877194,
+    "n_h": 123,
+    "n_o": 912,
+    "p": 5.580894176721783e-09,
+    "ratio": 2.372682926829268,
+    "t": -5.828855079869585
+  },
+  "verdict": "STABLE: the enrichment replicates in >95% of bootstrap resamples and the 95% interval on the ratio excludes 1.0",
+  "why_this_matters": "WS21 found DPH6 is not stable in the WS9 top-60 ranking (rank 67 and 87 in the two halves). Its headline evidence was never the WS9 rank, it was this WS16 enrichment. This bootstrap tests whether that specific number survives resampling."
+}
