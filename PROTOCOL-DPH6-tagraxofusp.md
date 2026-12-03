@@ -1,6 +1,16 @@
 # Wet-lab protocol: does DPH6 dependency predict tagraxofusp sensitivity?
 
-**Status:** proposed, not executed. This repository has no cells, plate reader, or biologic.
+**Status:** ⚠️ **ALREADY EXECUTED IN THE LITERATURE — DO NOT RUN THIS AS A NOVEL STUDY.**
+
+**Retracted as a novel proposal on 2026-12-03 by WS23.** Every element of this design was published
+in **J Clin Invest 2019;129(11):5005-5019 (PMID 31437130)**, Togami et al., Dana-Farber/Broad/
+Brigham/Stemline: CD123 expression plus intact diphthamide pathway as the two determinants of
+tagraxofusp response, DPH1 CpG methylation as the resistance mechanism, azacitidine restoring
+sensitivity, an ADP-ribosylation assay as a candidate biomarker, and patient-derived xenografts
+supporting the combination, which went on to a phase 1 trial.
+
+This document is retained as a record of what this repository proposed and why it was wrong, not as
+a protocol to execute. See `ws23/WS23-RESULT.md` and the retraction in `FINDINGS.md` §2.5b.
 **Derived from:** WS20 (two-gate candidate set), WS16/WS22 (DPH6 enrichment and specificity), WS21 (bootstrap), WS17 (failed proxy).
 **Not medical advice. Not a treatment recommendation.**
 

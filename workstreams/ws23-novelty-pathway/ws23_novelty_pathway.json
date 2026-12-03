@@ -1,0 +1,1002 @@
+{
+  "checked_at": "2026-12-03T21:39:07Z",
+  "honest_limitations": [
+    "PubMed abstracts only; a paper that discusses the pathway without naming it in the abstract is still missed.",
+    "Counts are not relevance: a hit may be tangential, and a zero may reflect indexing rather than absence.",
+    "Pathway-level prior art does not mean the specific gene-level claim has been tested; it means the surrounding claim has.",
+    "This audit cannot tell whether a paper's finding agrees with mine, only that it exists.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "results": [
+    {
+      "gene": "DPH6",
+      "note": "the gene symbol returns nothing, but the pathway it belongs to is actively studied. The gene-level claim may still be unexamined; the pathway-level claim is not novel.",
+      "pathway": "diphthamide",
+      "queries": {
+        "narrow": {
+          "count": 0,
+          "term": "DPH6 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": []
+        },
+        "pathway": {
+          "count": 11,
+          "term": "diphthamide AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Sep 8",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "42685085",
+              "title": "Changes in the transcriptome and synthetic lethal dependencies following KRAS mutant expression reveal profound tissue specificity."
+            },
+            {
+              "date": "2026 Mar 24",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "41838915",
+              "title": "Lethal toxin-equipped effector cells for the potential treatment of cancer."
+            },
+            {
+              "date": "2025 Dec 11",
+              "journal": "bioRxiv",
+              "pmid": "41415421",
+              "title": "Engineering immunotoxin-equipped effector cells and evaluation in primary human immune cells."
+            },
+            {
+              "date": "2025 Mar 13",
+              "journal": "Mol Med",
+              "pmid": "40082762",
+              "title": "Genome-wide screening in human embryonic stem cells identifies genes and pathways involved in the p53 pathway."
+            },
+            {
+              "date": "2023 Feb 28",
+              "journal": "Cell Rep",
+              "pmid": "36753415",
+              "title": "CRISPR screening reveals a dependency on ribosome recycling for efficient SARS-CoV-2 programmed ribosomal frameshifting and viral replication."
+            },
+            {
+              "date": "2019 Nov 1",
+              "journal": "J Clin Invest",
+              "pmid": "31437130",
+              "title": "DNA methyltransferase inhibition overcomes diphthamide pathway deficiencies underlying CD123-targeted treatment resistance."
+            },
+            {
+              "date": "2018 Dec 28",
+              "journal": "Genes (Basel)",
+              "pmid": "30597914",
+              "title": "Roles of Elongator Dependent tRNA Modification Pathways in Neurodegeneration and Cancer."
+            },
+            {
+              "date": "2019 Mar 26",
+              "journal": "Biol Chem",
+              "pmid": "30218597",
+              "title": "Interplay between reversible phosphorylation and irreversible ADP-ribosylation of eukaryotic translation elongation factor 2."
+            },
+            {
+              "date": "2017 Aug 3",
+              "journal": "Sci Rep",
+              "pmid": "28775286",
+              "title": "Elp3 and Dph3 of Schizosaccharomyces pombe mediate cellular stress responses through tRNA(Lys)(UUU) modifications."
+            },
+            {
+              "date": "2015 Mar 10",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "25713356",
+              "title": "Whole-genome RNAi screen highlights components of the endoplasmic reticulum/Golgi as a source of resistance to immunotoxin-mediated cytotoxicity."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 125,
+          "term": "diphthamide AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2026 Sep 28",
+              "journal": "Toxins (Basel)",
+              "pmid": "42931507",
+              "title": "Database Mining Reveals Distinct Clusters of Putative Diphthamide-Specific Mono-ADP-Ribosylating Toxins in Vibrio and Aeromonas."
+            },
+            {
+              "date": "2026 Mar 24",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "41838915",
+              "title": "Lethal toxin-equipped effector cells for the potential treatment of cancer."
+            },
+            {
+              "date": "2025 Dec 11",
+              "journal": "bioRxiv",
+              "pmid": "41415421",
+              "title": "Engineering immunotoxin-equipped effector cells and evaluation in primary human immune cells."
+            },
+            {
+              "date": "2025 Mar 28",
+              "journal": "Plant Physiol",
+              "pmid": "40200557",
+              "title": "Diphthamide formation in Arabidopsis requires DPH1-interacting DPH2 for light and oxidative stress resistance."
+            },
+            {
+              "date": "2024 Feb",
+              "journal": "Trends Mol Med",
+              "pmid": "38097404",
+              "title": "Diphthamide - a conserved modification of eEF2 with clinical relevance."
+            },
+            {
+              "date": "2023 Nov 16",
+              "journal": "Biomolecules",
+              "pmid": "38002337",
+              "title": "DPH1 Gene Mutations Identify a Candidate SAM Pocket in Radical Enzyme Dph1\u2022Dph2 for Diphthamide Synthesis on EF2."
+            },
+            {
+              "date": "2024 Jan",
+              "journal": "Hematol Oncol",
+              "pmid": "37846131",
+              "title": "Tagraxofusp in myeloid malignancies."
+            },
+            {
+              "date": "2023 Sep 4",
+              "journal": "Microb Cell",
+              "pmid": "37662670",
+              "title": "Yeast gene KTI13 (alias DPH8) operates in the initiation step of diphthamide synthesis on elongation factor 2."
+            },
+            {
+              "date": "2023 Oct 2",
+              "journal": "J Exp Med",
+              "pmid": "37642997",
+              "title": "Diphtheria toxin activates ribotoxic stress and NLRP1 inflammasome-driven pyroptosis."
+            },
+            {
+              "date": "2023 Jul 21",
+              "journal": "Nucleic Acids Res",
+              "pmid": "37246715",
+              "title": "eEF2 diphthamide modification restrains spurious frameshifting to maintain translational fidelity."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART AT PATHWAY LEVEL"
+    },
+    {
+      "gene": "DPH3",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "diphthamide",
+      "queries": {
+        "narrow": {
+          "count": 1,
+          "term": "DPH3 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2017 Aug 3",
+              "journal": "Sci Rep",
+              "pmid": "28775286",
+              "title": "Elp3 and Dph3 of Schizosaccharomyces pombe mediate cellular stress responses through tRNA(Lys)(UUU) modifications."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 11,
+          "term": "diphthamide AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Sep 8",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "42685085",
+              "title": "Changes in the transcriptome and synthetic lethal dependencies following KRAS mutant expression reveal profound tissue specificity."
+            },
+            {
+              "date": "2026 Mar 24",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "41838915",
+              "title": "Lethal toxin-equipped effector cells for the potential treatment of cancer."
+            },
+            {
+              "date": "2025 Dec 11",
+              "journal": "bioRxiv",
+              "pmid": "41415421",
+              "title": "Engineering immunotoxin-equipped effector cells and evaluation in primary human immune cells."
+            },
+            {
+              "date": "2025 Mar 13",
+              "journal": "Mol Med",
+              "pmid": "40082762",
+              "title": "Genome-wide screening in human embryonic stem cells identifies genes and pathways involved in the p53 pathway."
+            },
+            {
+              "date": "2023 Feb 28",
+              "journal": "Cell Rep",
+              "pmid": "36753415",
+              "title": "CRISPR screening reveals a dependency on ribosome recycling for efficient SARS-CoV-2 programmed ribosomal frameshifting and viral replication."
+            },
+            {
+              "date": "2019 Nov 1",
+              "journal": "J Clin Invest",
+              "pmid": "31437130",
+              "title": "DNA methyltransferase inhibition overcomes diphthamide pathway deficiencies underlying CD123-targeted treatment resistance."
+            },
+            {
+              "date": "2018 Dec 28",
+              "journal": "Genes (Basel)",
+              "pmid": "30597914",
+              "title": "Roles of Elongator Dependent tRNA Modification Pathways in Neurodegeneration and Cancer."
+            },
+            {
+              "date": "2019 Mar 26",
+              "journal": "Biol Chem",
+              "pmid": "30218597",
+              "title": "Interplay between reversible phosphorylation and irreversible ADP-ribosylation of eukaryotic translation elongation factor 2."
+            },
+            {
+              "date": "2017 Aug 3",
+              "journal": "Sci Rep",
+              "pmid": "28775286",
+              "title": "Elp3 and Dph3 of Schizosaccharomyces pombe mediate cellular stress responses through tRNA(Lys)(UUU) modifications."
+            },
+            {
+              "date": "2015 Mar 10",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "25713356",
+              "title": "Whole-genome RNAi screen highlights components of the endoplasmic reticulum/Golgi as a source of resistance to immunotoxin-mediated cytotoxicity."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 125,
+          "term": "diphthamide AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2026 Sep 28",
+              "journal": "Toxins (Basel)",
+              "pmid": "42931507",
+              "title": "Database Mining Reveals Distinct Clusters of Putative Diphthamide-Specific Mono-ADP-Ribosylating Toxins in Vibrio and Aeromonas."
+            },
+            {
+              "date": "2026 Mar 24",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "41838915",
+              "title": "Lethal toxin-equipped effector cells for the potential treatment of cancer."
+            },
+            {
+              "date": "2025 Dec 11",
+              "journal": "bioRxiv",
+              "pmid": "41415421",
+              "title": "Engineering immunotoxin-equipped effector cells and evaluation in primary human immune cells."
+            },
+            {
+              "date": "2025 Mar 28",
+              "journal": "Plant Physiol",
+              "pmid": "40200557",
+              "title": "Diphthamide formation in Arabidopsis requires DPH1-interacting DPH2 for light and oxidative stress resistance."
+            },
+            {
+              "date": "2024 Feb",
+              "journal": "Trends Mol Med",
+              "pmid": "38097404",
+              "title": "Diphthamide - a conserved modification of eEF2 with clinical relevance."
+            },
+            {
+              "date": "2023 Nov 16",
+              "journal": "Biomolecules",
+              "pmid": "38002337",
+              "title": "DPH1 Gene Mutations Identify a Candidate SAM Pocket in Radical Enzyme Dph1\u2022Dph2 for Diphthamide Synthesis on EF2."
+            },
+            {
+              "date": "2024 Jan",
+              "journal": "Hematol Oncol",
+              "pmid": "37846131",
+              "title": "Tagraxofusp in myeloid malignancies."
+            },
+            {
+              "date": "2023 Sep 4",
+              "journal": "Microb Cell",
+              "pmid": "37662670",
+              "title": "Yeast gene KTI13 (alias DPH8) operates in the initiation step of diphthamide synthesis on elongation factor 2."
+            },
+            {
+              "date": "2023 Oct 2",
+              "journal": "J Exp Med",
+              "pmid": "37642997",
+              "title": "Diphtheria toxin activates ribotoxic stress and NLRP1 inflammasome-driven pyroptosis."
+            },
+            {
+              "date": "2023 Jul 21",
+              "journal": "Nucleic Acids Res",
+              "pmid": "37246715",
+              "title": "eEF2 diphthamide modification restrains spurious frameshifting to maintain translational fidelity."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART"
+    },
+    {
+      "gene": "C3orf38",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "C3orf38",
+      "queries": {
+        "narrow": {
+          "count": 1,
+          "term": "C3orf38 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2022",
+              "journal": "Front Immunol",
+              "pmid": "36003381",
+              "title": "A novel tumor mutational burden-based risk model predicts prognosis and correlates with immune infiltration in ovarian cancer."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 1,
+          "term": "C3orf38 AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2022",
+              "journal": "Front Immunol",
+              "pmid": "36003381",
+              "title": "A novel tumor mutational burden-based risk model predicts prognosis and correlates with immune infiltration in ovarian cancer."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 0,
+          "term": "C3orf38 AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": []
+        }
+      },
+      "verdict": "PRIOR ART"
+    },
+    {
+      "gene": "DARS2",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "aspartyl-tRNA synthetase",
+      "queries": {
+        "narrow": {
+          "count": 3,
+          "term": "DARS2 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026",
+              "journal": "J Inflamm Res",
+              "pmid": "41859393",
+              "title": "Aging Inhibits Emergency Angiogenesis and Exacerbates Neuronal Damage by Downregulating DARS2."
+            },
+            {
+              "date": "2025 Dec 9",
+              "journal": "Discov Oncol",
+              "pmid": "41364147",
+              "title": "Integrated multi-omics analysis identifies DARS2, MRTO4, and MRPL37 as novel biomarkers and potential therapeutic targets for bladder cancer."
+            },
+            {
+              "date": "2021 Mar 8",
+              "journal": "BMC Cancer",
+              "pmid": "33685397",
+              "title": "The construction and validation of an RNA binding protein-related prognostic model for bladder cancer."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 1,
+          "term": "aspartyl-tRNA synthetase AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2018 Dec",
+              "journal": "Int J Biol Macromol",
+              "pmid": "30171954",
+              "title": "Unique N-terminal extension domain of human asparaginyl-tRNA synthetase elicits CCR3-mediated chemokine activity."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 9,
+          "term": "aspartyl-tRNA synthetase AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2018 May",
+              "journal": "New Phytol",
+              "pmid": "29465773",
+              "title": "Chemical priming of immunity without costs to plant growth."
+            },
+            {
+              "date": "2017 May",
+              "journal": "Mol Microbiol",
+              "pmid": "28164379",
+              "title": "Peptide-nucleotide antibiotic Microcin C is a potent inducer of stringent response and persistence in both sensitive and producing cells."
+            },
+            {
+              "date": "2013 Feb",
+              "journal": "Clin Vaccine Immunol",
+              "pmid": "23254300",
+              "title": "Nematode asparaginyl-tRNA synthetase resolves intestinal inflammation in mice with T-cell transfer colitis."
+            },
+            {
+              "date": "2006 Apr 15",
+              "journal": "J Infect Dis",
+              "pmid": "16544258",
+              "title": "Brugia malayi asparaginyl-transfer RNA synthetase induces chemotaxis of human leukocytes and activates G-protein-coupled receptors CXCR1 and CXCR2."
+            },
+            {
+              "date": "2002 Sep 16",
+              "journal": "J Exp Med",
+              "pmid": "12235211",
+              "title": "Histidyl-tRNA synthetase and asparaginyl-tRNA synthetase, autoantigens in myositis, activate chemokine receptors on T lymphocytes and immature dendritic cells."
+            },
+            {
+              "date": "1993 Mar",
+              "journal": "EMBO J",
+              "pmid": "8458342",
+              "title": "OB(oligonucleotide/oligosaccharide binding)-fold: common structural and functional solution for non-homologous sequences."
+            },
+            {
+              "date": "1992 Dec 17",
+              "journal": "Nature",
+              "pmid": "1465124",
+              "title": "Familiar strangers."
+            },
+            {
+              "date": "1985 Dec 31",
+              "journal": "Chem Biol Interact",
+              "pmid": "3907866",
+              "title": "Inhibition of aminoacyl-tRNA synthetases by the mycotoxin patulin."
+            },
+            {
+              "date": "1977 Feb 22",
+              "journal": "Biochemistry",
+              "pmid": "319826",
+              "title": "Initial position of aminoacylation of individual Escherichia coli, yeast, and calf liver transfer RNAs."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART"
+    },
+    {
+      "gene": "ATP1B3",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "Na/K-ATPase",
+      "queries": {
+        "narrow": {
+          "count": 5,
+          "term": "ATP1B3 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Aug",
+              "journal": "Cancer Med",
+              "pmid": "42509645",
+              "title": "ATF4, ZIK1, and PNMA3 Transcriptomic Signatures Predict Chemoradiotherapy Response in Cervical Cancer."
+            },
+            {
+              "date": "2024 Oct 15",
+              "journal": "Cancer Res",
+              "pmid": "39024560",
+              "title": "Targeting the Sodium-Potassium Pump as a Therapeutic Strategy in Acute Myeloid Leukemia."
+            },
+            {
+              "date": "2019 Jul 22",
+              "journal": "Epigenetics Chromatin",
+              "pmid": "31331374",
+              "title": "Interplay between FACT subunit SPT16 and TRIM33 can remodel chromatin at macrophage distal regulatory elements."
+            },
+            {
+              "date": "2017 Oct 13",
+              "journal": "Oncotarget",
+              "pmid": "29137423",
+              "title": "Expression of the \u03b23 subunit of Na(+)/K(+)-ATPase is increased in gastric cancer and regulates gastric cancer cell progression and prognosis via the PI3/AKT pathway."
+            },
+            {
+              "date": "2013",
+              "journal": "PLoS One",
+              "pmid": "24236063",
+              "title": "Identification and characterization of angiogenesis targets through proteomic profiling of endothelial cells in human cancer tissues."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 478,
+          "term": "Na/K-ATPase AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Sep 24",
+              "journal": "Nat Commun",
+              "pmid": "42928288",
+              "title": "ARHGEF2 isoform switching couples intestinal epithelial barrier function with autophagic host defense response to pathogens."
+            },
+            {
+              "date": "2026 Nov",
+              "journal": "Nat Metab",
+              "pmid": "42907495",
+              "title": "A futile Na(+) K(+) transport cycle augments energy expenditure in beige adipocytes."
+            },
+            {
+              "date": "2026 Sep 18",
+              "journal": "bioRxiv",
+              "pmid": "42779893",
+              "title": "Na(+)/K(+)-ATPase Blockade Reversibly Attenuates Proliferation and Metabolic Function in K562 Human Myelogenous Leukemia Cells."
+            },
+            {
+              "date": "2026 Sep 7",
+              "journal": "Int J Mol Sci",
+              "pmid": "42737867",
+              "title": "Cardiac Glycoside 3\u03b2-Bufalin Suppresses Cancer Cell Proliferation by Coupling with Na(+),K(+)-ATPase and Volume-Regulated Anion Channel Within Membrane Microdomains."
+            },
+            {
+              "date": "2026 Sep 8",
+              "journal": "Cell Biochem Biophys",
+              "pmid": "42709394",
+              "title": "Necrosis by Sodium Overload: Mechanisms, Pathophysiological Roles, and Therapeutic Prospects of a Novel Form of Regulated Cell Death."
+            },
+            {
+              "date": "2026 Jul",
+              "journal": "Cell Biochem Funct",
+              "pmid": "42509672",
+              "title": "Synergistic Effect of Digoxin and Cisplatin on Redox Imbalance in HeLa Cells."
+            },
+            {
+              "date": "2026 Jul",
+              "journal": "Mol Pharmacol",
+              "pmid": "42401032",
+              "title": "Regulation of organic anion transporting polypeptide 1B1 transport function by lysine deacetylase 6."
+            },
+            {
+              "date": "2026 Sep",
+              "journal": "Biochem Pharmacol",
+              "pmid": "42263882",
+              "title": "Bufalin inhibits proliferation of non-small cell lung cancer by promoting metabolic reprogramming through inhibition of pyruvate kinase M2."
+            },
+            {
+              "date": "2026 Jul",
+              "journal": "Neurobiol Dis",
+              "pmid": "42142847",
+              "title": "GD3 synthase deficiency disrupts Na(+)/K(+)-ATPase and plasma membrane Ca(2+)-ATPase function in mouse brain."
+            },
+            {
+              "date": "2026",
+              "journal": "Front Chem",
+              "pmid": "42100161",
+              "title": "Na(+)/K(+)-ATPase, cardiac glycosides, and tumor immunity."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 1183,
+          "term": "Na/K-ATPase AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2026 Dec 8",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "43112456",
+              "title": "Monarch butterfly Na(+)/K(+)-ATPase substitutions match plant chemical defense of their dominant milkweed host species."
+            },
+            {
+              "date": "2026",
+              "journal": "Front Immunol",
+              "pmid": "43094763",
+              "title": "ISM1 promotes alveolar fluid clearance in acute lung injury by targeting cell-surface GRP78 and inhibiting PI3K/AKT/mTOR signaling pathway."
+            },
+            {
+              "date": "2026 Aug 19",
+              "journal": "Proc Biol Sci",
+              "pmid": "42613068",
+              "title": "Macroevolution of plant defence favours toxin potency over concentration."
+            },
+            {
+              "date": "2026 Apr 29",
+              "journal": "J Xenobiot",
+              "pmid": "42201071",
+              "title": "Antioxidant Therapy Reverses Hepatotoxicity Induced by Microcystin-LR in a Cellular Model of Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)."
+            },
+            {
+              "date": "2026 Jun 12",
+              "journal": "J Ethnopharmacol",
+              "pmid": "41833759",
+              "title": "Capsaicinoids prevent intestinal fluid secretion and motility by inhibiting chloride channels."
+            },
+            {
+              "date": "2026 Mar 17",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "41818155",
+              "title": "Structural innovation in the evolution of plant chemical defense."
+            },
+            {
+              "date": "2026 Feb 19",
+              "journal": "J Chem Ecol",
+              "pmid": "41712101",
+              "title": "Selective Sequestration of Cardenolides Shapes Chemical Defense in an Aposematic Butterfly."
+            },
+            {
+              "date": "2025 Dec 28",
+              "journal": "Cell Mol Biol (Noisy-le-grand)",
+              "pmid": "41456256",
+              "title": "Activation of the Na/K-ATPase oxidant amplification loop by uremic toxins drives adipocyte dysfunction in vitro."
+            },
+            {
+              "date": "2026 Feb",
+              "journal": "Ann N Y Acad Sci",
+              "pmid": "41400434",
+              "title": "Krisanaklan Reduces Intestinal Anion and Fluid Secretion Through Inhibition of Na(+)/K(+)-ATPase and K(+) Channel Activity."
+            },
+            {
+              "date": "2025 Nov 26",
+              "journal": "Biomed Eng Online",
+              "pmid": "41299692",
+              "title": "Inhibition of Na(+),K(+) -ATPase enzyme by tetrodotoxin extract in the breast tumor xenograft Balb/c nu mouse model."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART"
+    },
+    {
+      "gene": "KNTC1",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "kinetochore",
+      "queries": {
+        "narrow": {
+          "count": 8,
+          "term": "KNTC1 AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Mar 17",
+              "journal": "bioRxiv",
+              "pmid": "41889881",
+              "title": "Fidelity-Ensuring Consistency of Mitosis is Safeguarded by the 53BP1-USP28-p53 Pathway."
+            },
+            {
+              "date": "2025 Mar 1",
+              "journal": "Dis Model Mech",
+              "pmid": "39829138",
+              "title": "KNTC1 introduces segmental heterogeneity to mitochondria."
+            },
+            {
+              "date": "2024 Feb",
+              "journal": "Chin Clin Oncol",
+              "pmid": "38453655",
+              "title": "Bioinformatics identification of characteristic genes of cervical cancer via an artificial neural network."
+            },
+            {
+              "date": "2023 Sep",
+              "journal": "3 Biotech",
+              "pmid": "37621322",
+              "title": "KNTC1 knockdown inhibits proliferation and metastases of liver cancer."
+            },
+            {
+              "date": "2023 Jan",
+              "journal": "Cell Signal",
+              "pmid": "36273753",
+              "title": "Silencing of KNTC1 inhibits hepatocellular carcinoma cells progression via suppressing PI3K/Akt pathway."
+            },
+            {
+              "date": "2022",
+              "journal": "Oxid Med Cell Longev",
+              "pmid": "36035209",
+              "title": "Identification and Validation of Three Hub Genes Involved in Cell Proliferation and Prognosis of Castration-Resistant Prostate Cancer."
+            },
+            {
+              "date": "2019 Mar",
+              "journal": "Int J Oncol",
+              "pmid": "30628654",
+              "title": "shRNA\u2011mediated knockdown of KNTC1 suppresses cell viability and induces apoptosis in esophageal squamous cell carcinoma."
+            },
+            {
+              "date": "2018 Jul",
+              "journal": "Nat Cell Biol",
+              "pmid": "29915359",
+              "title": "Dynamic kinetochore size regulation promotes microtubule capture and chromosome biorientation in mitosis."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 769,
+          "term": "kinetochore AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Nov 27",
+              "journal": "Biol Open",
+              "pmid": "43100211",
+              "title": "Centrosome-centromere capture range, rather than centrosome arrangement, determines multipolar chromosome segregation pattern after whole-genome duplication."
+            },
+            {
+              "date": "2026 Nov 2",
+              "journal": "bioRxiv",
+              "pmid": "43060354",
+              "title": "Recognition of the centromere-binding protein Ndc10 by Scm3(HJURP) directs Cse4(CENP-A) deposition at native centromeres."
+            },
+            {
+              "date": "2026 Nov 18",
+              "journal": "Nat Commun",
+              "pmid": "43052268",
+              "title": "Chromosomally unstable cancer cells exhibit heightened dependence on the mitotic SKA complex."
+            },
+            {
+              "date": "2026 Dec",
+              "journal": "Mol Biol Cell",
+              "pmid": "42987094",
+              "title": "Functional interaction of SKA and NDC80 complexes at kinetochores promoting anaphase onset in mitosis."
+            },
+            {
+              "date": "2026 Nov",
+              "journal": "Epigenomics",
+              "pmid": "42960724",
+              "title": "CTCF contributes with \u03b1-satellite and satellite 2 expression in cancer cells: implications for centromeric chromatin organisation."
+            },
+            {
+              "date": "2026 Nov",
+              "journal": "Mol Cell Biochem",
+              "pmid": "42909751",
+              "title": "SKA1 plays a tumor-promoting role in colorectal cancer: coupling TAF1\u2011dependent transcription with RPL8 interaction."
+            },
+            {
+              "date": "2026 Oct 23",
+              "journal": "Sci Adv",
+              "pmid": "42905837",
+              "title": "CCAN forms the spherical shell-like structure in interphase kinetochores."
+            },
+            {
+              "date": "2026 Sep 28",
+              "journal": "bioRxiv",
+              "pmid": "42856509",
+              "title": "A Meiotic B-type Cyclin Selectively Drives Mitotic Progression and Fidelity in Cancer Cells."
+            },
+            {
+              "date": "2026 Aug 12",
+              "journal": "bioRxiv",
+              "pmid": "42845410",
+              "title": "Yra2 regulates proteolysis of Cse4 to prevent its mislocalization to non-centromeric regions for chromosomal stability in budding yeast."
+            },
+            {
+              "date": "2026 Nov",
+              "journal": "Heredity (Edinb)",
+              "pmid": "42728335",
+              "title": "Retention of a single Cenp-C gene in different syntenic locations in the montium group of Drosophila species."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 67,
+          "term": "kinetochore AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2026 Jun 17",
+              "journal": "BMC Genomics",
+              "pmid": "42304247",
+              "title": "First genome-wide centromere map of Trypanosoma cruzi suggests linear and 3D compartment boundaries and spatial clustering."
+            },
+            {
+              "date": "2026 Apr",
+              "journal": "J Adv Res",
+              "pmid": "40633837",
+              "title": "Tankyrase activity is essential for asymmetric division and chromosome segregation in oocyte meiosis."
+            },
+            {
+              "date": "2025 May",
+              "journal": "Int J Biol Macromol",
+              "pmid": "40015402",
+              "title": "SIRT5 modulates mitochondria function via mitophagy and antioxidant mechanisms to facilitate oocyte maturation in mice."
+            },
+            {
+              "date": "2024 Mar",
+              "journal": "Food Chem Toxicol",
+              "pmid": "38301995",
+              "title": "In vitro and in vivo induction of ochratoxin A exposure-related micronucleus formation in rat proximal tubular epithelial cells and expression profiling of chromosomal instability-related genes."
+            },
+            {
+              "date": "2022 Sep",
+              "journal": "Cell Prolif",
+              "pmid": "35746834",
+              "title": "Nivalenol affects Cyclin B1 level and activates SAC for cell cycle progression in mouse oocyte meiosis."
+            },
+            {
+              "date": "2019",
+              "journal": "PLoS One",
+              "pmid": "31150492",
+              "title": "Identification of inhibitors of an unconventional Trypanosoma brucei kinetochore kinase."
+            },
+            {
+              "date": "2018 Sep 24",
+              "journal": "Sci Rep",
+              "pmid": "30250048",
+              "title": "Analysis of the role of GSK3 in the mitotic checkpoint."
+            },
+            {
+              "date": "2018 Jul 27",
+              "journal": "Nat Commun",
+              "pmid": "30054463",
+              "title": "Spindle tubulin and MTOC asymmetries may explain meiotic drive in oocytes."
+            },
+            {
+              "date": "2018 Aug",
+              "journal": "J Pineal Res",
+              "pmid": "29453798",
+              "title": "Melatonin protects against defects induced by deoxynivalenol during mouse oocyte maturation."
+            },
+            {
+              "date": "2018 Feb",
+              "journal": "Aging Cell",
+              "pmid": "29067790",
+              "title": "Sirt2-BubR1 acetylation pathway mediates the effects of advanced maternal age on oocyte quality."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART"
+    },
+    {
+      "gene": "CENPP",
+      "note": "the gene symbol itself returns dependency literature",
+      "pathway": "centromere",
+      "queries": {
+        "narrow": {
+          "count": 4,
+          "term": "CENPP AND (dependency OR essential OR CRISPR) AND cancer",
+          "top_titles": [
+            {
+              "date": "2021 Sep 21",
+              "journal": "Cell Rep",
+              "pmid": "34551298",
+              "title": "Bub1 and CENP-U redundantly recruit Plk1 to stabilize kinetochore-microtubule attachments and ensure accurate chromosome segregation."
+            },
+            {
+              "date": "2021 Oct",
+              "journal": "Oncol Lett",
+              "pmid": "34429772",
+              "title": "CDK4 has the ability to regulate Aurora B and Cenpp expression in mouse keratinocytes."
+            },
+            {
+              "date": "2017 Nov",
+              "journal": "Cancer Sci",
+              "pmid": "28795467",
+              "title": "CENP-R acts bilaterally as a tumor suppressor and as an oncogene in the two-stage skin carcinogenesis model."
+            },
+            {
+              "date": "2006 May",
+              "journal": "Nat Cell Biol",
+              "pmid": "16622419",
+              "title": "The human CENP-A centromeric nucleosome-associated complex."
+            }
+          ]
+        },
+        "pathway": {
+          "count": 1246,
+          "term": "centromere AND (dependency OR essential) AND cancer",
+          "top_titles": [
+            {
+              "date": "2026 Nov 27",
+              "journal": "Biol Open",
+              "pmid": "43100211",
+              "title": "Centrosome-centromere capture range, rather than centrosome arrangement, determines multipolar chromosome segregation pattern after whole-genome duplication."
+            },
+            {
+              "date": "2026 Nov 2",
+              "journal": "bioRxiv",
+              "pmid": "43060354",
+              "title": "Recognition of the centromere-binding protein Ndc10 by Scm3(HJURP) directs Cse4(CENP-A) deposition at native centromeres."
+            },
+            {
+              "date": "2026 Nov 18",
+              "journal": "Nat Commun",
+              "pmid": "43052268",
+              "title": "Chromosomally unstable cancer cells exhibit heightened dependence on the mitotic SKA complex."
+            },
+            {
+              "date": "2026 Nov 12",
+              "journal": "J Med Chem",
+              "pmid": "43018586",
+              "title": "Centromere-Targeting Chimeras for Combating Cancer Drug Resistance."
+            },
+            {
+              "date": "2026 Dec",
+              "journal": "Mol Biol Cell",
+              "pmid": "42987094",
+              "title": "Functional interaction of SKA and NDC80 complexes at kinetochores promoting anaphase onset in mitosis."
+            },
+            {
+              "date": "2026 Nov",
+              "journal": "Epigenomics",
+              "pmid": "42960724",
+              "title": "CTCF contributes with \u03b1-satellite and satellite 2 expression in cancer cells: implications for centromeric chromatin organisation."
+            },
+            {
+              "date": "2026 Oct 23",
+              "journal": "Sci Adv",
+              "pmid": "42905837",
+              "title": "CCAN forms the spherical shell-like structure in interphase kinetochores."
+            },
+            {
+              "date": "2026 Oct 13",
+              "journal": "Nucleic Acids Res",
+              "pmid": "42866954",
+              "title": "Distinct ways by which Srs2 helicase and Rrp1 translocase shape Rad51-DNA interactions in fission yeast."
+            },
+            {
+              "date": "2026 Oct 27",
+              "journal": "Cell Rep",
+              "pmid": "42858250",
+              "title": "Oxidative DNA damage drives centromere fragility and chromosome instability."
+            },
+            {
+              "date": "2026 Aug 12",
+              "journal": "bioRxiv",
+              "pmid": "42845410",
+              "title": "Yra2 regulates proteolysis of Cse4 to prevent its mislocalization to non-centromeric regions for chromosomal stability in budding yeast."
+            }
+          ]
+        },
+        "therapy": {
+          "count": 165,
+          "term": "centromere AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)",
+          "top_titles": [
+            {
+              "date": "2026 Jun 17",
+              "journal": "BMC Genomics",
+              "pmid": "42304247",
+              "title": "First genome-wide centromere map of Trypanosoma cruzi suggests linear and 3D compartment boundaries and spatial clustering."
+            },
+            {
+              "date": "2026 Apr",
+              "journal": "J Adv Res",
+              "pmid": "40633837",
+              "title": "Tankyrase activity is essential for asymmetric division and chromosome segregation in oocyte meiosis."
+            },
+            {
+              "date": "2024",
+              "journal": "PLoS One",
+              "pmid": "39453904",
+              "title": "Application of FISH based G2-PCC assay for the cytogenetic assessment of high radiation dose exposures: Potential implications for rapid triage biodosimetry."
+            },
+            {
+              "date": "2024 Oct 10",
+              "journal": "Toxins (Basel)",
+              "pmid": "39453212",
+              "title": "Effect of Gossypol on Gene Expression in Swine Granulosa Cells."
+            },
+            {
+              "date": "2024 May-Jun",
+              "journal": "Mutat Res Genet Toxicol Environ Mutagen",
+              "pmid": "38821666",
+              "title": "Chromosome-specific induction of micronuclei and chromosomal aberrations by mitomycin C: Involvement of human chromosomes 9, 1 and 16."
+            },
+            {
+              "date": "2024 Apr 1",
+              "journal": "Chem Biol Interact",
+              "pmid": "38382706",
+              "title": "Human CYP1A1-activated aneugenicity of aflatoxin B1 in mammalian cells and its combined effect with benzo(a)pyrene."
+            },
+            {
+              "date": "2023 Nov",
+              "journal": "Mol Plant Microbe Interact",
+              "pmid": "37414416",
+              "title": "Methylome Response to Proteasome Inhibition by Pseudomonas syringae Virulence Factor Syringolin A."
+            },
+            {
+              "date": "2023 Apr 20",
+              "journal": "Sci Data",
+              "pmid": "37081064",
+              "title": "Gapless genome assembly of Fusarium verticillioides, a filamentous fungus threatening plant and human health."
+            },
+            {
+              "date": "2023 Mar",
+              "journal": "PLoS Pathog",
+              "pmid": "36928089",
+              "title": "Functional analysis of Wolbachia Cid effectors unravels cooperative interactions to target host chromatin during replication."
+            },
+            {
+              "date": "2022 Sep",
+              "journal": "Cell Prolif",
+              "pmid": "35746834",
+              "title": "Nivalenol affects Cyclin B1 level and activates SAC for cell cycle progression in mouse oocyte meiosis."
+            }
+          ]
+        }
+      },
+      "verdict": "PRIOR ART"
+    }
+  ],
+  "source": "NCBI PubMed E-utilities",
+  "verdicts": {
+    "ATP1B3": "PRIOR ART",
+    "C3orf38": "PRIOR ART",
+    "CENPP": "PRIOR ART",
+    "DARS2": "PRIOR ART",
+    "DPH3": "PRIOR ART",
+    "DPH6": "PRIOR ART AT PATHWAY LEVEL",
+    "KNTC1": "PRIOR ART"
+  },
+  "why": "WS13 reported DPH6 as NOVEL on a query that returned 0 hits. That query required the gene symbol, so it could not see the pathway literature. This re-runs the question at three breadths and reports all three."
+}

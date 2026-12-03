@@ -32,7 +32,7 @@ Be precise about what DPH6 has and has not survived:
 | Gene-specificity (WS22) | **passed** — 90% of the effect survives controlling for the other five DPH genes |
 | Therapeutic window (WS11) | passed — 0.2 TPM in normal blood |
 | Co-essentiality (WS14) | passed — recovers its own diphthamide complex blind |
-| Novelty (WS13) | passed — zero published dependency studies |
+| Novelty (WS13, superseded by WS23) | **failed** — the pathway is actively published; see the retraction below |
 | Drug-sensitivity inference (WS17) | **failed** — the eEF2 proxy went the wrong way |
 | Mechanism | **unvalidated** |
 
@@ -205,7 +205,7 @@ distinct.
 | Normal-tissue expression | **0.2 TPM** in whole blood | WS11 |
 | Therapeutic window | 0.311 | WS11 |
 | Co-essentiality | DPH1 0.464, DPH2 0.446, DPH5 0.379 — its own complex | WS14 |
-| Published dependency studies | **0** | WS13 |
+| ~~Published dependency studies~~ | ~~0~~ — **retracted, WS13's query could not see pathway literature** | WS23 |
 | ~~Selective dependency rank~~ | ~~top 60 of 18,530~~ — **retracted, does not replicate** | WS21 |
 
 **A retracted number.** Earlier versions of this document listed DPH6's "selective dependency rank"
@@ -238,6 +238,49 @@ specifically. WS22 tested it: adjusting for the mean of the other five DPH genes
 effect survives** (−0.1786 → −0.1608, p=8.7e-12), and DPH6's effect is **2.4× larger than DPH5's**,
 the next strongest. DPH3 runs the opposite direction (+0.0650) because it is pan-essential. So the
 finding is gene-level, not pathway-level.
+
+### 2.5b Retraction: DPH6 is not novel, and the two-gate hypothesis was published in 2019
+
+WS13 reported DPH6 as NOVEL on "0 published dependency studies." **That was an artifact of the
+query, not a fact about the literature.** WS13 searched:
+
+```
+DPH6 AND (dependency OR essential OR CRISPR) AND cancer   -> 0 hits
+```
+
+The same question one level up returns 11:
+
+```
+diphthamide AND (dependency OR essential) AND cancer      -> 11 hits
+```
+
+The papers that matter name the pathway, not the gene symbol. A gene-symbol query cannot see them.
+
+**The paper that ends the thread: PMID 31437130**, *"DNA methyltransferase inhibition overcomes
+diphthamide pathway deficiencies underlying CD123-targeted treatment resistance,"* **J Clin Invest
+2019;129(11):5005-5019** (Togami et al., Dana-Farber/Broad/Brigham/Stemline). It establishes, seven
+years ago, every element of what this repository proposed as novel this session:
+
+| This repository's claim | Published 2019 |
+|---|---|
+| Two gates: CD123 expression **and** intact diphthamide pathway | same two factors, named |
+| receptor expression is not the whole story | "not associated with CD123 loss" |
+| DPH1 methylation as the resistance mechanism | same, by name |
+| azacitidine rescue as confirmation | same, and taken to a phase 1 trial |
+| ADP-ribosylation assay as a readout | same, called a candidate biomarker |
+
+Two further 2026 PNAS papers work on this pathway directly: **PMID 41838915** (Vogelstein/Kinzler,
+Johns Hopkins) engineers DPH1-4 knockouts for toxin resistance, and **PMID 42685085** (Elledge)
+reports "a dependency on the diphthamide synthesis pathway" under KRAS-driven hypertranslation.
+
+**WS23 re-ran the novelty question at three breadths for all seven genes WS13 called novel. Not one
+survives:** DPH6 0/11/125, DPH3 1/11/125, C3orf38 1/1/0, DARS2 3/1/9, ATP1B3 5/478/1183, KNTC1
+8/769/67, CENPP 4/1246/165 (narrow/pathway/therapy).
+
+**What survives:** the measurements. The 2.37× haematopoietic enrichment (95% CI [1.70, 3.13]) and
+the 90% pathway-specificity result are still true statements about DepMap 26Q3. They are not new, and
+they are not a discovery. The wet-lab protocol in this repository describes an experiment that has
+already been run, by a better-resourced group, with patient-derived xenografts and a clinical trial.
 
 **What is NOT claimed:** that DPH6 is a drug target. Dependency on the pathway is what makes the
 *toxin* work, not DPH6 a molecule to inhibit. And WS17 tested the sensitivity inference and it
@@ -359,6 +402,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 | WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
 | WS22 | is the DPH6 enrichment gene-specific or pathway-level? | **gene-specific** — 90% survives pathway control |
+| WS23 | is any of this actually novel? | **no** — all 7 "novel" genes have prior art; DPH6's hypothesis published 2019 |
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.

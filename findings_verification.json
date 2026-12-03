@@ -168,13 +168,33 @@
       "check": "FINDINGS terminal criterion unmet",
       "detail": true,
       "pass": true
+    },
+    {
+      "check": "FINDINGS retracts the novelty claim",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS marks novelty failed",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS cites PMID 31437130",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS includes WS23",
+      "detail": true,
+      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 18854,
-  "document_sha256": "634fb3c389080dde874c485bc9662f65437e0b372f1c9017a278495d65198691",
+  "document_bytes": 21410,
+  "document_sha256": "6ad8046c568d7d1d588366a2ce216797622abbfdd3abe5abe4f64991d572018f",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
-  "n_checks": 33,
-  "n_passed": 33
+  "n_checks": 37,
+  "n_passed": 37
 }
