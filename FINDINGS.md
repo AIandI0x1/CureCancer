@@ -187,6 +187,54 @@ pathway — DPH1 silenced by CpG methylation, reversed by azacitidine (*J Clin I
 *toxin* work, not DPH6 a molecule to inhibit. And WS17 tested the sensitivity inference and it
 failed.
 
+### 2.5a The two-gate candidate set (WS20)
+
+WS17's proxy failed, so WS20 decomposed the untestable drug into the two gates that **are**
+measurable:
+
+| Gate | Question | Source |
+|---|---|---|
+| Entry | does the cell express CD123 (IL3RA)? | CCLE probe `3563_at` |
+| Payload | is the diphthamide pathway intact? | DepMap DPH-pathway dependency |
+
+Of **510 joined lines**: 128 (25.1%) are CD123-high, 40 (7.8%) require the diphthamide pathway, and
+**15 (2.9%) clear both** against 10.0 expected if independent.
+
+Seven of the fifteen are haematopoietic and six occupy the top six by receptor expression — EOL-1,
+OCI-AML2, NB-4 (AML), NALM-6, RCH-ACV (B-ALL), SU-DHL-8 (B-NHL). Recovered blind: no lineage label
+was used to select them.
+
+**The gates are independent once tissue is controlled for.** The global association (χ²=3.55,
+p=0.060) disappears inside the haematopoietic stratum (p=0.375), so it was lineage confounding.
+That independence is what makes the conjunction informative rather than a restatement of lineage.
+
+**Still not a response prediction.** Receptor mRNA is not surface protein, pathway dependency is not
+pathway activity, and neither gate is a dose-response.
+
+---
+
+## Part 2.6 — The workstreams actually reproduce
+
+"Reproducible or it didn't happen" is this repository's second principle, so it was measured rather
+than assumed (WS19).
+
+**Static finding: 0 of 4 original workstreams run on a bare host.** All four have an executable
+`run.sh`, a pinned `requirements.txt` and `SHA256SUMS.pinned`, but every one imports pandas/scipy
+plus one of lifelines, pyreadr or statsmodels.
+
+**Runtime finding: install the pins and all four reproduce.**
+
+| Workstream | Exit | Reproduction |
+|---|---|---|
+| ws1-mapt-idh-glioma | 0 | numerically exact (hr 0.83/0.95, n 615/198) |
+| ws2-pin1-depmap | 0 | **byte-identical** (empty `git diff`) |
+| ws3-cte-expression-search | 0 | **byte-identical** analysis (`h2_results.json`) |
+| ws4-pin1-single-nucleus | 0 | **byte-identical** after 22 GB download |
+
+Two READMEs were missing the install step and now carry it. ws3's `hits.json` legitimately varies
+between runs because it records a live GEO/Synapse search; the analysis downstream of it is
+byte-identical.
+
 ---
 
 ## Part 3 — What remains open
@@ -243,6 +291,8 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS15 | does C3orf38 survive expression | **refuted** |
 | WS16 | DPH6 in the tagraxofusp lineage | 2.37×, p=5.6e-09 |
 | WS17 | does dependency predict drug sensitivity | **refuted** |
+| WS19 | do the workstreams actually reproduce? | **4 of 4 reproduce**, 3 byte-identically |
+| WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.

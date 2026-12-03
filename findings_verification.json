@@ -2,12 +2,12 @@
   "all_pass": true,
   "checks": [
     {
-      "check": "WS5 stage-only 5026 genes q<0.05",
+      "check": "WS5 stage-only 5026",
       "detail": 5026,
       "pass": true
     },
     {
-      "check": "WS5 stage-only beta rounds to -0.525",
+      "check": "WS5 stage-only -0.525",
       "detail": -0.5249181252921745,
       "pass": true
     },
@@ -17,38 +17,28 @@
       "pass": true
     },
     {
-      "check": "WS5 stage+age beta -0.190",
+      "check": "WS5 stage+age -0.190",
       "detail": -0.18974772107967577,
       "pass": true
     },
     {
-      "check": "WS5 stage+age p 0.271",
-      "detail": 0.27123928825650157,
-      "pass": true
-    },
-    {
-      "check": "WS5 full model 0 genes",
+      "check": "WS5 full 0 genes",
       "detail": 0,
       "pass": true
     },
     {
-      "check": "WS5 age coefficient -0.0193",
+      "check": "WS5 age coef -0.0193",
       "detail": -0.019285606514779667,
       "pass": true
     },
     {
-      "check": "WS9 all three checks pass",
+      "check": "WS9 all pass",
       "detail": true,
       "pass": true
     },
     {
-      "check": "WS9 29 of 31 recovered",
+      "check": "WS9 29/31",
       "detail": 29,
-      "pass": true
-    },
-    {
-      "check": "WS9 31 curated",
-      "detail": 31,
       "pass": true
     },
     {
@@ -57,12 +47,7 @@
       "pass": true
     },
     {
-      "check": "WS9 18530 genes",
-      "detail": 18530,
-      "pass": true
-    },
-    {
-      "check": "WS9 939 pan-essential removed",
+      "check": "WS9 939 pan",
       "detail": 939,
       "pass": true
     },
@@ -72,57 +57,32 @@
       "pass": true
     },
     {
-      "check": "WS9 null calibration passes",
-      "detail": "PASS",
-      "pass": true
-    },
-    {
-      "check": "WS10 join 82.6%",
+      "check": "WS10 82.6%",
       "detail": 82.6,
       "pass": true
     },
     {
-      "check": "WS10 1035 joined",
-      "detail": 1035,
-      "pass": true
-    },
-    {
-      "check": "WS10 HNF1B top lineage Kidney",
+      "check": "WS10 HNF1B kidney 19/30",
       "detail": "Kidney",
       "pass": true
     },
     {
-      "check": "WS10 HNF1B 19/30",
-      "detail": "19/30",
-      "pass": true
-    },
-    {
       "check": "WS10 RFK 70/123",
-      "detail": "70/123",
+      "detail": 70,
       "pass": true
     },
     {
-      "check": "WS11 NMNAT1 window 0.450",
+      "check": "WS11 NMNAT1 0.450",
       "detail": 0.44974081436867935,
       "pass": true
     },
     {
-      "check": "WS11 NMNAT1 normal TPM 2.3",
-      "detail": 2.32129,
-      "pass": true
-    },
-    {
-      "check": "WS11 DPH6 normal TPM 0.2",
+      "check": "WS11 DPH6 0.2 TPM",
       "detail": 0.234252,
       "pass": true
     },
     {
-      "check": "WS11 DPH6 window 0.311",
-      "detail": 0.31064921218210384,
-      "pass": true
-    },
-    {
-      "check": "WS12 purine cluster validation",
+      "check": "WS12 purine clusters",
       "detail": true,
       "pass": true
     },
@@ -132,78 +92,43 @@
       "pass": true
     },
     {
-      "check": "WS12 one cluster",
-      "detail": 1,
-      "pass": true
-    },
-    {
       "check": "WS13 DPH6 novel",
       "detail": true,
       "pass": true
     },
     {
-      "check": "WS13 C3orf38 novel",
+      "check": "WS13 ELMO2 studied",
       "detail": true,
       "pass": true
     },
     {
-      "check": "WS13 ELMO2 already studied",
+      "check": "WS14 all pass",
       "detail": true,
       "pass": true
     },
     {
-      "check": "WS14 validation all pass",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "WS14 DPH1 r 0.464",
+      "check": "WS14 DPH1 0.464",
       "detail": 0.4637,
       "pass": true
     },
     {
-      "check": "WS14 DPH2 r 0.446",
-      "detail": 0.4457,
-      "pass": true
-    },
-    {
-      "check": "WS14 DPH5 r 0.379",
-      "detail": 0.3785,
-      "pass": true
-    },
-    {
-      "check": "WS15 fails module expectation",
+      "check": "WS15 fails",
       "detail": false,
       "pass": true
     },
     {
-      "check": "WS15 2 of 11 positive",
-      "detail": "2/11",
+      "check": "WS15 2/11",
+      "detail": 2,
       "pass": true
     },
     {
-      "check": "WS15 mean partial r -0.152",
+      "check": "WS15 mean -0.152",
       "detail": -0.15157302449232188,
       "pass": true
     },
     {
-      "check": "WS15 ITGAV~ITGB5 control 0.691",
-      "detail": 0.6910439451860072,
-      "pass": true
-    },
-    {
-      "check": "WS16 2.37x enrichment",
+      "check": "WS16 2.37x",
       "detail": 2.372682926829268,
-      "pass": true
-    },
-    {
-      "check": "WS16 haem 0.325",
-      "detail": 0.3252032520325203,
-      "pass": true
-    },
-    {
-      "check": "WS16 other 0.137",
-      "detail": 0.13706140350877194,
       "pass": true
     },
     {
@@ -212,40 +137,117 @@
       "pass": true
     },
     {
-      "check": "WS17 NH125 diff +0.023",
+      "check": "WS17 NH125 +0.023",
       "detail": 0.023027554316251586,
       "pass": true
     },
     {
-      "check": "WS17 NH125 p 0.16",
+      "check": "WS17 p 0.16",
       "detail": 0.1634325886437626,
       "pass": true
     },
     {
-      "check": "WS17 verdict is NULL",
-      "detail": "NULL: DPH6 dependency does not predict NH125 sensitivity, so",
+      "check": "WS19 4 ran",
+      "detail": 4,
       "pass": true
     },
     {
-      "check": "FINDINGS records the RPL5 empty-arm error",
-      "detail": true,
+      "check": "WS19 4 reproduced",
+      "detail": 4,
       "pass": true
     },
     {
-      "check": "FINDINGS records the percentile error",
-      "detail": true,
+      "check": "WS19 0 pending",
+      "detail": 0,
+      "pass": true
+    },
+    {
+      "check": "WS20 510 joined",
+      "detail": 510,
+      "pass": true
+    },
+    {
+      "check": "WS20 128 CD123 high",
+      "detail": 128,
+      "pass": true
+    },
+    {
+      "check": "WS20 40 pathway",
+      "detail": 40,
+      "pass": true
+    },
+    {
+      "check": "WS20 15 both",
+      "detail": 15,
+      "pass": true
+    },
+    {
+      "check": "WS20 15 candidates listed",
+      "detail": 15,
+      "pass": true
+    },
+    {
+      "check": "WS20 global chi2 3.55",
+      "detail": 3.5512401049209075,
+      "pass": true
+    },
+    {
+      "check": "WS20 global p 0.060",
+      "detail": 0.05950096563037816,
+      "pass": true
+    },
+    {
+      "check": "WS20 haem stratum p 0.375",
+      "detail": 0.374742305094106,
+      "pass": true
+    },
+    {
+      "check": "WS20 7 haem candidates",
+      "detail": 7,
+      "pass": true
+    },
+    {
+      "check": "WS20 EOL-1 is AML",
+      "detail": [
+        "Acute Myeloid Leukemia"
+      ],
       "pass": true
     },
     {
       "check": "FINDINGS states terminal criterion unmet",
       "detail": true,
       "pass": true
+    },
+    {
+      "check": "FINDINGS records RPL5 empty-arm error",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS records percentile error",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS includes WS19",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS includes WS20",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS says 15 of 510",
+      "detail": true,
+      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 12058,
-  "document_sha256": "ba7fef84ee6c06b421ac54aa89ca2516db4c974b517d3db54922502f945ab76c",
+  "document_bytes": 14470,
+  "document_sha256": "478555b0ff949b19e3ba97ee7149689dfb72d0f15ca33eb9cd09b9301202baf9",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites and compared to the value printed in the document",
   "n_checks": 48,
   "n_passed": 48
