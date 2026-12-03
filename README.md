@@ -43,7 +43,7 @@ Cancer still kills ~10 million people a year. Progress is fragmented across payw
 - [x] Phase 2: repo structure + mission docs — including issue templates, PR template and the evidence contract in `.github/`
 - [x] Phase 3: research landscape survey — `LANDSCAPE.md`
 - [x] Phase 4: first reproducible workstream — WS1, `workstreams/ws1-mapt-idh-glioma/`
-- [x] Phase 5: sustain — 11 workstreams, each with script + artifact + one-command reproduction
+- [x] Phase 5: sustain — **4 workstreams merged to `main`**, 16 more in open PRs, each with script + artifact + one-command reproduction
 - [ ] **Cure cancer** — the terminal criterion. Not met, not close, and no proxy substitutes for it.
 
 ## What we have actually established
