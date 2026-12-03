@@ -1,0 +1,280 @@
+{
+  "created_at": "2026-12-03",
+  "dataset": {
+    "dependency": "DepMap Public 26Q3 Chronos gene effect",
+    "drug": "PRISM Repurposing 20Q2 secondary screen, dose-response curve parameters",
+    "join_key": "depmap_id",
+    "n_panel_rows": 3875
+  },
+  "honesty_limitations": [
+    "AUC differences across cell lines are confounded by lineage, proliferation rate and general drug sensitivity.",
+    "PRISM 20Q2 and DepMap 26Q3 are different vintages.",
+    "A null result here does not disprove the diphthamide mechanism; it only means this proxy does not detect it.",
+    "Cell lines are not tumours.",
+    "Not medical advice."
+  ],
+  "hypothesis_test_NH125": {
+    "auc_difference": 0.023027554316251586,
+    "compound": "NH125",
+    "gene": "DPH6",
+    "mean_auc_dependent": 0.8663907585229751,
+    "mean_auc_independent": 0.8433632042067235,
+    "n_dependent": 44,
+    "n_independent": 353,
+    "welch_p": 0.1634325886437626,
+    "welch_t": 0.9804476931703652
+  },
+  "medical_advice": false,
+  "method": {
+    "metric": "area under the dose-response curve (AUC); lower AUC = more sensitive",
+    "min_lines_per_group": 8,
+    "split": "gene effect < -0.5 = dependent",
+    "test": "Welch t on AUC, one-sided normal approximation"
+  },
+  "specificity_controls": {
+    "ATIC": {
+      "NH125": {
+        "auc_difference": -0.007194838565228623,
+        "compound": "NH125",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.8398441650897548,
+        "mean_auc_independent": 0.8470390036549834,
+        "n_dependent": 62,
+        "n_independent": 335,
+        "welch_p": 0.24259422102013556,
+        "welch_t": -0.6979820143324802
+      },
+      "bruceantin": {
+        "auc_difference": 0.015063327789454295,
+        "compound": "bruceantin",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.5684531270834959,
+        "mean_auc_independent": 0.5533897992940416,
+        "n_dependent": 60,
+        "n_independent": 334,
+        "welch_p": 0.14651288054893763,
+        "welch_t": 1.0515070763165433
+      },
+      "cycloheximide": {
+        "auc_difference": 0.001720732762581001,
+        "compound": "cycloheximide",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.7822173871132002,
+        "mean_auc_independent": 0.7804966543506192,
+        "n_dependent": 58,
+        "n_independent": 328,
+        "welch_p": 0.46795735022986207,
+        "welch_t": 0.08040556568888962
+      },
+      "emetine": {
+        "auc_difference": -0.005458235820738455,
+        "compound": "emetine",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.5751291881939521,
+        "mean_auc_independent": 0.5805874240146905,
+        "n_dependent": 59,
+        "n_independent": 329,
+        "welch_p": 0.25948822363516977,
+        "welch_t": -0.6449239855529053
+      },
+      "harringtonine": {
+        "auc_difference": 0.0023462652008761076,
+        "compound": "harringtonine",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.7595663361385334,
+        "mean_auc_independent": 0.7572200709376573,
+        "n_dependent": 57,
+        "n_independent": 325,
+        "welch_p": 0.44891498973635036,
+        "welch_t": 0.12840309816568365
+      },
+      "homoharringtonine": {
+        "auc_difference": -0.012475701283233054,
+        "compound": "homoharringtonine",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.5978197884126123,
+        "mean_auc_independent": 0.6102954896958454,
+        "n_dependent": 161,
+        "n_independent": 684,
+        "welch_p": 0.1106707467967567,
+        "welch_t": -1.222968765998973
+      },
+      "puromycin": {
+        "auc_difference": -0.001699574536564885,
+        "compound": "puromycin",
+        "gene": "ATIC",
+        "mean_auc_dependent": 0.7390369210572781,
+        "mean_auc_independent": 0.740736495593843,
+        "n_dependent": 58,
+        "n_independent": 328,
+        "welch_p": 0.4347010814588461,
+        "welch_t": -0.16441791301986874
+      }
+    },
+    "RFK": {
+      "NH125": {
+        "auc_difference": -0.01055189223811237,
+        "compound": "NH125",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.836958228654258,
+        "mean_auc_independent": 0.8475101208923703,
+        "n_dependent": 60,
+        "n_independent": 337,
+        "welch_p": 0.14872785311603987,
+        "welch_t": -1.0419050421195504
+      },
+      "bruceantin": {
+        "auc_difference": 0.018650445062817322,
+        "compound": "bruceantin",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.5714466466881671,
+        "mean_auc_independent": 0.5527962016253498,
+        "n_dependent": 61,
+        "n_independent": 333,
+        "welch_p": 0.12331702421468621,
+        "welch_t": 1.1585637590094156
+      },
+      "cycloheximide": {
+        "auc_difference": 0.0006537480309797283,
+        "compound": "cycloheximide",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.7813141138077514,
+        "mean_auc_independent": 0.7806603657767717,
+        "n_dependent": 56,
+        "n_independent": 330,
+        "welch_p": 0.4872243051733834,
+        "welch_t": 0.03202939343443611
+      },
+      "emetine": {
+        "auc_difference": -0.0008116608199686404,
+        "compound": "emetine",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.5790650125589349,
+        "mean_auc_independent": 0.5798766733789036,
+        "n_dependent": 57,
+        "n_independent": 331,
+        "welch_p": 0.46448493643761435,
+        "welch_t": -0.08914097597671884
+      },
+      "harringtonine": {
+        "auc_difference": 0.021612786851975097,
+        "compound": "harringtonine",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.776071166270238,
+        "mean_auc_independent": 0.7544583794182629,
+        "n_dependent": 55,
+        "n_independent": 327,
+        "welch_p": 0.13265440981505616,
+        "welch_t": 1.1139309287395276
+      },
+      "homoharringtonine": {
+        "auc_difference": -0.0015365379003395851,
+        "compound": "homoharringtonine",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.6066492277301204,
+        "mean_auc_independent": 0.60818576563046,
+        "n_dependent": 147,
+        "n_independent": 698,
+        "welch_p": 0.4472750206411945,
+        "welch_t": -0.13254903441054544
+      },
+      "puromycin": {
+        "auc_difference": 0.007371654002361172,
+        "compound": "puromycin",
+        "gene": "RFK",
+        "mean_auc_dependent": 0.7467833103546162,
+        "mean_auc_independent": 0.739411656352255,
+        "n_dependent": 56,
+        "n_independent": 330,
+        "welch_p": 0.2641815894497276,
+        "welch_t": 0.6305066108565057
+      }
+    }
+  },
+  "specificity_panel": {
+    "NH125": {
+      "auc_difference": 0.023027554316251586,
+      "compound": "NH125",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.8663907585229751,
+      "mean_auc_independent": 0.8433632042067235,
+      "n_dependent": 44,
+      "n_independent": 353,
+      "welch_p": 0.1634325886437626,
+      "welch_t": 0.9804476931703652
+    },
+    "bruceantin": {
+      "auc_difference": -0.023428863499079577,
+      "compound": "bruceantin",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.5349307290051799,
+      "mean_auc_independent": 0.5583595925042595,
+      "n_dependent": 45,
+      "n_independent": 349,
+      "welch_p": 0.03755519798120632,
+      "welch_t": -1.779789626332777
+    },
+    "cycloheximide": {
+      "auc_difference": -0.00906518449067395,
+      "compound": "cycloheximide",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.772676392784396,
+      "mean_auc_independent": 0.78174157727507,
+      "n_dependent": 42,
+      "n_independent": 344,
+      "welch_p": 0.3513699653134698,
+      "welch_t": -0.3816244706474224
+    },
+    "emetine": {
+      "auc_difference": -0.003974752568583373,
+      "compound": "emetine",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.5762436713228151,
+      "mean_auc_independent": 0.5802184238913984,
+      "n_dependent": 45,
+      "n_independent": 343,
+      "welch_p": 0.35817680558912934,
+      "welch_t": -0.3633363921262213
+    },
+    "harringtonine": {
+      "auc_difference": -0.01616537588157818,
+      "compound": "harringtonine",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.7433090904255057,
+      "mean_auc_independent": 0.7594744663070839,
+      "n_dependent": 45,
+      "n_independent": 337,
+      "welch_p": 0.08310165372786554,
+      "welch_t": -1.3845068651568069
+    },
+    "homoharringtonine": {
+      "auc_difference": -0.0330456472293601,
+      "compound": "homoharringtonine",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.5795656883373996,
+      "mean_auc_independent": 0.6126113355667597,
+      "n_dependent": 120,
+      "n_independent": 725,
+      "welch_p": 0.0012951789944540826,
+      "welch_t": -3.0125815830232545
+    },
+    "puromycin": {
+      "auc_difference": -0.010467490670230784,
+      "compound": "puromycin",
+      "gene": "DPH6",
+      "mean_auc_dependent": 0.7311525782008893,
+      "mean_auc_independent": 0.7416200688711201,
+      "n_dependent": 42,
+      "n_independent": 344,
+      "welch_p": 0.205519225764337,
+      "welch_t": -0.8220675521275436
+    }
+  },
+  "verdict": "NULL: DPH6 dependency does not predict NH125 sensitivity, so the WS16 direction claim is not supported by measured drug response",
+  "what_this_cannot_test": [
+    "Tagraxofusp is a biologic (IL-3/diphtheria toxin fusion) and is NOT in PRISM Repurposing, which covers small molecules only. The exact drug cannot be tested here.",
+    "NH125 is a proxy chosen because PRISM annotates it as an eEF2 inhibitor, and eEF2 is the protein diphthamide modifies. A proxy is not the drug.",
+    "NH125's eEF2 annotation is from the PRISM metadata; its selectivity is not established by this analysis."
+  ],
+  "why_not_RPL5_as_control": "RPL5 is dependent in 100% of lines (frac_dep 1.0), so it has no independent group and cannot serve as a split control. That was caught and replaced with RFK and ATIC, which genuinely split."
+}
