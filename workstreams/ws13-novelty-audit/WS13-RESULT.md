@@ -1,7 +1,7 @@
 # WS13: novelty audit — what is actually new in this candidate list
 
 **Date:** 2026-12-03
-**Task:** G339:T023 (T11236)
+**Task:** G339:T023 (T11239)
 **Code:** `ws13_novelty_audit.py`, `ws13b_novelty_verification.py`
 
 **Not medical advice. No clinical implication.**

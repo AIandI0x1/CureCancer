@@ -1,7 +1,7 @@
 # WS14: co-essentiality — what the two open leads move with
 
 **Date:** 2026-12-03
-**Task:** G339:T024 (T11240)
+**Task:** G339:T024 (T11241)
 **Input:** DepMap 26Q3 Chronos gene effect (1,253 lines × 18,530 genes)
 **Code:** `ws14_coessentiality.py`
 

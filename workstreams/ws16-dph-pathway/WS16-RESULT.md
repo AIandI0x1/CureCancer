@@ -1,7 +1,7 @@
 # WS16: DPH6 dependency is enriched in the lineage where an approved drug uses its pathway
 
 **Date:** 2026-12-03
-**Task:** G339:T026 (T11243)
+**Task:** G339:T026 (T11244)
 **Input:** DepMap 26Q3 Chronos + Cell Model Passports lineage
 **Code:** `ws16_dph_pathway.py`
 

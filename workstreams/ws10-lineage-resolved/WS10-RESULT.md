@@ -1,7 +1,7 @@
 # WS10: lineage-resolved selective dependencies
 
 **Date:** 2026-12-03
-**Task:** G339:T020 (T11229)
+**Task:** G339:T020 (T11230)
 **Inputs:** DepMap 26Q3 Chronos gene effect (1,253 lines × 18,530 genes) + Sanger Cell Model Passports model list
 **Code:** `ws10_lineage_resolved.py`
 

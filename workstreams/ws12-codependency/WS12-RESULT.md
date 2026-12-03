@@ -1,7 +1,7 @@
 # WS12: co-dependency structure — portfolio or duplicate?
 
 **Date:** 2026-12-03
-**Task:** G339:T022 (T11232)
+**Task:** G339:T022 (T11235)
 **Input:** DepMap 26Q3 Chronos gene effect (1,253 lines × 18,530 genes)
 **Code:** `ws12_codependency.py`
 

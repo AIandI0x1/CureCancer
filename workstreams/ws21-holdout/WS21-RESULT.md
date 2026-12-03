@@ -1,7 +1,7 @@
 # WS21: does the ranking replicate, and does DPH6 survive resampling?
 
 **Date:** 2026-12-03
-**Task:** G339:T031 (T11250)
+**Task:** G339:T031 (T11251)
 **Input:** DepMap 26Q3 Chronos + Cell Model Passports lineage
 **Code:** `ws21_holdout.py`, `ws21b_dph6_bootstrap.py`
 
