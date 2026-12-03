@@ -1,0 +1,100 @@
+name: Bug report — a committed result does not reproduce
+description: Report a workstream whose committed numbers, checksums, or run log cannot be reproduced.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for **reproducibility defects**: a pinned checksum that does not match, a `run.sh`
+        that fails, a number in a README that is absent from the committed results file, or a run log
+        that does not correspond to the committed code.
+
+        A result that merely disagrees with your expectation is not a bug — open a workstream proposal
+        for a replication instead. Not medical advice.
+
+  - type: input
+    id: workstream
+    attributes:
+      label: Workstream path
+      description: The directory under `workstreams/` (or the file) that is defective.
+      placeholder: workstreams/ws2-pin1-depmap
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA you tested
+      description: The exact commit on `main` where you observed the defect. Not "latest".
+      placeholder: 08b61209b7919d0b857864ea6f16702d8877ac28
+    validations:
+      required: true
+
+  - type: dropdown
+    id: defect_class
+    attributes:
+      label: Defect class
+      options:
+        - Checksum mismatch — a file does not match SHA256SUMS.pinned
+        - Run fails — run.sh exits non-zero
+        - Number not traceable — a value in prose is absent from the committed results file
+        - Run log mismatch — the committed log was not produced by the committed code
+        - Accession wrong or dead — the cited accession does not resolve or does not contain the cited data
+        - Environment not pinned — requirements or lockfile missing or incomplete
+        - Other (explain below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command you ran
+      description: Copy-paste, including the working directory.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: The actual output, error text, or the two values that disagree. Paste, do not paraphrase.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the committed evidence says should happen
+      description: Quote the README line, results file entry, or run-log line that the run contradicts.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python or R version, and whether you installed from the pinned requirements file.
+      placeholder: Ubuntu 24.04, Python 3.12.3, pip install -r workstreams/ws2-pin1-depmap/requirements.txt
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Optional. Links to CI runs, gists, or related issues.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Attestations
+      options:
+        - label: I ran the committed command at the stated commit, not a modified copy.
+          required: true
+        - label: This report contains no patient-level data and no PII.
+          required: true

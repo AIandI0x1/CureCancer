@@ -7,26 +7,66 @@ The single terminal criterion: **cancer is actually cured** — curative therapy
 - Repo `AIandI0x1/CureCancer` created, public, default branch `main`.
 - Evidence: creation metadata recorded by the bootstrapping system.
 
-## Phase 2 — Mission docs + structure (in progress)
+## Phase 2 — Mission docs + structure ✅
 
 - [x] README (mission, principles, how to contribute)
 - [x] ROADMAP (this file)
 - [x] CONTRIBUTING (contribution workflow)
 - [x] LICENSE (MIT)
 - [x] .gitignore (data/science/python hygiene)
-- [ ] Issue templates (workstream proposal, bug report)
+- [x] Issue templates — `.github/ISSUE_TEMPLATE/workstream-proposal.yml` and `.github/ISSUE_TEMPLATE/bug-report.yml`
+- [x] Pull request template — `.github/PULL_REQUEST_TEMPLATE.md`
+- [x] Evidence contract — `.github/EVIDENCE_CONTRACT.md`
 
-## Phase 3 — Research landscape survey
+Phase 2 is complete as of the commit that landed the templates and the contract. The evidence
+contract is the operative rule for all new work; § "Contract conformance of merged work" below
+records, honestly, where the workstreams merged before it fall short.
 
-Survey open cancer datasets (TCGA, ICGC, CCLE/DepMap, cBioPortal...), open publications, and reproducible pipelines. Output: `LANDSCAPE.md` ranking sources by openness + reproducibility, and 3 candidate first workstreams.
+## Phase 3 — Research landscape survey ✅
 
-## Phase 4 — First reproducible workstream
+`LANDSCAPE.md` ranks open datasets (GDC/TCGA, cBioPortal, DepMap, ICGC ARGO, SEER) and open tooling
+(Bioconductor, nf-core/sarek + oncoanalyser, Galaxy) by openness × reproducibility × access cost,
+and names three candidate first workstreams. Every link was verified live during the survey and each
+entry states its access model, including where approval gates exist.
 
-Pick the top-ranked candidate and ship a minimal reproducible pipeline: pinned data snapshot, pinned dependencies, one-command run, results committed with run log.
+## Phase 4 — First reproducible workstream ✅
 
-## Phase 5+ — Sustain
+WS1 (`workstreams/ws1-mapt-idh-glioma/`) is the top-ranked candidate from `LANDSCAPE.md` — the
+one-command TCGA reproducer — shipped as a minimal reproducible pipeline:
 
-Keep the repo alive: review contributions, refresh the landscape quarterly, open new workstreams. The goal stays open until the terminal criterion is met.
+| Requirement | How WS1 satisfies it |
+|---|---|
+| Pinned data snapshot | `SHA256SUMS.pinned` pins the derived table (`0d1abda6…063a`); `run.sh` refuses to run on a mismatch |
+| Pinned dependencies | `requirements.txt` with exact versions (`lifelines==0.30.3`, `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`) |
+| One-command run | `./run.sh` — fetch if missing → verify sha256 → analyse → `results/run.log` |
+| Results committed with run log | `results/results.json` + `results/run.log` |
+
+## Phase 5+ — Sustain (ongoing)
+
+Keep the repo alive: review contributions, refresh the landscape quarterly, open new workstreams.
+The goal stays open until the terminal criterion is met.
+
+Merged workstreams so far: WS1 (TCGA glioma, PR #5), WS2 (DepMap PIN1 dependency, PR #6), WS3 (CTE
+expression search + H2, PR #7), WS4 (CTE single-nucleus PIN1, PR #9). WS5 (CTE PIN1 age adjustment,
+PR #10) is open.
+
+---
+
+## Contract conformance of merged work
+
+Measured against `.github/EVIDENCE_CONTRACT.md` § 1 (the four mandatory fields) on the commit that
+landed this file. This is a record of the gap, not a claim that it is closed.
+
+| Workstream | Accession | Code path | Reproducing command | Run log | Honesty § | Pinned |
+|---|---|---|---|---|---|---|
+| ws1-mapt-idh-glioma | ✅ `lgg/gbm_tcga_pan_can_atlas_2018` | ✅ `fetch.py` | ✅ `./run.sh` | ✅ `results/run.log` | ✅ | ✅ |
+| ws2-pin1-depmap | ✅ DepMap 22Q2, EH7554/EH7558 | ❌ `analyze.py` not named in README | ✅ `./run.sh` | ✅ `results/run.log` | ✅ | ✅ |
+| ws3-cte-expression-search | ✅ GSE319253, GSE155114, GSE261807 | ✅ `search.py`, `test_h2.py`, `genesets.py` | ❌ no reproduce section; `run.sh` not named | ❌ `results/run.log` exists but is not named | ✅ | ✅ |
+| ws4-pin1-single-nucleus | ✅ GSE261807, GSE155114 | ✅ `analyze.py`, `genes.py` | ✅ `./run.sh` | ✅ `results/run.log` | ✅ | ✅ |
+
+Two gaps remain and are open work, not waived: WS2 does not name the script that produces its
+numbers, and WS3 has neither a reproduce section nor a named run log. Both are one-line README
+fixes and should land as a small follow-up PR rather than being quietly declared conformant.
 
 ## Non-goals
 
