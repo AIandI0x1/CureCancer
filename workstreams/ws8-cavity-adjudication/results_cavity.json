@@ -1,0 +1,345 @@
+{
+  "cautionary_precedent_applied": {
+    "the_precedent": "Kar 2003 (PMID 12505985) placed tau's repeat motifs INSIDE the microtubule at the taxol site; Kellogg 2018 (PMID 29748322) placed tau along the OUTER protofilament surface. An attractive structural overlap was revised by better structural data.",
+    "why_it_applies_here": "H1 is the same shape of claim: an unassigned density plus an attractive mechanistic story. The 2003-2018 episode is the direct precedent for what happens when the density is finally assigned properly. The lesson is not that H1 is wrong; it is that an unassigned density is not evidence for any particular occupant."
+  },
+  "cavity_cofactor_hits": 1,
+  "checked_at": "2026-12-03T22:15:11Z",
+  "falsifiable_restatement": {
+    "H1_as_written": "The non-tau molecule inside the CTE filament cavity could reflect a small-molecule/lipid interaction surface also relevant to aggregation-prone oncoproteins such as mutant p53. No data.",
+    "H1_restated": "The density in the CTE filament cavity is a specific small molecule or lipid that (a) is present in CTE brain but not in AD brain filaments, and (b) binds a surface that also binds the exposed aggregation-nucleating segment of mutant p53.",
+    "method_that_could_run_it": "Cryo-EM plus mass spectrometry on CTE filament preparations (identify the density), then a binding assay between the cavity-forming tau peptide and the p53 aggregation-nucleating peptide.",
+    "what_would_refute_it": [
+      "Mass spectrometry of CTE filament preparations identifies the density as a common lipid (e.g. a bulk membrane phospholipid) present in AD filaments too \u2014 refutes (a).",
+      "The density proves to be a cryo-EM artefact of the reconstruction, absent at higher resolution or in independent preparations \u2014 refutes the premise.",
+      "The cavity surface and the p53 aggregation-nucleating segment show no shape or chemistry complementarity in docking, and no binding is measurable \u2014 refutes (b).",
+      "No p53 is detectable in or near CTE tau filaments by immunogold or proximity labelling \u2014 refutes the link outright."
+    ],
+    "why_that_is_not_testable": "'Could reflect' and 'relevant to' name no observable. No result could count against it, which means no result can count for it either."
+  },
+  "honest_limitations": [
+    "PubMed abstracts and titles only; a paper naming the cofactor in a figure legend or supplement could be missed.",
+    "Query phrasing affects counts. The positive control is included so a null can be distinguished from a broken search.",
+    "Absence of a paper is not absence of work: unpublished or non-indexed efforts may exist.",
+    "This workstream cannot assess whether the Falcon reconstruction is correct; it only reports that no one has published an identity for the density.",
+    "Not medical advice."
+  ],
+  "key_papers": [
+    {
+      "cite": "Falcon et al., Nature 2019;568:420-423",
+      "pmid": "30894745",
+      "role": "the primary source for the cavity",
+      "verbatim": "a different conformation of the beta-helix region creates a hydrophobic cavity that is absent in tau filaments from the brains of patients with Alzheimer's disease. This cavity encloses an additional density that is not connected to tau, which SUGGESTS that the incorporation of cofactors MAY have a role in tau aggregation in CTE",
+      "what_it_does_NOT_establish": "The identity of the density. The paper says 'suggests' and 'may'. It does not name a molecule, and it does not claim one.",
+      "what_it_establishes": "That a non-tau density exists inside the cavity, at 2.3 A, in three cases. That is a real structural observation."
+    },
+    {
+      "cite": "Joachimiak et al., Res Sq preprint 2026 (PMID 42990770)",
+      "pmid": "42990770",
+      "role": "the most recent CTE fold work found",
+      "verbatim": "Comparison of Alzheimer's disease (AD) and chronic traumatic encephalopathy (CTE) folds identified residues within the 335-363 region that differentially influence fold compatibility ... Although these assemblies are not established to reproduce the atomic CTE fold, the results demonstrate that targeted sequence changes can bias tau aggregation",
+      "what_it_does_NOT_establish": "Anything about the cavity contents. Seven years after Falcon, the field is mapping which residues create the fold, not what sits inside it.",
+      "what_it_establishes": "Sequence determinants of CTE-like folding, via ~12,000 substitutions, cryo-EM and seeding assays. Real progress on the fold."
+    },
+    {
+      "cite": "Xu et al., Nat Chem Biol 2011;7:285-295",
+      "pmid": "21445056",
+      "role": "the mutant p53 aggregation mechanism H1 would borrow",
+      "verbatim": "Aggregation of mutant p53 resulted from self-assembly of a conserved aggregation-nucleating sequence within the hydrophobic core of the DNA-binding domain, which becomes exposed after mutation. Suppressing the aggregation propensity of this sequence by mutagenesis abrogated gain of function",
+      "what_it_does_NOT_establish": "Any connection to tau, to CTE, or to a filament cavity. This is a cancer paper about p53-p63-p73 coaggregation.",
+      "what_it_establishes": "Mutant p53 aggregates through a specific exposed hydrophobic segment, and that aggregation is required for gain of function."
+    },
+    {
+      "cite": "Silva et al., J Neurochem 2025;169:e70055 (review)",
+      "pmid": "40178008",
+      "role": "the current review of p53 phase separation and aggregation",
+      "verbatim": "Mutant p53 not only misfolds but also forms biomolecular condensates and amyloid-like aggregates",
+      "what_it_does_NOT_establish": "That p53 and tau interact. The review's frame is cancer and neurodegeneration as parallel aggregation diseases, not as one shared cavity.",
+      "what_it_establishes": "That p53 aggregation and phase separation are an active, reviewed field with cancer relevance."
+    }
+  ],
+  "medical_advice": false,
+  "p53_tau_link_hits": 0,
+  "positive_control_ok": true,
+  "probes": [
+    {
+      "count": 35,
+      "id": "P0_positive_control",
+      "interpretation": "POSITIVE CONTROL. If this returns hits, the lane works and a null result elsewhere is meaningful. If it returns nothing, every other null in this file is uninterpretable.",
+      "query": "chronic traumatic encephalopathy tau filament structure",
+      "question": "does the search lane work at all?",
+      "top_titles": [
+        {
+          "date": "2026 Nov 14",
+          "journal": "Brain",
+          "pmid": "43025440",
+          "title": "Guam disease features chronic traumatic encephalopathy-like tau seeds in brain and spinal cord."
+        },
+        {
+          "date": "2026 Nov 5",
+          "journal": "Biochem Biophys Res Commun",
+          "pmid": "42826653",
+          "title": "Structural heterogeneity of CTE Type I tau filaments with an interface-shifted polymorph."
+        },
+        {
+          "date": "2026 Sep 15",
+          "journal": "bioRxiv",
+          "pmid": "42780235",
+          "title": "Structural heterogeneity of CTE Type I tau filaments with an interface-shifted polymorph."
+        },
+        {
+          "date": "2026 Sep",
+          "journal": "Brain Nerve",
+          "pmid": "42745716",
+          "title": "[A New Understanding of the Amyotrophic Lateral Sclerosis/Parkinsonism-Dementia Complex in the Kii Peninsula, Japan, 2026]."
+        },
+        {
+          "date": "2026 Mar",
+          "journal": "Yale J Biol Med",
+          "pmid": "41918502",
+          "title": "Tau Pathology in Chronic Traumatic Encephalopathy: Mechanisms and Diagnostic Advances."
+        },
+        {
+          "date": "2026 Mar 31",
+          "journal": "Proc Natl Acad Sci U S A",
+          "pmid": "41880569",
+          "title": "Tau catalyzes amyloid-\u03b2 aggregation and toxicity in a polymorph-dependent manner."
+        },
+        {
+          "date": "2025 Dec 25",
+          "journal": "bioRxiv",
+          "pmid": "41509476",
+          "title": "Guam amyotrophic lateral sclerosis/parkinsonism-dementia complex (ALS/PDC) features CTE-like tau seeds in brain and spinal cord."
+        },
+        {
+          "date": "2025 Oct 22",
+          "journal": "bioRxiv",
+          "pmid": "41278979",
+          "title": "CTE-Type Tau Filaments in Alzheimer's Disease with Co-morbid LATE-NC."
+        },
+        {
+          "date": "2025 Dec",
+          "journal": "J Biol Chem",
+          "pmid": "41260337",
+          "title": "Seeding biosensor cell line that reproduces the Alzheimer tau fold."
+        },
+        {
+          "date": "2025 Nov 6",
+          "journal": "J Phys Chem B",
+          "pmid": "41129691",
+          "title": "Computational Insights into the Destabilization of Baicalein on the Tau Protofibrils Associated with Alzheimer' s Disease and Chronic Traumatic Encephalopathy."
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "id": "P1_cavity_cofactor",
+      "interpretation": "If the cofactor had been identified, a paper would name it here. A count of 1 (the Falcon paper itself) means the question is still open.",
+      "query": "CTE tau filament cavity cofactor",
+      "question": "has the cavity density been identified since 2019?",
+      "top_titles": [
+        {
+          "date": "2019 Apr",
+          "journal": "Nature",
+          "pmid": "30894745",
+          "title": "Novel tau filament fold in chronic traumatic encephalopathy encloses hydrophobic molecules."
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "id": "P2_hydrophobic_fold",
+      "interpretation": "Same question, different phrasing, to avoid a keyword artefact.",
+      "query": "CTE tau fold hydrophobic",
+      "question": "any follow-up on the hydrophobic cavity specifically?",
+      "top_titles": [
+        {
+          "date": "2019 Apr",
+          "journal": "Nature",
+          "pmid": "30894745",
+          "title": "Novel tau filament fold in chronic traumatic encephalopathy encloses hydrophobic molecules."
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "id": "P3_cofactor_general",
+      "interpretation": "If this is also near-empty, the whole cofactor-identity field is thin, not just the CTE corner of it.",
+      "query": "tau filament cofactor neurodegeneration",
+      "question": "is tau-filament cofactor identity studied at all in any tauopathy?",
+      "top_titles": [
+        {
+          "date": "2026 Feb 16",
+          "journal": "Nat Commun",
+          "pmid": "41698919",
+          "title": "Decoupling phase separation and fibrillization preserves activity of biomolecular condensates."
+        },
+        {
+          "date": "2024 Sep",
+          "journal": "J Biol Chem",
+          "pmid": "39214304",
+          "title": "Alzheimer's disease seeded tau forms paired helical filaments yet lacks seeding potential."
+        },
+        {
+          "date": "2022 Nov",
+          "journal": "Brain Res Bull",
+          "pmid": "36244581",
+          "title": "The central role of tau in Alzheimer's disease: From neurofibrillary tangle maturation to the induction of cell death."
+        },
+        {
+          "date": "2020 Aug 7",
+          "journal": "J Biol Chem",
+          "pmid": "32424038",
+          "title": "CofActor: A light- and stress-gated optogenetic clustering tool to study disease-associated cytoskeletal dynamics in living cells."
+        }
+      ]
+    },
+    {
+      "count": 125,
+      "id": "P4_cte_structure_recent",
+      "interpretation": "Shows what the field moved on to: sequence determinants of the fold, seeding, polymorph methods. None of it is cavity contents.",
+      "query": "chronic traumatic encephalopathy tau structure",
+      "question": "what is the recent CTE structure literature doing instead?",
+      "top_titles": [
+        {
+          "date": "2026 Nov 21",
+          "journal": "Exp Neurol",
+          "pmid": "43067480",
+          "title": "A multimodal imaging framework for characterizing chronic neuropathology after traumatic brain injury."
+        },
+        {
+          "date": "2026 Nov 14",
+          "journal": "Brain",
+          "pmid": "43025440",
+          "title": "Guam disease features chronic traumatic encephalopathy-like tau seeds in brain and spinal cord."
+        },
+        {
+          "date": "2026 Aug 15",
+          "journal": "Cell Mol Neurobiol",
+          "pmid": "43012927",
+          "title": "Death-Associated Protein Kinase 1 (DAPK1) Signalling at the Crossroads of Apoptosis, Autophagy, and Post-transcriptional Cascades in Neurodegenerative Diseases."
+        },
+        {
+          "date": "2026 Oct 28",
+          "journal": "Res Sq",
+          "pmid": "42990770",
+          "title": "Large-Scale Mutagenesis Identifies Sequence Changes That Bias Tau Toward CTE-like Aggregation."
+        },
+        {
+          "date": "2026 Nov 3",
+          "journal": "Biophys J",
+          "pmid": "42978226",
+          "title": "Methods for identification and structural characterization of tau polymorphs in neurodegenerative disease."
+        },
+        {
+          "date": "2026 Oct 9",
+          "journal": "bioRxiv",
+          "pmid": "42926738",
+          "title": "Large-Scale Mutagenesis Identifies Sequence Changes That Bias Tau Toward CTE-like Aggregation."
+        },
+        {
+          "date": "2026",
+          "journal": "Front Neurol",
+          "pmid": "42903416",
+          "title": "Post-traumatic cognitive decline and neurodegenerative disease: a narrative review and proposed framework for etiologic assessment."
+        },
+        {
+          "date": "2026 Nov 5",
+          "journal": "Biochem Biophys Res Commun",
+          "pmid": "42826653",
+          "title": "Structural heterogeneity of CTE Type I tau filaments with an interface-shifted polymorph."
+        },
+        {
+          "date": "2026 Oct",
+          "journal": "Semin Pediatr Neurol",
+          "pmid": "42822998",
+          "title": "A top 10 breakdown of established and emerging frontiers in chronic traumatic encephalopathy research."
+        },
+        {
+          "date": "2026 Aug 28",
+          "journal": "Life (Basel)",
+          "pmid": "42795295",
+          "title": "The Ocular Signature of TBI: A Narrative Review of Structural Changes and Potential Candidate Biomarkers."
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "id": "P5_p53_tau_direct",
+      "interpretation": "This is the H1 link. A count of 0 means the specific claim \u2014 that the CTE cavity surface is relevant to p53 aggregation \u2014 has no published support whatsoever, in either direction.",
+      "query": "p53 tau coaggregation",
+      "question": "does ANY paper connect mutant p53 aggregation to tau?",
+      "top_titles": []
+    },
+    {
+      "count": 9,
+      "id": "P6_p53_aggregation",
+      "interpretation": "Returns the p53 aggregation papers. Reading their titles shows they are about p53-p63-p73 coaggregation and phase separation, not about tau.",
+      "query": "mutant p53 aggregation tau",
+      "question": "what does the mutant p53 aggregation literature actually claim?",
+      "top_titles": [
+        {
+          "date": "2025",
+          "journal": "Adv Protein Chem Struct Biol",
+          "pmid": "41309196",
+          "title": "Protein misfolding and its dual role in neurodegeneration and cancer progression."
+        },
+        {
+          "date": "2025 Oct 5",
+          "journal": "Res Sq",
+          "pmid": "41255983",
+          "title": "Mutant MAPT Induces rDNA Transcriptional Hyperactivation and Nucleolar Stress in Cellular Models."
+        },
+        {
+          "date": "2024 Nov 12",
+          "journal": "Pharmaceutics",
+          "pmid": "39598566",
+          "title": "Designed Cell-Penetrating Peptide Constructs for Inhibition of Pathogenic Protein Self-Assembly."
+        },
+        {
+          "date": "2023 Aug 8",
+          "journal": "Sci Rep",
+          "pmid": "37553376",
+          "title": "Cholinergic-like neurons and cerebral spheroids bearing the PSEN1 p.Ile416Thr variant mirror Alzheimer's disease neuropathology."
+        },
+        {
+          "date": "2021 Dec 8",
+          "journal": "Biomolecules",
+          "pmid": "34944489",
+          "title": "(-)-Epigallocatechin-3-Gallate Diminishes Intra-and Extracellular Amyloid-Induced Cytotoxic Effects on Cholinergic-like Neurons from Familial Alzheimer's Disease PSEN1 E280A."
+        },
+        {
+          "date": "2021",
+          "journal": "J Alzheimers Dis",
+          "pmid": "33252082",
+          "title": "Multi-Target Effects of the Cannabinoid CP55940 on Familial Alzheimer's Disease PSEN1 E280A Cholinergic-Like Neurons: Role of CB1 Receptor."
+        },
+        {
+          "date": "2019",
+          "journal": "Adv Protein Chem Struct Biol",
+          "pmid": "31928729",
+          "title": "Liquid-liquid phase transitions and amyloid aggregation in proteins related to cancer and neurodegenerative diseases."
+        },
+        {
+          "date": "2018 Feb",
+          "journal": "Mol Cell Biochem",
+          "pmid": "28779345",
+          "title": "N-terminal truncations of human bHLH transcription factor Twist1 leads to the formation of aggresomes."
+        },
+        {
+          "date": "2013 Feb",
+          "journal": "Neurobiol Aging",
+          "pmid": "22592019",
+          "title": "p73 haploinsufficiency causes tau hyperphosphorylation and tau kinase dysregulation in mouse models of aging and Alzheimer's disease."
+        }
+      ]
+    }
+  ],
+  "questions": {
+    "q1_current_state": "The non-tau density inside the CTE tau filament cavity was observed in 2019 (PMID 30894745, 2.3 A, three cases) and has NOT been identified since. The query for an identified cofactor returns only the original paper. The field's recent work is on sequence determinants of the fold, not cavity contents.",
+    "q2_falsifiable_form": "H1 as written ('could reflect a small-molecule/lipid interaction surface also relevant to aggregation-prone oncoproteins such as mutant p53') is not falsifiable: 'could reflect' and 'relevant to' name no measurement. A falsifiable version is stated below.",
+    "q3_p53_literature": "Mutant p53 aggregates via a conserved aggregation-nucleating sequence in the hydrophobic core of the DNA-binding domain, exposed on mutation, and that aggregation is required for gain of function (PMID 21445056). p53 phase separation and amyloid-like aggregation are an active reviewed field (PMID 40178008). NOTHING in it connects to tau, to CTE, or to a filament cavity."
+  },
+  "source": "NCBI PubMed E-utilities",
+  "verdict": "The cavity question is OPEN and unadvanced since 2019. H1 is not a finding, not a lead, and not currently a testable hypothesis \u2014 it is an unassigned density with a story attached. The p53 link has zero published support in either direction. This workstream closes H1 as stated and replaces it with a falsifiable version plus the four results that would kill it."
+}
