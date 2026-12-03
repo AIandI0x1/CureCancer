@@ -131,13 +131,34 @@ Three validation checks, all pass:
 | Check | Result |
 |---|---|
 | Filter separation | removed genes mean effect −1.485 / 93.2% dependent vs retained +0.083 / 3.7% |
-| Published dependency recovery | **29 of 31** literature-cited lineage dependencies in the top 60 |
+| Published dependency recovery | **3 of 31** with a named publication in the top 60 (see the correction below) |
 | Null calibration | top-60 min score 2.083 clears shuffled-null max 1.559 |
 
 Recovered blind, each with a cited paper: **HNF1B** (ccRCC, *Cancer Discovery* 2022), **RFK** (AML,
 *Blood* 2024), **KLF5** (squamous/GI, *Cancer Research* 2021), **CBFB** (CBF-AML). **ELMO2** was
 recovered at rank 3 and later found to be already published as an NSCLC vulnerability (2026) — a
 validation of the method, not a discovery.
+
+#### Correction: the "29 of 31" claim was inflated
+
+A reviewer flagged this and was right. The original claim counted **29 of 31** curated lineage
+dependencies as recovered. Auditing the citation field shows that **only 3 of those 29 name an
+actual publication** — HNF1B, KLF5 and CBFB. The other 26 carry my own prose description ("fatty-acid
+activation dependency in cancer") with no source attached.
+
+Those 26 may well be real dependencies. The defect is that the claim was **not evidenced**, and
+"published biology recovered" is exactly the kind of claim that must be. The honest statement is:
+
+> **3 of 31 curated lineage dependencies are supported by a named publication and appear in the top
+> 60.** The other 26 appear in the top 60, but their curation rests on my assertion, not a cited
+> paper.
+
+Three independently verified recoveries is a much weaker validation than 29. It still demonstrates
+the method can recover known biology; it does not establish precision.
+
+**What this does not change:** the ranking's split-half replication (WS21: Spearman +0.928 against a
+null maximum of 0.070) is independent of this defect and still holds. The defect is in how the
+curated validation set was labelled, not in whether the ranking is stable.
 
 ### 2.2 Lineage assignment works
 
@@ -308,7 +329,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 |---|---|---|
 | WS1–WS4 | tau/glioma, PIN1 DepMap, CTE expression | published, merged |
 | WS5 | does the CTE PIN1 decrease survive age and global shift? | **refuted** |
-| WS9 | rank selective dependencies | validated, 29/31 |
+| WS9 | rank selective dependencies | validated, **3 of 31** with a real citation (was claimed as 29/31) |
 | WS10 | assign to lineage | validated, HNF1B→kidney |
 | WS11 | therapeutic window | validated, NMNAT1→AML |
 | WS12 | portfolio or duplicate | validated, purine clusters |

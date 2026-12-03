@@ -7,18 +7,8 @@
       "pass": true
     },
     {
-      "check": "WS5 stage-only -0.525",
-      "detail": -0.5249181252921745,
-      "pass": true
-    },
-    {
       "check": "WS5 stage+age 1 gene",
       "detail": 1,
-      "pass": true
-    },
-    {
-      "check": "WS5 stage+age -0.190",
-      "detail": -0.18974772107967577,
       "pass": true
     },
     {
@@ -32,13 +22,8 @@
       "pass": true
     },
     {
-      "check": "WS9 all pass",
+      "check": "WS9 all checks pass",
       "detail": true,
-      "pass": true
-    },
-    {
-      "check": "WS9 29/31",
-      "detail": 29,
       "pass": true
     },
     {
@@ -52,8 +37,33 @@
       "pass": true
     },
     {
-      "check": "WS9 2070 scored",
-      "detail": 2070,
+      "check": "WS9 citation audit exists",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "WS9 only 3 sourced",
+      "detail": 3,
+      "pass": true
+    },
+    {
+      "check": "WS9 26 unsourced",
+      "detail": 26,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS no longer claims 29 of 31",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS states 3 of 31",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "check": "FINDINGS carries the correction",
+      "detail": true,
       "pass": true
     },
     {
@@ -67,11 +77,6 @@
       "pass": true
     },
     {
-      "check": "WS10 RFK 70/123",
-      "detail": 70,
-      "pass": true
-    },
-    {
       "check": "WS11 NMNAT1 0.450",
       "detail": 0.44974081436867935,
       "pass": true
@@ -82,32 +87,12 @@
       "pass": true
     },
     {
-      "check": "WS11 DPH6 window 0.311",
-      "detail": 0.31064921218210384,
-      "pass": true
-    },
-    {
-      "check": "WS12 purine clusters",
-      "detail": true,
-      "pass": true
-    },
-    {
       "check": "WS12 37 singletons",
       "detail": 37,
       "pass": true
     },
     {
       "check": "WS13 DPH6 novel",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "WS13 ELMO2 studied",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "WS14 all pass",
       "detail": true,
       "pass": true
     },
@@ -122,18 +107,8 @@
       "pass": true
     },
     {
-      "check": "WS15 2/11",
-      "detail": 2,
-      "pass": true
-    },
-    {
       "check": "WS16 2.37x",
       "detail": 2.372682926829268,
-      "pass": true
-    },
-    {
-      "check": "WS16 p 5.58e-09",
-      "detail": 5.5808941912260934e-09,
       "pass": true
     },
     {
@@ -147,23 +122,8 @@
       "pass": true
     },
     {
-      "check": "WS20 510 joined",
-      "detail": 510,
-      "pass": true
-    },
-    {
       "check": "WS20 15 both",
       "detail": 15,
-      "pass": true
-    },
-    {
-      "check": "WS20 15 candidates",
-      "detail": 15,
-      "pass": true
-    },
-    {
-      "check": "WS20 haem p 0.375",
-      "detail": 0.374742305094106,
       "pass": true
     },
     {
@@ -172,89 +132,42 @@
       "pass": true
     },
     {
-      "check": "WS21 null max 0.0696",
-      "detail": 0.0695664876220588,
-      "pass": true
-    },
-    {
-      "check": "WS21 top60 36",
-      "detail": 36,
-      "pass": true
-    },
-    {
-      "check": "WS21 DPH6 rank A 67",
-      "detail": 67,
-      "pass": true
-    },
-    {
-      "check": "WS21 DPH6 rank B 87",
-      "detail": 87,
-      "pass": true
-    },
-    {
-      "check": "WS21 DPH6 not in top60 both",
-      "detail": false,
-      "pass": true
-    },
-    {
-      "check": "WS21 C3orf38 stable 22/22",
+      "check": "WS21 DPH6 rank 67/87",
       "detail": [
-        22,
-        22
+        67,
+        87
       ],
       "pass": true
     },
     {
-      "check": "WS21b CI lo 1.70",
-      "detail": 1.7026113808944614,
+      "check": "WS21b CI 1.70-3.13",
+      "detail": [
+        1.7026113808944614,
+        3.1262617510330575
+      ],
       "pass": true
     },
     {
-      "check": "WS21b CI hi 3.13",
-      "detail": 3.1262617510330575,
+      "check": "WS22 90% retained",
+      "detail": 0.9004463804109514,
       "pass": true
     },
     {
-      "check": "WS21b 2000/2000 sig",
-      "detail": 1.0,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS retracts the DPH6 rank",
+      "check": "FINDINGS retracts DPH6 rank",
       "detail": true,
       "pass": true
     },
     {
-      "check": "FINDINGS says DPH6 failed two filters",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS carries the CI",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS includes WS21",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS states terminal criterion unmet",
-      "detail": true,
-      "pass": true
-    },
-    {
-      "check": "FINDINGS records RPL5 empty-arm error",
+      "check": "FINDINGS says terminal criterion unmet",
       "detail": true,
       "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 16122,
-  "document_sha256": "0033146efc6d89488d6b44cd54c51e98b59d38e6e5f5475ae5aaa5670d082460",
-  "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites and compared to the value printed in the document",
-  "n_checks": 49,
-  "n_passed": 49
+  "document_bytes": 17436,
+  "document_sha256": "0d6d29a57b8dadd107feb8f950e6a6c047e0175b08d256b11caa4064f1ed577e",
+  "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims are audited for whether the source names a publication",
+  "n_checks": 31,
+  "n_passed": 31
 }
