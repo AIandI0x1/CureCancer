@@ -1,0 +1,169 @@
+{
+  "audit": "reproducibility of every CureCancer workstream on this host",
+  "blocked": [
+    "ws1-mapt-idh-glioma",
+    "ws2-pin1-depmap",
+    "ws3-cte-expression-search",
+    "ws4-pin1-single-nucleus"
+  ],
+  "created_at": "2026-12-03",
+  "honesty_limitations": [
+    "This measures importability and script presence, not numerical correctness of the output.",
+    "A workstream blocked here may run fine on a host with its requirements installed; the blocker is a dependency gap, not necessarily a defect.",
+    "It does not execute any workstream end to end, so a runtime failure after imports would not be caught.",
+    "Network-dependent workstreams (GEO, cBioPortal, DepMap) could still fail at fetch time for reasons this audit cannot see."
+  ],
+  "host_python": "3.15.2",
+  "method": "imports are extracted by AST from every .py in the workstream and each module is checked with importlib.util.find_spec on this host",
+  "n_blocked_here": 4,
+  "n_runnable_here": 1,
+  "n_workstreams": 5,
+  "results": [
+    {
+      "blocker": "missing modules: lifelines, pandas, scipy",
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "lifelines",
+        "pandas",
+        "scipy"
+      ],
+      "local_sibling_modules": [],
+      "n_python_files": 2,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "syntax_errors": [],
+      "third_party_imports": [
+        "lifelines",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "workstream": "ws1-mapt-idh-glioma"
+    },
+    {
+      "blocker": null,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "importlib",
+        "stat"
+      ],
+      "imports_missing_here": [],
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "syntax_errors": [],
+      "third_party_imports": [
+        "importlib",
+        "stat"
+      ],
+      "workstream": "ws19-repro-audit"
+    },
+    {
+      "blocker": "missing modules: pandas, pyreadr, scipy",
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "pyreadr",
+        "scipy"
+      ],
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy",
+        "pandas",
+        "pyreadr",
+        "scipy"
+      ],
+      "workstream": "ws2-pin1-depmap"
+    },
+    {
+      "blocker": "missing modules: pandas, scipy, statsmodels",
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "genesets",
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "local_sibling_modules": [
+        "genesets"
+      ],
+      "n_python_files": 4,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "syntax_errors": [],
+      "third_party_imports": [
+        "genesets",
+        "numpy",
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "workstream": "ws3-cte-expression-search"
+    },
+    {
+      "blocker": "missing modules: pandas, scipy, statsmodels",
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "genes",
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "local_sibling_modules": [
+        "genes"
+      ],
+      "n_python_files": 5,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "syntax_errors": [],
+      "third_party_imports": [
+        "genes",
+        "numpy",
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "workstream": "ws4-pin1-single-nucleus"
+    }
+  ],
+  "runnable": [
+    "ws19-repro-audit"
+  ]
+}

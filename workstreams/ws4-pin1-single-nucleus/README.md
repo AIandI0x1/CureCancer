@@ -37,4 +37,8 @@ Other readouts (details in `results/results.json`):
 - Would strengthen / refute: an independent snRNA cohort with age-matched controls and a depth-matched negative-control gene set; an independent bulk cohort with log2FC ≈ 0 would refute the WS3 finding.
 
 ## Reproduce
-`./run.sh` (≈ 6 GB download, ≈ 25 GB scratch, ~15 GB RAM, ~1 h; inputs checked against `SHA256SUMS.pinned`). `results/run.log` was produced from the same scripts. Data files are not committed. GSE155114 files are processed counts from GEO; no patient identifiers are used.
+```
+pip install -r requirements.txt
+./run.sh
+```
+≈ 6 GB download, ≈ 25 GB scratch, ~15 GB RAM, ~1 h; inputs checked against `SHA256SUMS.pinned`. `results/run.log` was produced from the same scripts. Data files are not committed. GSE155114 files are processed counts from GEO; no patient identifiers are used.
