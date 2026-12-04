@@ -1,0 +1,598 @@
+{
+  "category_counts": {
+    "accrual": 1341,
+    "administrative_or_other": 83,
+    "covid_or_external": 22,
+    "design_or_protocol": 154,
+    "efficacy_or_futility": 228,
+    "funding_or_sponsor": 826,
+    "not_stated": 424,
+    "pi_or_site": 163,
+    "regulatory_or_irb": 67,
+    "safety_or_toxicity": 208,
+    "unclassified": 484
+  },
+  "category_pct": {
+    "accrual": 33.52,
+    "administrative_or_other": 2.08,
+    "covid_or_external": 0.55,
+    "design_or_protocol": 3.85,
+    "efficacy_or_futility": 5.7,
+    "funding_or_sponsor": 20.65,
+    "not_stated": 10.6,
+    "pi_or_site": 4.08,
+    "regulatory_or_irb": 1.68,
+    "safety_or_toxicity": 5.2,
+    "unclassified": 12.1
+  },
+  "classifier_order": [
+    "efficacy_or_futility",
+    "safety_or_toxicity",
+    "accrual",
+    "funding_or_sponsor",
+    "regulatory_or_irb",
+    "pi_or_site",
+    "covid_or_external",
+    "design_or_protocol",
+    "design_or_protocol",
+    "administrative_or_other"
+  ],
+  "futility_by_phase": {
+    "EARLY_PHASE1": {
+      "futility_pct_of_stopped": 2.9,
+      "n_futility": 2,
+      "n_stopped": 69
+    },
+    "PHASE1": {
+      "futility_pct_of_stopped": 4.9,
+      "n_futility": 59,
+      "n_stopped": 1204
+    },
+    "PHASE2": {
+      "futility_pct_of_stopped": 8.23,
+      "n_futility": 109,
+      "n_stopped": 1325
+    },
+    "PHASE3": {
+      "futility_pct_of_stopped": 10.42,
+      "n_futility": 32,
+      "n_stopped": 307
+    },
+    "PHASE4": {
+      "futility_pct_of_stopped": 2.41,
+      "n_futility": 2,
+      "n_stopped": 83
+    }
+  },
+  "honest_limitations": [
+    "The classifier is a rule set, not a reader. It will misclassify strings whose meaning depends on context.",
+    "First-match-wins collapses strings that state two reasons; the second reason is lost.",
+    "The unclassified residue is the real coverage measure and is reported, not hidden.",
+    "Registered trials only; whyStopped is free text and inconsistently completed.",
+    "A futility stop is a trial that stopped for that stated reason, not proof the drug does not work.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "n_stopped_trials": 4000,
+  "n_unclassified": 484,
+  "query": {
+    "cap": 4000,
+    "condition": "cancer",
+    "pages_fetched": 20,
+    "retrieved_at": "2026-12-04T01:00:01Z",
+    "source": "ClinicalTrials.gov API v2",
+    "statuses": [
+      "TERMINATED",
+      "WITHDRAWN",
+      "SUSPENDED"
+    ]
+  },
+  "samples_per_category": {
+    "accrual": [
+      {
+        "nct_id": "NCT01858662",
+        "raw": "due to poor recrutment"
+      },
+      {
+        "nct_id": "NCT00756470",
+        "raw": "Slow accrual."
+      },
+      {
+        "nct_id": "NCT01856322",
+        "raw": "The trial was prematurely closed due to lack of accrual."
+      },
+      {
+        "nct_id": "NCT04685759",
+        "raw": "Limited candidate pool"
+      },
+      {
+        "nct_id": "NCT00363779",
+        "raw": "Study terminated due to low accrual and the investigator left the NIH."
+      },
+      {
+        "nct_id": "NCT05668962",
+        "raw": "Closed due to slow accrual"
+      },
+      {
+        "nct_id": "NCT00038142",
+        "raw": "Low Accrual"
+      },
+      {
+        "nct_id": "NCT04894994",
+        "raw": "Change in clinical landscape"
+      }
+    ],
+    "administrative_or_other": [
+      {
+        "nct_id": "NCT02326779",
+        "raw": "The study could not be performed."
+      },
+      {
+        "nct_id": "NCT01353222",
+        "raw": "Administrative reasons."
+      },
+      {
+        "nct_id": "NCT02707328",
+        "raw": "Closed after being on administrative hold"
+      },
+      {
+        "nct_id": "NCT01080664",
+        "raw": "Please see Purpose Statement below"
+      },
+      {
+        "nct_id": "NCT02850419",
+        "raw": "Administrative"
+      },
+      {
+        "nct_id": "NCT04678336",
+        "raw": "Administrative reasons"
+      },
+      {
+        "nct_id": "NCT01120275",
+        "raw": "Administratively complete."
+      },
+      {
+        "nct_id": "NCT00807612",
+        "raw": "Study was closed due to administrative decision"
+      }
+    ],
+    "covid_or_external": [
+      {
+        "nct_id": "NCT04373005",
+        "raw": "Participants were not testing positive for COVID-19 and were not returning onsite for visits."
+      },
+      {
+        "nct_id": "NCT03630809",
+        "raw": "Quality of the data originating from prior versions of the protocol has been affected by protocol deviations triggered by the COVID-19 pandemics"
+      },
+      {
+        "nct_id": "NCT04266262",
+        "raw": "All research activities were suspended as a result of COVID-19."
+      },
+      {
+        "nct_id": "NCT04160182",
+        "raw": "Due to COVID this trial never got up and running."
+      },
+      {
+        "nct_id": "NCT04077372",
+        "raw": "Covid-19"
+      },
+      {
+        "nct_id": "NCT04224792",
+        "raw": "Due to pandemic, unable to see patients"
+      },
+      {
+        "nct_id": "NCT02146508",
+        "raw": "Medtronic owns Covidien \\& closed study 11/18/15. Will reapply through Medtronic."
+      },
+      {
+        "nct_id": "NCT03107325",
+        "raw": "No subjects who met the study criteria agreed to participate in two years prior to the COVID-19 crisis."
+      }
+    ],
+    "design_or_protocol": [
+      {
+        "nct_id": "NCT04487405",
+        "raw": "cohort C looked at feasibility of genetics \\& protein to evaluate risk with a family hx of cancer or associated variant. Since few patients show these factors, this approach would "
+      },
+      {
+        "nct_id": "NCT01281254",
+        "raw": "Closure of long term follow up (LTFU) and study earlier than previously outlined in the protocol as no beneficial information gained from continuing LTFU."
+      },
+      {
+        "nct_id": "NCT04681456",
+        "raw": "The study was stopped in order to reconfigure it as a PhaseII/III study"
+      },
+      {
+        "nct_id": "NCT02675673",
+        "raw": "Logistical issues"
+      },
+      {
+        "nct_id": "NCT03377101",
+        "raw": "change in study design."
+      },
+      {
+        "nct_id": "NCT06328036",
+        "raw": "Other - Protocol moved to Disapproved"
+      },
+      {
+        "nct_id": "NCT00346632",
+        "raw": "Terminated due to suboptimal dosing schedule"
+      },
+      {
+        "nct_id": "NCT00991601",
+        "raw": "New ultra sound technology have made this present study design less relevant and force us to change the design of the study."
+      }
+    ],
+    "efficacy_or_futility": [
+      {
+        "nct_id": "NCT04029688",
+        "raw": "Study was terminated by the sponsor based on insufficient tolerability and efficacy to proceed beyond Part 1b."
+      },
+      {
+        "nct_id": "NCT01251354",
+        "raw": "The futility analysis of study NCT00910091 in patients with endometrial cancer shows that the primary endpoint will not be reached."
+      },
+      {
+        "nct_id": "NCT00354523",
+        "raw": "Study closed following Phase I portion, insufficient activity to continue to Phase II."
+      },
+      {
+        "nct_id": "NCT02247960",
+        "raw": "Interim analysis determined that the study should be concluded for futility."
+      },
+      {
+        "nct_id": "NCT02952586",
+        "raw": "The trial prematurely terminated as recommended by the E-DMC because the boundary for futility has been crossed."
+      },
+      {
+        "nct_id": "NCT00671112",
+        "raw": "Treatment ineffective"
+      },
+      {
+        "nct_id": "NCT01956812",
+        "raw": "The DSMB conducted an interim analysis on overall survival, which showed that the treatment arm did not demonstrate a sufficient improvement in OS vs. placebo."
+      },
+      {
+        "nct_id": "NCT02641639",
+        "raw": "The study was terminated early due to the lack of efficacy and the study sponsor's decision to no longer continue the study"
+      }
+    ],
+    "funding_or_sponsor": [
+      {
+        "nct_id": "NCT04409223",
+        "raw": "R\\&D strategy adjustment"
+      },
+      {
+        "nct_id": "NCT05172596",
+        "raw": "The study was terminated since the sponsor made the decision to discontinue further development of the study drug durcabtagene autoleucel (PHE885)."
+      },
+      {
+        "nct_id": "NCT03779113",
+        "raw": "Study terminated by sponsor"
+      },
+      {
+        "nct_id": "NCT03580694",
+        "raw": "Program reprioritization"
+      },
+      {
+        "nct_id": "NCT05487859",
+        "raw": "due to overall cost of the study"
+      },
+      {
+        "nct_id": "NCT05654779",
+        "raw": "Both the sponsors and collaborator are considering terminating the study"
+      },
+      {
+        "nct_id": "NCT03194646",
+        "raw": "Due to a change in the development program, the study was closed prematurely."
+      },
+      {
+        "nct_id": "NCT04298541",
+        "raw": "Funding has not been solidified for the initiation of the study."
+      }
+    ],
+    "not_stated": [],
+    "pi_or_site": [
+      {
+        "nct_id": "NCT01996527",
+        "raw": "PI left institution"
+      },
+      {
+        "nct_id": "NCT00765466",
+        "raw": "Study transferred out of McGill because PI relocted to another insitution."
+      },
+      {
+        "nct_id": "NCT00184067",
+        "raw": "Primary PI left institution"
+      },
+      {
+        "nct_id": "NCT02597894",
+        "raw": "P. I. left the Institution. Study never opened"
+      },
+      {
+        "nct_id": "NCT03575611",
+        "raw": "PI Request"
+      },
+      {
+        "nct_id": "NCT03110939",
+        "raw": "The principal investigator Dr.YinLi is working in other Hospital"
+      },
+      {
+        "nct_id": "NCT05026736",
+        "raw": "PI request, \\<75% participation"
+      },
+      {
+        "nct_id": "NCT03321864",
+        "raw": "PI has left Trust currently."
+      }
+    ],
+    "regulatory_or_irb": [
+      {
+        "nct_id": "NCT03053960",
+        "raw": "Terminated by IRB"
+      },
+      {
+        "nct_id": "NCT05032599",
+        "raw": "ethic commitee decision"
+      },
+      {
+        "nct_id": "NCT01301612",
+        "raw": "Regulatory requirement. A phase III study is being designed."
+      },
+      {
+        "nct_id": "NCT02476994",
+        "raw": "Based on feedback from FDA"
+      },
+      {
+        "nct_id": "NCT03581500",
+        "raw": "Committee could not find that the regulatory approval are met to re-approve this study."
+      },
+      {
+        "nct_id": "NCT03657108",
+        "raw": "Decision made by DSMB to terminate study in April 2023."
+      },
+      {
+        "nct_id": "NCT00247988",
+        "raw": "Regulatory issues(trial temporarily suspended December 28, 2005. Permanently suspended January 19, 2007. Institutional Reveiw Board informed April 18, 2007"
+      },
+      {
+        "nct_id": "NCT07048353",
+        "raw": "Because of changes in domestic regulations, we need to complete the local filing process first before continuing the research."
+      }
+    ],
+    "safety_or_toxicity": [
+      {
+        "nct_id": "NCT04337931",
+        "raw": "Business decision (not due to safety reason)."
+      },
+      {
+        "nct_id": "NCT01009346",
+        "raw": "Toxicity"
+      },
+      {
+        "nct_id": "NCT01069120",
+        "raw": "Repros stopped study due to safety and FDA placed study on hold"
+      },
+      {
+        "nct_id": "NCT06620302",
+        "raw": "Unacceptable Toxicity"
+      },
+      {
+        "nct_id": "NCT04952753",
+        "raw": "The study was terminated early due to the halt of NIS793 treatment and urgent safety measures issued in July and August 2023, respectively, as continued evaluation of Standard of C"
+      },
+      {
+        "nct_id": "NCT04601857",
+        "raw": "Sponsor decided to discontinue the study due to strategic considerations and not due to any safety-related concerns."
+      },
+      {
+        "nct_id": "NCT02777164",
+        "raw": "Sponsor decision, not safety related"
+      },
+      {
+        "nct_id": "NCT00365937",
+        "raw": "New regulatories of the peptides by the pharmaceutical company (the seller)"
+      }
+    ],
+    "unclassified": [
+      {
+        "nct_id": "NCT00433472",
+        "raw": "not enough interest"
+      },
+      {
+        "nct_id": "NCT02419664",
+        "raw": "The hypothesis we had that we could predict the growth rate from PET uptake could not be confirmer and 3-year follow up was no longer considered motivated"
+      },
+      {
+        "nct_id": "NCT00733252",
+        "raw": "Low interest"
+      },
+      {
+        "nct_id": "NCT02368990",
+        "raw": "Since the conception of the study, the competitive environment has developed and as a result this study is no longer able to generate the necessary information."
+      },
+      {
+        "nct_id": "NCT03537599",
+        "raw": "Poor acccrual"
+      },
+      {
+        "nct_id": "NCT05292898",
+        "raw": "Achieve the proof of concept"
+      },
+      {
+        "nct_id": "NCT02601209",
+        "raw": "Interim monitoring"
+      },
+      {
+        "nct_id": "NCT01552434",
+        "raw": "\\< 75 % participation"
+      }
+    ]
+  },
+  "unclassified_pct": 12.1,
+  "unclassified_residue": [
+    {
+      "nct_id": "NCT00433472",
+      "raw": "not enough interest"
+    },
+    {
+      "nct_id": "NCT02419664",
+      "raw": "The hypothesis we had that we could predict the growth rate from PET uptake could not be confirmer and 3-year follow up was no longer considered motivated"
+    },
+    {
+      "nct_id": "NCT00733252",
+      "raw": "Low interest"
+    },
+    {
+      "nct_id": "NCT02368990",
+      "raw": "Since the conception of the study, the competitive environment has developed and as a result this study is no longer able to generate the necessary information."
+    },
+    {
+      "nct_id": "NCT03537599",
+      "raw": "Poor acccrual"
+    },
+    {
+      "nct_id": "NCT05292898",
+      "raw": "Achieve the proof of concept"
+    },
+    {
+      "nct_id": "NCT02601209",
+      "raw": "Interim monitoring"
+    },
+    {
+      "nct_id": "NCT01552434",
+      "raw": "\\< 75 % participation"
+    },
+    {
+      "nct_id": "NCT05242926",
+      "raw": "Pending further development"
+    },
+    {
+      "nct_id": "NCT01036399",
+      "raw": "The EC withdrawn the approval becuase of possible conflicts of interests between our Institute and Supporter (Celgene)"
+    },
+    {
+      "nct_id": "NCT00729833",
+      "raw": "See termination reason in detailed description."
+    },
+    {
+      "nct_id": "NCT01422733",
+      "raw": "The study team decided not to pursue this study."
+    },
+    {
+      "nct_id": "NCT02706197",
+      "raw": "Study halted prematurely but potentially will resume"
+    },
+    {
+      "nct_id": "NCT00005097",
+      "raw": "terminated due to the low conditional power for a positive study"
+    },
+    {
+      "nct_id": "NCT00427973",
+      "raw": "The study was stopped prior to 2nd stage."
+    },
+    {
+      "nct_id": "NCT03768310",
+      "raw": "We decided to move on to another product and as a result will not be moving forward with this study."
+    },
+    {
+      "nct_id": "NCT05253105",
+      "raw": "transfer the study to another sponser"
+    },
+    {
+      "nct_id": "NCT06573294",
+      "raw": "Genmab has decided to terminate the GEN1057 program due to marginal anti-tumor activity not supporting further development"
+    },
+    {
+      "nct_id": "NCT03427320",
+      "raw": "Abandoned."
+    },
+    {
+      "nct_id": "NCT06448286",
+      "raw": "Study not opened"
+    },
+    {
+      "nct_id": "NCT00968331",
+      "raw": "The EC withdrawn the approval becuase of possible conflicts of interests between our Institute and Supporter (Celgene)"
+    },
+    {
+      "nct_id": "NCT01036113",
+      "raw": "Program suspended and divested"
+    },
+    {
+      "nct_id": "NCT05000450",
+      "raw": "Terminated (Halted Prematurely)"
+    },
+    {
+      "nct_id": "NCT00540280",
+      "raw": "Follow up only"
+    },
+    {
+      "nct_id": "NCT01398124",
+      "raw": "We will not be pursuing this study."
+    },
+    {
+      "nct_id": "NCT01355003",
+      "raw": "Merck Sharp \\& Dohme Corp (MSD) received exemption from PFDA on conduct of post-marketing surveillance (PMS) study"
+    },
+    {
+      "nct_id": "NCT04930991",
+      "raw": "Translational scientist left university"
+    },
+    {
+      "nct_id": "NCT02512120",
+      "raw": "The backgroud of this study was not well discussed."
+    },
+    {
+      "nct_id": "NCT03277482",
+      "raw": "Expansion cohort was not open"
+    },
+    {
+      "nct_id": "NCT04602117",
+      "raw": "Study withdrawn as scientific interest in pursuing the SYD985+Paclitaxel combination has diminished."
+    },
+    {
+      "nct_id": "NCT03235869",
+      "raw": "The company pulled durvalumab from heme malignancies"
+    },
+    {
+      "nct_id": "NCT01633060",
+      "raw": "Novartis decided not to pursue further development of buparlisib program (assessment of moderate PFS benefit with know, but manageable, buparlisib profile)."
+    },
+    {
+      "nct_id": "NCT03228043",
+      "raw": "It's not possible to complete in our hospital."
+    },
+    {
+      "nct_id": "NCT00072189",
+      "raw": "Early termination for discouraging results"
+    },
+    {
+      "nct_id": "NCT01902823",
+      "raw": "Clinicians were not offering the study to eligible potential subjects."
+    },
+    {
+      "nct_id": "NCT04170335",
+      "raw": "No inclusion"
+    },
+    {
+      "nct_id": "NCT01946490",
+      "raw": "Not subsidized, will not start in the near future"
+    },
+    {
+      "nct_id": "NCT04001010",
+      "raw": "Study is postponed"
+    },
+    {
+      "nct_id": "NCT00184210",
+      "raw": "the actual primary goal - establishment of an approved tissue biobank - was reached. 1000 tissue samples were collected. No motivation at this time for continuation as originally p"
+    },
+    {
+      "nct_id": "NCT03972696",
+      "raw": "The inclusion rate of patients is too slow, so it is not possible to reach the estimated N."
+    }
+  ],
+  "what_this_fixes": "WS27 could only bound futility because it counted keywords and a string can hold two phrasings. This reads the actual string and classifies it, so futility is a point estimate with an auditable sample rather than an interval.",
+  "why_ordered": "A string like 'terminated due to slow accrual and lack of efficacy' matches two concepts. First-match-wins is a choice and it is wrong for some strings. Efficacy comes first because when a trial stops for both a scientific and an operational reason, the scientific one is the more informative fact about the drug. The residue is reported so a reader can see what the rule set did not cover."
+}
