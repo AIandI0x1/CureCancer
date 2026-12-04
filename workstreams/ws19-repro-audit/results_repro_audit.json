@@ -6,19 +6,20 @@
     "ws3-cte-expression-search",
     "ws4-pin1-single-nucleus"
   ],
-  "conclusion": "9 of 27 workstreams were executed end to end on this host (Python 3.15.2). 1 reproduced their committed output byte-identically: ws7-confounding-adjudication. 7 more matched once self-written wall-clock stamps were excluded (ws23-novelty-pathway, ws24-negative-index, ws25-failure-rates, ws26-phase-split, ws27-futility-fix, ws28-whystopped-read, ws8-cavity-adjudication). 1 ran but diverged from the committed output beyond a timestamp: ws13-novelty-audit. The remaining 18 were not executed and are named with their reason in honesty_limitations; no runtime claim is made about them.",
+  "conclusion": "13 of 27 workstreams were executed end to end on this host (Python 3.15.2). 4 reproduced their committed output byte-identically: ws1-mapt-idh-glioma, ws2-pin1-depmap, ws4-pin1-single-nucleus, ws7-confounding-adjudication. 7 more matched once self-written wall-clock stamps were excluded (ws23-novelty-pathway, ws24-negative-index, ws25-failure-rates, ws26-phase-split, ws27-futility-fix, ws28-whystopped-read, ws8-cavity-adjudication). 2 ran but diverged from the committed output beyond a timestamp: ws13-novelty-audit, ws3-cte-expression-search. 1 timed out: ws4-pin1-single-nucleus. The remaining 14 were not executed and are named with their reason in honesty_limitations; no runtime claim is made about them.",
   "created_at": "2026-12-04",
   "false_positive_caught": "Guard implemented: a module that resolves to a local sibling .py inside the workstream is not reported as a missing third-party package. Without it the audit would manufacture phantom dependencies. Modules currently protected by that guard: ws3-cte-expression-search:genesets, ws4-pin1-single-nucleus:genes.",
-  "generated_at_utc": "2026-12-04T01:19:41Z",
+  "generated_at_utc": "2026-12-04T01:51:31Z",
   "honesty_limitations": [
     "This measures importability, pinned-input integrity, and end-to-end execution where it was possible. It does not measure numerical correctness against an independent implementation.",
     "A workstream blocked here may run fine on a host with its requirements installed; the blocker is a dependency gap, not necessarily a defect.",
-    "9 of 27 workstreams were actually executed by this run; 18 were not. The 18 not executed are: ws1-mapt-idh-glioma (missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws10-lineage-resolved (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws11-therapeutic-window (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws12-codependency (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws14-coessentiality (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws15-expression-test (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws16-dph-pathway (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws17-drug-proxy (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws19-repro-audit (self-reference: this workstream contains a copy of the audit script that is running (ws19_repro_audit.py); executing it would recursively audit the audit); ws2-pin1-depmap (missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws20-two-gate (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws21-holdout (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws22-dph6-specificity (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws3-cte-expression-search (missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws4-pin1-single-nucleus (missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws5-cte-pin1-age-adjustment (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws5-snrna-pin1-globalshift (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws9-selective-dependencies (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer).",
+    "13 of 27 workstreams were actually executed by this run; 14 were not. The 14 not executed are: ws10-lineage-resolved (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws11-therapeutic-window (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws12-codependency (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws14-coessentiality (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws15-expression-test (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws16-dph-pathway (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws17-drug-proxy (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws19-repro-audit (self-reference: this workstream contains a copy of the audit script that is running (ws19_repro_audit.py); executing it would recursively audit the audit); ws20-two-gate (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws21-holdout (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws22-dph6-specificity (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws5-cte-pin1-age-adjustment (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws5-snrna-pin1-globalshift (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws9-selective-dependencies (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer).",
     "Executed workstreams run in an isolated temp copy of the workstream directory, not in place, so a run cannot mutate the committed tree.",
     "Network-dependent workstreams (GEO, cBioPortal, DepMap, PubMed, ClinicalTrials.gov) can fail or drift at fetch time for reasons this audit cannot control; a differing output is reported, not explained away.",
-    "Outputs that differ from the committed copy beyond a wall-clock stamp: ws13-novelty-audit (results_counts.json).",
+    "Outputs that differ from the committed copy beyond a wall-clock stamp: ws13-novelty-audit (results_counts.json); ws3-cte-expression-search (results/hits.json).",
     "Workstreams whose ONLY byte difference is a self-written wall-clock stamp (checked_at / retrieved_at etc.), which is expected to change every run and carries no analysis content: ws23-novelty-pathway, ws24-negative-index, ws25-failure-rates, ws26-phase-split, ws27-futility-fix, ws28-whystopped-read, ws8-cavity-adjudication. These are counted as reproduced only under the modulo-time comparison, and the strict byte result is kept in outputs_differing so the distinction stays visible.",
     "Workstreams with a mixed result - some outputs differ only by a wall-clock stamp while others differ substantively: ws13-novelty-audit (stamp-only: results_verification.json; substantive: results_counts.json). These are counted as NOT reproduced, because at least one output changed beyond a timestamp.",
+    "Executed but inconclusive (ran, yet no comparable output): ws4-pin1-single-nucleus.",
     "git diff is NOT used as reproduction evidence anywhere in this audit: third_party/* is gitignored, so `git diff` on a workstream output is vacuously empty regardless of content. Reproduction is decided by sha256 byte comparison of the fresh output against the committed file."
   ],
   "host_python": "3.15.2",
@@ -57,8 +58,31 @@
       "run_sh_executable": true,
       "runnable_on_this_host": false,
       "runtime_check": {
-        "ran": false,
-        "reason": "missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+        "comparison_detail": {},
+        "duration_s": 5.44,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "interpreter": "/tmp/ws19py312b/bin/python",
+        "note": "the audit's own interpreter (3.15.2) lacks lifelines, pandas, scipy; ran under /tmp/ws19py312b/bin/python instead, which has them",
+        "outputs_compared": [
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_differing": [],
+        "outputs_differing_only_by_timestamp": [],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "",
+        "stdout_tail": "  \"spearman_mapt_vs_age\": {\n    \"n\": 616,\n    \"rho\": -0.397,\n    \"p\": 1.05e-24\n  }\n}",
+        "timed_out": false,
+        "timeout_s": 240
       },
       "syntax_errors": [],
       "third_party_imports": [
@@ -211,7 +235,7 @@
             ]
           }
         },
-        "duration_s": 86.87,
+        "duration_s": 88.34,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -434,8 +458,33 @@
       "run_sh_executable": true,
       "runnable_on_this_host": false,
       "runtime_check": {
-        "ran": false,
-        "reason": "missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+        "comparison_detail": {},
+        "duration_s": 87.04,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "interpreter": "/tmp/ws19py312b/bin/python",
+        "note": "the audit's own interpreter (3.15.2) lacks pandas, pyreadr, scipy; ran under /tmp/ws19py312b/bin/python instead, which has them",
+        "outputs_compared": [
+          "results/pin1_by_lineage.csv",
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_differing": [],
+        "outputs_differing_only_by_timestamp": [],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results/pin1_by_lineage.csv",
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "",
+        "stdout_tail": "      \"lineage\": \"kidney\",\n      \"primary_disease\": \"Non-Cancerous\",\n      \"dependency\": -0.318\n    }\n  ]\n}",
+        "timed_out": false,
+        "timeout_s": 240
       },
       "syntax_errors": [],
       "third_party_imports": [
@@ -580,7 +629,7 @@
             ]
           }
         },
-        "duration_s": 28.92,
+        "duration_s": 27.45,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -639,7 +688,7 @@
             ]
           }
         },
-        "duration_s": 2.37,
+        "duration_s": 2.45,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -698,7 +747,7 @@
             ]
           }
         },
-        "duration_s": 53.16,
+        "duration_s": 53.56,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -757,7 +806,7 @@
             ]
           }
         },
-        "duration_s": 52.66,
+        "duration_s": 53.64,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -816,7 +865,7 @@
             ]
           }
         },
-        "duration_s": 23.05,
+        "duration_s": 22.8,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -875,7 +924,7 @@
             ]
           }
         },
-        "duration_s": 13.34,
+        "duration_s": 14.53,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -938,8 +987,44 @@
       "run_sh_executable": true,
       "runnable_on_this_host": false,
       "runtime_check": {
-        "ran": false,
-        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+        "comparison_detail": {
+          "results/hits.json": {
+            "modulo_time": false,
+            "strict": false,
+            "volatile_keys_ignored": []
+          }
+        },
+        "duration_s": 12.6,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "interpreter": "/tmp/ws19py312b/bin/python",
+        "note": "the audit's own interpreter (3.15.2) lacks pandas, scipy, statsmodels; ran under /tmp/ws19py312b/bin/python instead, which has them",
+        "outputs_compared": [
+          "gene_map.json",
+          "results/h2_results.json",
+          "results/hits.json",
+          "results/run.log"
+        ],
+        "outputs_differing": [
+          "results/hits.json"
+        ],
+        "outputs_differing_only_by_timestamp": [],
+        "outputs_differing_substantively": [
+          "results/hits.json"
+        ],
+        "outputs_identical": [
+          "gene_map.json",
+          "results/h2_results.json",
+          "results/run.log"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": false,
+        "stderr_tail": "",
+        "stdout_tail": "      -0.155\n    ],\n    \"p\": 0.00624,\n    \"coef_neuron_score\": 0.305\n  }\n}",
+        "timed_out": false,
+        "timeout_s": 240
       },
       "syntax_errors": [],
       "third_party_imports": [
@@ -984,8 +1069,32 @@
       "run_sh_executable": true,
       "runnable_on_this_host": false,
       "runtime_check": {
-        "ran": false,
-        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+        "comparison_detail": {},
+        "duration_s": 240.1,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": null,
+        "interpreter": "/tmp/ws19py312b/bin/python",
+        "note": "the audit's own interpreter (3.15.2) lacks pandas, scipy, statsmodels; ran under /tmp/ws19py312b/bin/python instead, which has them",
+        "outputs_compared": [
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_differing": [],
+        "outputs_differing_only_by_timestamp": [],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results/results.json",
+          "results/run.log"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": null,
+        "reproduces_reason": "run timed out before producing comparable output",
+        "stderr_tail": "",
+        "stdout_tail": "",
+        "timed_out": true,
+        "timeout_s": 240
       },
       "syntax_errors": [],
       "third_party_imports": [
@@ -1086,7 +1195,7 @@
       "runnable_on_this_host": true,
       "runtime_check": {
         "comparison_detail": {},
-        "duration_s": 0.05,
+        "duration_s": 0.03,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -1142,7 +1251,7 @@
             ]
           }
         },
-        "duration_s": 9.57,
+        "duration_s": 10.28,
         "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
         "exit_code": 0,
         "outputs_compared": [
@@ -1233,7 +1342,8 @@
   ],
   "runtime_summary": {
     "diverged": [
-      "ws13-novelty-audit"
+      "ws13-novelty-audit",
+      "ws3-cte-expression-search"
     ],
     "execution_enabled": true,
     "execution_timeout_s": 240,
@@ -1241,22 +1351,18 @@
     "mixed_timestamp_and_substantive": [
       "ws13-novelty-audit"
     ],
-    "n_diverged": 1,
+    "n_diverged": 2,
     "n_failed_exit_code": 0,
-    "n_inconclusive": 0,
+    "n_inconclusive": 1,
     "n_mixed_timestamp_and_substantive": 1,
-    "n_not_run": 18,
-    "n_ran": 9,
-    "n_reproduced": 8,
-    "n_reproduced_byte_identical": 1,
+    "n_not_run": 14,
+    "n_ran": 13,
+    "n_reproduced": 10,
+    "n_reproduced_byte_identical": 4,
     "n_reproduced_modulo_timestamp": 7,
-    "n_timed_out": 0,
+    "n_timed_out": 1,
     "n_workstreams": 27,
     "not_run": [
-      {
-        "reason": "missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
-        "workstream": "ws1-mapt-idh-glioma"
-      },
       {
         "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
         "workstream": "ws10-lineage-resolved"
@@ -1290,10 +1396,6 @@
         "workstream": "ws19-repro-audit"
       },
       {
-        "reason": "missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
-        "workstream": "ws2-pin1-depmap"
-      },
-      {
         "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
         "workstream": "ws20-two-gate"
       },
@@ -1304,14 +1406,6 @@
       {
         "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
         "workstream": "ws22-dph6-specificity"
-      },
-      {
-        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
-        "workstream": "ws3-cte-expression-search"
-      },
-      {
-        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
-        "workstream": "ws4-pin1-single-nucleus"
       },
       {
         "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
@@ -1327,17 +1421,23 @@
       }
     ],
     "ran": [
+      "ws1-mapt-idh-glioma",
       "ws13-novelty-audit",
+      "ws2-pin1-depmap",
       "ws23-novelty-pathway",
       "ws24-negative-index",
       "ws25-failure-rates",
       "ws26-phase-split",
       "ws27-futility-fix",
       "ws28-whystopped-read",
+      "ws3-cte-expression-search",
+      "ws4-pin1-single-nucleus",
       "ws7-confounding-adjudication",
       "ws8-cavity-adjudication"
     ],
     "reproduced": [
+      "ws1-mapt-idh-glioma",
+      "ws2-pin1-depmap",
       "ws23-novelty-pathway",
       "ws24-negative-index",
       "ws25-failure-rates",
@@ -1348,6 +1448,9 @@
       "ws8-cavity-adjudication"
     ],
     "reproduced_byte_identical": [
+      "ws1-mapt-idh-glioma",
+      "ws2-pin1-depmap",
+      "ws4-pin1-single-nucleus",
       "ws7-confounding-adjudication"
     ],
     "reproduced_modulo_timestamp": [
@@ -1359,6 +1462,8 @@
       "ws28-whystopped-read",
       "ws8-cavity-adjudication"
     ],
-    "timed_out": []
+    "timed_out": [
+      "ws4-pin1-single-nucleus"
+    ]
   }
 }

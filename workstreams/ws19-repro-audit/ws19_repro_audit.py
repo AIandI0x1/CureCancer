@@ -261,11 +261,16 @@ def compare_outputs(fresh_dir, committed_dir, rel):
 # execution
 # --------------------------------------------------------------------------
 
-def execute(base, name, timeout):
+def execute(base, name, timeout, interpreter=None):
     """Copy the workstream to a temp dir and actually run its run.sh.
 
     Returns a runtime_check dict. `exit_code` and `reproduces_committed` are
     present only because a subprocess really ran.
+
+    `interpreter`, when given, is a python executable whose bin directory is
+    prepended to PATH so the workstream's `python3` resolves to it. This is how
+    a workstream whose pins have no wheel for the audit's own interpreter still
+    gets executed rather than declared unrunnable.
     """
     tmp_root = tempfile.mkdtemp(prefix="ws19-run-")
     dest = os.path.join(tmp_root, name)
@@ -277,6 +282,8 @@ def execute(base, name, timeout):
         env = dict(os.environ)
         env["PYTHONDONTWRITEBYTECODE"] = "1"   # no caches
         env["PYTHONUNBUFFERED"] = "1"
+        if interpreter:
+            env["PATH"] = os.path.dirname(interpreter) + os.pathsep + env.get("PATH", "")
         timed_out = False
         try:
             proc = subprocess.run(["./run.sh"], cwd=dest, env=env,
@@ -344,6 +351,67 @@ def execute(base, name, timeout):
         return check
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------
+# interpreter discovery
+# --------------------------------------------------------------------------
+# The audit used to declare a workstream unrunnable when the modules were
+# missing from the interpreter it happened to be running under. That is a
+# statement about the host, not about the workstream: pandas==2.3.3 has no
+# cp315 wheel, but it installs cleanly on 3.12. So before giving up, look for
+# another interpreter on PATH that already has the modules.
+CANDIDATE_PYTHONS = [
+    "python3.12", "python3.13", "python3.11", "python3.14", "python3.10",
+    "python3.15", "python3",
+]
+
+
+def _candidate_interpreters():
+    """Every python worth probing: PATH names plus any venv bin dirs.
+
+    A venv is not on PATH by default, so `shutil.which` alone would miss the
+    very interpreter that has the pins installed. Sweep the usual venv roots
+    too.
+    """
+    seen = set()
+    for name in CANDIDATE_PYTHONS:
+        exe = shutil.which(name)
+        if exe and exe not in seen:
+            seen.add(exe)
+            yield exe
+    # Bounded sweep: only directories whose NAME looks like a venv, and only
+    # one level deep. An unbounded walk of $HOME took >10 min and found nothing.
+    roots = ["/tmp", os.path.expanduser("~/.venvs"), os.path.expanduser("~/venvs")]
+    venv_hint = re.compile(r"(venv|virtualenv|py3|python3|conda)", re.I)
+    for root in roots:
+        try:
+            # Filter by name FIRST, then cap. Capping before filtering truncated
+            # /tmp alphabetically and never reached the venv that mattered.
+            entries = [e for e in sorted(os.listdir(root)) if venv_hint.search(e)][:200]
+        except OSError:
+            continue
+        for entry in entries:
+            for sub in ("bin/python", "bin/python3"):
+                cand = os.path.join(root, entry, sub)
+                if os.path.isfile(cand) and os.access(cand, os.X_OK) and cand not in seen:
+                    seen.add(cand)
+                    yield cand
+
+
+def find_interpreter_with(modules):
+    """Return a python executable that can import every module, or None."""
+    if not modules:
+        return None
+    probe = "import " + ", ".join(sorted(modules))
+    for exe in _candidate_interpreters():
+        try:
+            r = subprocess.run([exe, "-c", probe], capture_output=True, timeout=30)
+        except Exception:
+            continue
+        if r.returncode == 0:
+            return exe
+    return None
 
 
 def not_run(reason):
@@ -452,11 +520,20 @@ def main():
                 "script that is running (" + self_name + "); executing it would "
                 "recursively audit the audit")
         elif missing:
-            runtime = not_run(
-                "missing dependencies on this host: " + ", ".join(missing)
-                + " (pandas==2.3.3 publishes no cp315 wheel, so the pinned "
-                  "requirements.txt cannot be installed as pinned on Python "
-                + sys.version.split()[0] + ")")
+            # Before refusing, look for another interpreter that has the modules.
+            alt = find_interpreter_with(missing)
+            if alt:
+                runtime = execute(base, ws, timeout, interpreter=alt)
+                runtime["interpreter"] = alt
+                runtime["note"] = (
+                    "the audit's own interpreter (" + sys.version.split()[0]
+                    + ") lacks " + ", ".join(missing) + "; ran under " + alt
+                    + " instead, which has them")
+            else:
+                runtime = not_run(
+                    "missing dependencies on any interpreter on PATH: "
+                    + ", ".join(missing)
+                    + " (checked " + ", ".join(CANDIDATE_PYTHONS) + ")")
         elif dl["downloads_bulk_dataset"]:
             runtime = not_run(
                 "run.sh downloads a bulk pinned dataset before it can execute ("
