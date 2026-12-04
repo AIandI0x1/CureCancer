@@ -1,0 +1,220 @@
+{
+  "answer_state": "ANSWERED_IN_LITERATURE",
+  "blocker": "controlled-access sequencing data (NIAGADS NG00183, dbGaP phs001485)",
+  "checked_at": "2026-12-04T02:13:45Z",
+  "honest_limitations": [
+    "This workstream reads abstracts and availability statements; it does not read the full paper's methods or statistics.",
+    "The n is small (15 CTE, 4 RHI-without-CTE), which the authors acknowledge by design; a 4-donor comparison arm limits power.",
+    "A patent application has been filed around the findings, which is disclosed in the paper's competing-interests statement.",
+    "Resource liveness was checked on one date; controlled-access repositories change their landing pages.",
+    "This repository did not attempt a data access request, so 'cannot reproduce' is a statement about access, not about capability given access.",
+    "Not medical advice."
+  ],
+  "literature": [
+    {
+      "count": 679,
+      "hits": [
+        {
+          "date": "2026 Dec 1",
+          "journal": "Acta Neuropathol",
+          "pmid": "43120097",
+          "title": "Young athletes with repetitive head injury show neuropathological predictors of neuropsychiatric and cognitive symptoms using deep learning."
+        },
+        {
+          "date": "2026 Oct 27",
+          "journal": "NeuroSci",
+          "pmid": "43081404",
+          "title": "A Diagnostic Window Without a Diverse Cohort: Dual Diversity Risks in Emerging CTE Biomarker Research."
+        },
+        {
+          "date": "2026",
+          "journal": "Free Neuropathol",
+          "pmid": "43075428",
+          "title": "Chronic traumatic encephalopathy: neurodegenerative disease or scientific misadventure of the 21(st) century?"
+        },
+        {
+          "date": "2026 Nov 21",
+          "journal": "Exp Neurol",
+          "pmid": "43067480",
+          "title": "A multimodal imaging framework for characterizing chronic neuropathology after traumatic brain injury."
+        },
+        {
+          "date": "2026 Nov 19",
+          "journal": "JAMA",
+          "pmid": "43056497",
+          "title": "Plasma eMTBR-tau as a Biomarker for Chronic Traumatic Encephalopathy Tau Tangle Neuropathology."
+        },
+        {
+          "date": "2026 Nov 13",
+          "journal": "JAMA",
+          "pmid": "43026662",
+          "title": "Fluid eMTBR-tau243 as a Biomarker of Mixed 3-Repeat and 4-Repeat Tau Pathology."
+        },
+        {
+          "date": "2026 Nov 14",
+          "journal": "Brain",
+          "pmid": "43025440",
+          "title": "Guam disease features chronic traumatic encephalopathy-like tau seeds in brain and spinal cord."
+        },
+        {
+          "date": "2026 Aug 15",
+          "journal": "Cell Mol Neurobiol",
+          "pmid": "43012927",
+          "title": "Death-Associated Protein Kinase 1 (DAPK1) Signalling at the Crossroads of Apoptosis, Autophagy, and Post-transcriptional Cascades in Neurodegenerative"
+        }
+      ],
+      "label": "positive_control",
+      "query": "chronic traumatic encephalopathy tau"
+    },
+    {
+      "count": 2,
+      "hits": [
+        {
+          "date": "2025 Oct 30",
+          "journal": "Science",
+          "pmid": "41166474",
+          "title": "Diverse somatic genomic alterations in single neurons in chronic traumatic encephalopathy."
+        },
+        {
+          "date": "2025 Mar 4",
+          "journal": "bioRxiv",
+          "pmid": "40093089",
+          "title": "Diverse somatic genomic alterations in single neurons in chronic traumatic encephalopathy."
+        }
+      ],
+      "label": "cte_somatic_mutation",
+      "query": "chronic traumatic encephalopathy somatic mutation"
+    },
+    {
+      "count": 1,
+      "hits": [
+        {
+          "date": "2025 Oct 30",
+          "journal": "Science",
+          "pmid": "41166474",
+          "title": "Diverse somatic genomic alterations in single neurons in chronic traumatic encephalopathy."
+        }
+      ],
+      "label": "cte_somatic_variants",
+      "query": "CTE brain somatic variants sequencing"
+    },
+    {
+      "count": 2,
+      "hits": [
+        {
+          "date": "2025 Oct 30",
+          "journal": "Science",
+          "pmid": "41166474",
+          "title": "Diverse somatic genomic alterations in single neurons in chronic traumatic encephalopathy."
+        },
+        {
+          "date": "2019 Jan 1",
+          "journal": "Cereb Cortex",
+          "pmid": "29161339",
+          "title": "Astrocyte-Specific Deletion of Sox2 Promotes Functional Recovery After Traumatic Brain Injury."
+        }
+      ],
+      "label": "tbi_somatic_mutation",
+      "query": "traumatic brain injury somatic mutation brain"
+    },
+    {
+      "count": 2,
+      "hits": [
+        {
+          "date": "2020 Sep 4",
+          "journal": "J Biol Chem",
+          "pmid": "32699111",
+          "title": "Brain cell somatic gene recombination and its phylogenetic foundations."
+        },
+        {
+          "date": "2014",
+          "journal": "J Alzheimers Dis",
+          "pmid": "25024348",
+          "title": "Somatic signature of brain-specific single nucleotide variations in sporadic Alzheimer's disease."
+        }
+      ],
+      "label": "alzheimer_somatic_snv",
+      "query": "Alzheimer single neuron somatic SNV"
+    }
+  ],
+  "medical_advice": false,
+  "positive_control_ok": true,
+  "primary_paper": {
+    "cite": "Dong G, Ma CC, Mao S, et al. Diverse somatic genomic alterations in single neurons in chronic traumatic encephalopathy. Science 2025;390(6772):eadu1351. doi:10.1126/science.adu1351",
+    "method": "two single-cell whole-genome sequencing methods",
+    "n_cte": 15,
+    "n_rhi_no_cte": 4,
+    "pmid": "41166474",
+    "region": "prefrontal cortex",
+    "verbatim_data_availability": "Sequencing data generated in this study have been deposited in the NIAGADS repository under accession number NG00183 with controlled use conditions set by human privacy regulations. Previously published PTA data for neurotypical control can be downloaded from dbGaP (accession number phs001485.v3.p1), and PTA data for AD can be downloaded from NIAGADS (accession number NG00121). All the code used in this study is publicly available at https://zenodo.org/records/15300743",
+    "verbatim_interpretation": "Our results suggest that neurons in CTE experience stereotyped mutational processes shared with AD; the absence of similar changes in RHI neurons without CTE suggests that CTE involves mechanisms beyond RHI alone.",
+    "verbatim_result": "Applying two single-cell whole-genome sequencing methods to hundreds of neurons from prefrontal cortex of 15 individuals with CTE and 4 with RHI without CTE, we revealed increased somatic single-nucleotide variants in CTE, exhibiting a pattern previously reported in Alzheimer's disease (AD). Furthermore, we discovered high burdens of somatic small insertions and deletions in a subset of CTE individuals, resembling a known pattern, ID4, also found in AD."
+  },
+  "question": "Does CTE brain tissue carry excess somatic mutation versus matched controls, using open sequencing data?",
+  "reproducible_here": false,
+  "resources": [
+    {
+      "access": "controlled",
+      "http_status": 200,
+      "name": "NIAGADS NG00183 (CTE sequencing data)",
+      "note": "controlled use conditions set by human privacy regulations",
+      "resolves": true,
+      "url": "https://www.niagads.org/datasets/ng00183"
+    },
+    {
+      "access": "controlled",
+      "http_status": 200,
+      "name": "dbGaP phs001485.v3.p1 (neurotypical control PTA data)",
+      "note": "dbGaP controlled access; requires a DAC request",
+      "resolves": true,
+      "url": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001485"
+    },
+    {
+      "access": "open",
+      "http_status": 200,
+      "name": "Zenodo 15300743 (all code)",
+      "note": "gldong/CTE_manuscript_code v1.0, DOI 10.5281/zenodo.15300743",
+      "resolves": true,
+      "url": "https://zenodo.org/api/records/15300743"
+    },
+    {
+      "access": "controlled",
+      "http_status": 200,
+      "name": "NIAGADS NG00121 (AD PTA data)",
+      "note": "comparison dataset, also controlled",
+      "resolves": true,
+      "url": "https://www.niagads.org/datasets/ng00121"
+    }
+  ],
+  "resources_controlled_and_live": [
+    "NIAGADS NG00183 (CTE sequencing data)",
+    "dbGaP phs001485.v3.p1 (neurotypical control PTA data)",
+    "NIAGADS NG00121 (AD PTA data)"
+  ],
+  "resources_open_and_live": [
+    "Zenodo 15300743 (all code)"
+  ],
+  "verdict": "ANSWERED IN THE LITERATURE; NOT RE-RUNNABLE HERE. Dong et al. (Science 2025, PMID 41166474) report increased somatic SNVs in CTE neurons using single-cell WGS on 15 CTE and 4 RHI-without-CTE donors. The question in cte-and-cancer.md that was marked 'Untested in CTE' is therefore no longer open. This repository cannot independently reproduce the analysis: the sequencing data are controlled-access (NIAGADS NG00183, dbGaP phs001485) and the code is public but useless without the reads.",
+  "what_the_paper_found": {
+    "high_indel_burden_ID4_in_subset": true,
+    "increased_somatic_snvs_in_cte": true,
+    "n_cte": 15,
+    "n_rhi_no_cte": 4,
+    "pattern_shared_with_alzheimers": true,
+    "rhi_without_cte_showed_no_similar_change": true
+  },
+  "what_this_repository_can_and_cannot_do": {
+    "can": [
+      "state the published finding with its PMID and verbatim abstract",
+      "verify that every named data and code resource resolves",
+      "state the access model of each resource honestly",
+      "correct the 'Untested in CTE' row in cte-and-cancer.md"
+    ],
+    "cannot": [
+      "re-derive the somatic SNV burden without the raw sequencing reads",
+      "obtain those reads without a dbGaP/NIAGADS data access request",
+      "substitute bulk RNA-seq for single-cell WGS: RNA editing and germline variants contaminate bulk signal and cannot be separated from somatic SNVs at this depth"
+    ]
+  },
+  "why_bulk_data_cannot_substitute": "The paper's signal is somatic SNVs in individual neurons, detected by single-cell whole-genome sequencing. Bulk brain RNA-seq cannot recover it: (a) it sequences transcripts, not the genome, so most somatic variants are absent; (b) RNA editing (A-to-I) produces apparent variants that are not genomic; (c) germline variants dominate any bulk call set. The original paper needed single-cell WGS precisely because these three signals must be separated."
+}

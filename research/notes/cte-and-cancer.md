@@ -45,7 +45,21 @@ Context — inverse comorbidity: cancer survivors had lower Alzheimer's risk (HR
 | DNA damage and senescence | Repeated mild TBI in mice: DNA damage response at 24 h, senescence signature by 7 days [35]; clearing senescent glia prevents tau pathology in mice [36] | Senescent cells are a hallmark dimension of cancer [39] | Indirect |
 | Cell-cycle re-entry | Post-mitotic neurons that re-enter the cycle die [33]; cell-cycle inhibition is neuroprotective after TBI in rats [34] | Loss of cell-cycle control is a core cancer hallmark [39] | Indirect |
 | Chronic inflammation | Microglial activation tracks exposure and p-tau [8] | Tumour-promoting inflammation is a cancer hallmark [39]; neurodegeneration hallmarks include inflammation [38] | Shared, non-specific |
-| Somatic mutation | Not measured in CTE | Somatic SNVs accumulate in single Alzheimer's neurons [37] | Untested in CTE |
+| Somatic mutation | **Increased somatic SNVs in CTE neurons** (Science 2025, PMID 41166474; 15 CTE vs 4 RHI-without-CTE, single-cell WGS); RHI alone did not reproduce the signal | Somatic SNVs also accumulate in single Alzheimer's neurons [37] | **Measured, and shared with AD** |
+
+**Correction (2026-12-04, WS6).** This table previously marked somatic mutation as
+"Not measured in CTE" / "Untested in CTE". That is out of date. Dong et al., *Science*
+2025;390(6772):eadu1351 (PMID 41166474) performed single-cell whole-genome sequencing on hundreds of
+neurons from prefrontal cortex of **15 CTE and 4 RHI-without-CTE** individuals and report **increased
+somatic single-nucleotide variants in CTE**, plus high burdens of small indels (ID4 pattern) in a
+subset. The RHI-without-CTE arm is the informative control: repetitive head impacts alone did not
+produce the signal.
+
+**This repository cannot reproduce that analysis, and the blocker is access, not compute.** The
+sequencing data are controlled-access (NIAGADS NG00183; dbGaP phs001485.v3.p1), while the code is
+public (Zenodo 15300743). Bulk RNA-seq cannot substitute: it sequences transcripts rather than the
+genome, RNA editing (A-to-I) produces apparent variants that are not genomic, and germline variants
+dominate any bulk call set. See `workstreams/ws6-somatic-mutation/WS6-RESULT.md`.
 
 **A cautionary example.** A 2003 study placed tau's microtubule-binding repeats inside the microtubule at the taxol site [28]; near-atomic cryo-EM in 2018 placed tau along the outer protofilament surface [29]. An attractive structural overlap was revised by better structural data. Microtubule stabilizers have been tested in tauopathy models (epothilone D) [30].
 
