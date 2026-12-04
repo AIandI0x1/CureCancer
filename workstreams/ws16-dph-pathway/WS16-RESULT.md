@@ -30,7 +30,9 @@ sensitivity determinant.
 
 ## The result
 
-**DPH6 dependency is 2.37× enriched in haematopoietic/lymphoid lines.**
+**DPH6 dependency is 2.37× enriched in haematopoietic/lymphoid lines** — but see the control below
+before reading that as diphthamide specificity: a generic purine pathway is enriched 4.74× in the
+same lineage.
 
 | | n | mean effect | fraction dependent |
 |---|---|---|---|
@@ -62,6 +64,31 @@ flagged as unstudied.
 That is a methodological point worth keeping: **a pathway average can hide the only interesting
 member.**
 
+## The control the script runs, and what it shows
+
+The script computes the same lineage comparison on a pathway with **no lineage expectation** — de
+novo purine biosynthesis (ATIC, GART, MTHFD1) — precisely so the reader can judge whether DPH6's
+enrichment is specific or generic. That result is in the committed artifact
+(`ws16_dph_pathway.json`, `purine_control_vs_haematopoietic`) and it is **stronger than the DPH6
+finding**:
+
+| Pathway | n (haem / other) | mean effect (haem / other) | fraction dependent (haem / other) | ratio | Welch t | p |
+|---|---|---|---|---|---|---|
+| **DPH6** | 123 / 912 | −0.382 / −0.204 | 0.325 / 0.137 | **2.37×** | −5.83 | 5.6e-09 |
+| **de novo purine (control)** | 123 / 912 | −0.599 / −0.094 | **0.618** / 0.130 | **4.74×** | **−15.42** | ≈0 |
+
+**The honest reading: haematopoietic/lymphoid lines are broadly more dependent on many pathways, not
+specifically on diphthamide.** A generic purine pathway concentrates in this lineage roughly **twice
+as strongly** as DPH6 does, with a t-statistic nearly three times larger. So the 2.37× DPH6
+enrichment is real, but it is **not evidence of diphthamide specificity** — it is one instance of a
+general lineage effect that the control makes visible.
+
+This does not delete the DPH6 result, and it does not weaken the mechanistic argument in the next
+section (which rests on the pathway being the toxin's target, not on the enrichment being unique).
+It does mean the headline number cannot be read as "diphthamide is specially needed here". Any
+follow-up must compare DPH6 against a lineage-matched panel of pathways before claiming
+specificity, and WS20's two-gate screen is where that belongs.
+
 ## What this does and does not mean
 
 **The direction matters, and it is the opposite of the resistance story.** A line that is
@@ -90,7 +117,13 @@ worth inhibiting.
    −0.382, n=36). The haematopoietic signal is the one with the clinical link, but it is not the
    single most dependent lineage by mean.
 5. **Cell lines are not tumours.**
-6. Not medical advice.
+6. **The enrichment is not pathway-specific.** The script's own de novo purine control (ATIC, GART,
+   MTHFD1) is enriched **4.74×** in the same lineage with Welch t = −15.42, versus DPH6's 2.37× and
+   t = −5.83. Haematopoietic lines are broadly more dependent on many pathways, so the DPH6 ratio
+   alone does not establish diphthamide specificity. The mechanistic argument in the previous section
+   does not depend on specificity, but any claim that diphthamide is *specially* required here does,
+   and this data does not support it.
+7. Not medical advice.
 
 ## Where the chain stands after WS16
 

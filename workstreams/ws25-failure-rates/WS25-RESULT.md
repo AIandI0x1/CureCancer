@@ -1,7 +1,7 @@
 # WS25: real failure rates — the denominator WS24 was missing
 
 **Date:** 2026-12-04
-**Task:** G339:T037 (T11289)
+**Task:** G339:T038 (T11292)
 **Code:** `ws25_failure_rates.py`
 **Artifact:** `ws25_failure_rates.json`
 
