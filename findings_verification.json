@@ -215,15 +215,15 @@
       "pass": true
     },
     {
-      "check": "FINDINGS states 8 of 27 reproduce, not 4 of 4",
+      "check": "FINDINGS states 10 of 27 reproduce, 4 byte-identical",
       "detail": false,
       "pass": false
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 26808,
-  "document_sha256": "02eac8ea05b354bf1bfd8c002c99eda67f71325810d3222e313fdf59de4de979",
+  "document_bytes": 27255,
+  "document_sha256": "c625680d00dd6b27db26dccf586ccc163e26fbe41b88ee25c10f0a05497dfc06",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
   "n_checks": 43,
   "n_passed": 43

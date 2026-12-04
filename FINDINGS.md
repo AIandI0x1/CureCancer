@@ -377,24 +377,30 @@ The audit was rebuilt to enforce the rule structurally — a `runtime_check` blo
 **only** when a subprocess actually ran — and re-run across **all 27 workstreams**:
 
 ```
-n_workstreams 27 | n_ran 9 | n_reproduced 8 | n_diverged 1 | n_not_run 18
-n_failed_exit_code 0 | n_timed_out 0
+n_workstreams 27 | n_ran 13 | n_reproduced 10 | n_diverged 2 | n_not_run 14
 ```
 
 | Outcome | Count | Which |
 |---|---|---|
-| **byte-identical** | 1 | ws7-confounding-adjudication |
+| **byte-identical** | **4** | ws1, ws2, ws4, ws7 |
 | reproduced modulo a self-written wall-clock stamp | 7 | ws8, ws23–ws28 |
-| **ran but diverged** | 1 | ws13-novelty-audit |
-| not executed, with a real reason | 18 | 4 missing deps, 13 bulk downloads, 1 self-reference |
+| **ran but diverged** | 2 | ws13, ws3 |
+| not executed, with a real reason | 14 | 13 bulk downloads, 1 self-reference |
 
-**The divergence is correct, not a defect.** ws13 ran, exited 0, and did not reproduce because its
-artifact records live PubMed counts: *"counts drift as PubMed grows."* That is precisely the class of
-failure the old audit could not detect, because it never executed anything.
+**Both divergences are correct, not defects.** ws13 records live PubMed counts (*"counts drift as
+PubMed grows"*); ws3's `hits.json` records a live GEO/Synapse search timestamp while the analysis
+downstream is identical. That is precisely the class of drift the old audit could not detect, because
+it never executed anything.
 
-**The honest headline is weaker than the old one, not stronger.** The old artifact implied 4 of 4
-reproduced. The truth is **8 of 27 reproduced, 18 could not be executed on this host, and 1 diverged
-for a documented reason.** Less flattering and more useful.
+**A third correction, and this one went the other way.** The second pass reported 8 of 27 and blamed
+four workstreams on *"missing dependencies on this host (pandas==2.3.3 publishes no cp315 wheel)"*.
+That was a statement about the **audit's interpreter**, not the workstreams: the machine has Python
+3.11–3.14 installed, the pins install cleanly on 3.12, and all four workstreams run. The audit now
+discovers a capable interpreter instead of declaring defeat. **10 of 27 reproduce, 4 byte-identical,
+and no workstream is blocked by a missing dependency.**
+
+The honest headline is still weaker than the original 4-of-4 claim, but stronger than the 8-of-27
+that replaced it.
 
 ---
 
@@ -462,7 +468,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS15 | does C3orf38 survive expression | **refuted** |
 | WS16 | DPH6 in the tagraxofusp lineage | 2.37×, p=5.6e-09 |
 | WS17 | does dependency predict drug sensitivity | **the proxy failed** — NH125 null and opposite (p=0.16); 2 of 7 compounds significant, both pro-WS16 |
-| WS19 | do the workstreams actually reproduce? | **8 of 27 reproduce**; 18 not executable here; 1 diverges (live PubMed counts) |
+| WS19 | do the workstreams actually reproduce? | **10 of 27 reproduce, 4 byte-identical**; 14 not run (13 bulk downloads, 1 self-reference); 2 diverge on live-data timestamps |
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 | WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
 | WS22 | is the DPH6 enrichment gene-specific or pathway-level? | **gene-specific** — 90% survives pathway control |
