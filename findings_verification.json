@@ -210,15 +210,15 @@
       "pass": true
     },
     {
-      "check": "FINDINGS corrects the futility gradient to 1.3-1.5x",
+      "check": "FINDINGS states the 2.1x gradient from reading strings",
       "detail": true,
       "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 25605,
-  "document_sha256": "1668c0d422c207ab6e47129b5d114da6432945b6c748e23b91d7519df390b3ca",
+  "document_bytes": 26199,
+  "document_sha256": "c5dee7e4bae1ed374f444189ab143370b051367bf7ed13c3f5a63b4710195dd1",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
   "n_checks": 42,
   "n_passed": 42

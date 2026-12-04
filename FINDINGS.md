@@ -50,15 +50,28 @@ measurements that agree with work published elsewhere.
 The most useful thing it produced is not in the target space at all. WS24-WS26 index **what cancer
 trials stop for**: 125,231 registered trials, 12.4% stop rate overall, peaking at Phase 1 (18.7%) and
 falling to 11.5% by Phase 3. Operational reasons — accrual and funding — dominate at every phase.
-Futility is rare at every phase — roughly 0.2–0.5% of trials — and somewhat more common in Phase 3
-than Phase 1, by a factor of about 1.3–1.5× (WS27). WS26 first reported that gradient as 7.6×, but
-that was **vocabulary drift**: Phase 1 sponsors write "lack of efficacy" (75 trials) far more often
-than "futility" (26), while Phase 3 sponsors do the reverse. Measuring the concept across six
-phrasings collapsed the gradient to 1.4×.
+Futility rises with phase: **4.9% of stopped Phase 1 trials, 8.2% of Phase 2, 10.4% of Phase 3** — a
+**2.1×** gradient, measured by reading the actual `whyStopped` strings of 4,000 stopped trials (WS28).
 
-So **three of WS24's headline numbers turned out to be aggregation artefacts**, each caught by asking
+That number took four workstreams to get right, and each attempt was less wrong than the last:
+
+| Workstream | Method | Phase3/Phase1 |
+|---|---|---|
+| WS26 | one keyword (`FUTILITY`) | 7.6× |
+| WS27 | six keywords, union bounds | 1.25–1.47× |
+| **WS28** | **read the actual strings** | **2.1×** |
+
+WS26 over-counted because Phase 3 sponsors write the word "futility" while Phase 1 sponsors write
+"lack of efficacy" — keyword frequency is not event frequency. WS27 under-counted because six phrases
+still missed bare "Efficacy" and "Lack of sufficient clinical benefit". WS28 follows the meaning.
+
+**What never moved across all four workstreams and all three methods:** accrual plus funding is ~54%
+of stopped cancer trials and futility is under 6%. That is the stable finding.
+
+So **four of WS24's headline numbers turned out to be aggregation artefacts**, each caught by asking
 what the measurement actually measured: the count ranking (usage-weighted, ρ=+0.024 against the real
-rate), the futility share (phase-weighted), and then the phase gradient itself (keyword-weighted). The DPH6 hypothesis in particular was
+rate), the futility share (phase-weighted), the phase gradient (keyword-weighted), and then the
+keyword measurement itself (vocabulary-weighted). The DPH6 hypothesis in particular was
 published in *J Clin Invest* in 2019 and carried into a phase 1 trial (PMID 31437130). What is
 genuinely new here is the audit trail, not the biology.
 
