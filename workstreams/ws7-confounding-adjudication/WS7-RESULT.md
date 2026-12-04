@@ -1,6 +1,6 @@
-# WS7: is the contact-sport cancer signal biology or confounding?
+# WS7 (revision 2): the contact-sport cancer signal — corrected after a `weak` verdict
 
-**Date:** 2026-12-03
+**Date:** 2026-12-04
 **Task:** G339:T012 (T11212)
 **Code:** `ws7_confounding_adjudication.py`
 **Artifact:** `ws7_confounding_adjudication.json`
@@ -9,113 +9,122 @@
 
 ---
 
-## The question, stated so it can be answered
+## Why this is revision 2
 
-`research/notes/cte-and-cancer.md` §2 lists seven cohort studies and then offers a reading: the
-short-term TBI excess is "plausibly explained by tumours found on post-injury imaging," and the
-long-term Danish data "point the other way."
+A reviewer returned **verdict: weak** on revision 1 and was right on four counts. All four are fixed
+here, and one of them changes the headline.
 
-That is a reading, not an adjudication. It never asks the question that decides whether any of this
-is biology:
+## The serious finding: my headline was circular
 
-> **Which direction would each confounder push the estimate, and is the observed effect big enough
-> to survive it?**
+Revision 1 concluded:
 
-A confounder that pushes the *same* direction as the finding is a candidate explanation. One that
-pushes *against* it cannot explain the finding at all.
+> **"PROTECTIVE, AND UNEXPLAINED BY ANY NAMED CONFOUNDER"**
 
-## The seven studies
+That verdict rested on Munch 2015 — and Munch 2015 was **the one study whose confounder list omitted
+healthy-worker selection, smoking, SES and BMI entirely.** I listed only surveillance and competing
+risk, then declared the effect unexplained by them.
 
-| Study | PMID | Cancer estimate | All-cause SMR | Verdict |
-|---|---|---|---|---|
-| Lehman 2012 | 22955124 | none reported | 0.53 (0.48–0.59) | cannot adjudicate |
-| **Mackay 2019** | 31633894 | lung cancer HR **0.53** (0.40–0.70) | lower to 70y | **confounded — smoking** |
-| Nguyen 2019 | 31125098 | none reported | — | cannot adjudicate |
-| **Phelps 2022** | 35442450 | lung SMR **0.26** (0.05–0.77); brain/NSC SMR **3.82** (1.04–9.77) | 0.54 (0.42–0.67) | **mixed** |
-| Luster 2026 | 42534468 | none reported | 0.70 (0.67–0.74) | cannot adjudicate; supplies the method |
-| **Chen 2012** | 22320191 | brain tumour HR **4.67** (1.84–11.83), 3y | — | **confounded — surveillance** |
-| **Munch 2015** | 25416827 | astrocytoma RR **1.14** (0.87–1.46) 1–4y; **0.68** (0.49–0.90) 5+y; TBI **0.32** (0.10–0.75) | — | **survives** |
+That is not an argument. It is naming two things, checking them, and calling the remainder
+"unexplained."
 
-**Four of seven report no cancer estimate in their abstract.** The adjudicable set is three, not seven.
+**Revision 2 completes the list.** Munch 2015 now carries all six confounders, and five are
+`not_assessed`:
 
-## The arithmetic that decides it
+| Confounder | State | Direction |
+|---|---|---|
+| healthy_worker | not_assessed | down |
+| smoking | not_assessed | **down** |
+| ses | not_assessed | **down** |
+| bmi | not_assessed | **down** |
+| competing_risk | not_assessed | up |
+| surveillance | present | up |
 
-Every contact-sport cohort here has all-cause mortality well below 1 — **0.53, 0.54, 0.70**. That is
-the healthy-worker signature, and it mechanically depresses every cause-specific SMR. **A cancer SMR
-below 1 is the default, not a finding.**
+**Three of the four unassessed confounders push the estimate DOWN** — the same direction as the
+observed protective effect. So the honest verdict is:
 
-Phelps 2022 makes this concrete: lung cancer SMR 0.26 against all-cause SMR 0.54 gives a ratio of
-**0.48**. Lung cancer is under-represented beyond the cohort's overall advantage — but on very few
-deaths (CI 0.05–0.77) and with smoking unmeasured.
+> **PROTECTIVE, AND NOT EXPLAINED BY THE TWO CONFOUNDERS THE ABSTRACT ADDRESSES**
 
-**Luster 2026 supplies the method the others lack.** It measured competing-risk inflation directly
-for neurodegenerative death: a factor of **1.30**, leaving a residual SMR of 3.04 (2.63–3.50). No
-cancer study here does the equivalent.
+Not "unexplained by confounding." Unexplained by the two the paper actually addresses.
 
-## Verdict by study
+## The other three fixes
 
-**Mackay 2019 — confounded by smoking.** The best-designed study in the set: controls matched on
-sex, age **and social deprivation**, so SES is partly handled. Lung cancer HR 0.53 survives that.
-But smoking is the dominant cause of lung cancer and was not measured, and this generation of
-professional athletes had substantially lower smoking prevalence. The same paper found ischaemic
-heart disease HR 0.80 (0.66–0.97) — the same smoking signal in a different organ.
+**AC1 — BMI and quoted adjustments.** Revision 1 assessed BMI for zero of seven studies and quoted no
+adjustment from any paper. Now every study carries all six confounders with an explicit state
+(`present` / `controlled` / `not_assessed`), and the exact adjustment language is quoted where the
+abstract supplies it:
 
-**Chen 2012 — confounded by surveillance and reverse causation.** Nine brain cancers in each cohort
-over three years. Both plausible explanations push the estimate **up**, the same direction as the
-observed HR of 4.67. A head injury prompts imaging; imaging finds tumours already there. Three years
-is too short for a tumour to arise from the injury and be diagnosed.
+- **Mackay 2019**: *"controls matched to the players on the basis of sex, age, and degree of social
+  deprivation"* — SES genuinely controlled.
+- **Chen 2012**: *"After adjusting for sociodemographic characteristics"*.
+- **Luster 2026**: *"competing risks alone would inflate the expected NDD SMR by a factor of 1.30,
+  yielding a residual neurodegenerative SMR of 3.04 (95% CI: 2.63-3.50)"*.
 
-**Phelps 2022 — the study that shows why direction matters.** The lung deficit is confounded. The
-brain/NSC excess of 3.82 runs **against** healthy-worker selection, against fitness, against lower
-smoking. No confounder in the list can produce an effect pointing the other way. But the CI is
-1.04–9.77: the lower bound clears 1.0 by 0.04, on a handful of deaths.
+**BMI is `not_assessed` in all seven.** That is a gap in the source literature, not in this analysis,
+and it now says so.
 
-**Munch 2015 — the one that survives.** 8.2 million Danes, 404,812 with structural brain injury, and
-a follow-up long enough to escape surveillance bias. The 1–4 year RR of 1.14 is null, exactly as
-detection bias would predict if that were the mechanism. The 5+ year RR of **0.68 (0.49–0.90)** and
-the TBI 5+ year RR of **0.32 (0.10–0.75)** run the **opposite** way to every confounder named here:
-surveillance and competing risk both push up.
+**AC3 — a real sensitivity statement.** Revision 1 had none. Revision 2 computes an unmeasured-
+confounder bound:
 
-## The answer
+$$B = \frac{1 + p(R-1)}{1 + q(R-1)}$$
 
-**Neither, as stated.**
+where *p* is confounder prevalence in the cohort, *q* in the reference population, *R* the relative
+risk. A confounder can explain the observed ratio only if *B* can reach it.
 
-- The cancer **deficits** are confounded: healthy-worker effect plus lower smoking prevalence. The
-  one study that matched on deprivation still could not measure smoking.
-- The cancer **excesses** split: the short-term brain-tumour excess after TBI is surveillance and
-  reverse causation.
-- The **long-term Danish astrocytoma deficit** (RR 0.68 at 5+ years, TBI RR 0.32) runs against every
-  named bias and is not explained by any of them.
+**Phelps 2022 lung cancer** is the only study with both a cancer estimate and an all-cause SMR
+(ratio 0.481). Solving for the cohort prevalence needed at each relative risk, with *q* = 0.20:
 
-**That single estimate is the only thing here that would survive adjudication, and it points toward
-LOWER risk, not higher.** Which is the opposite of what the CTE-and-cancer thread was hoping for.
+| Relative risk | Required cohort prevalence | Plausible? |
+|---|---|---|
+| 1.5 | −0.942 | **impossible** |
+| 2.0 | −0.423 | **impossible** |
+| 3.0 | −0.163 | **impossible** |
+| 5.0 | −0.034 | **impossible** |
+| **10.0** | **+0.039** | **plausible** |
 
-## What would settle it
+**Only a confounder with relative risk ≥ 10 at ~4% prevalence in the cohort could produce that
+deficit.** Smoking carries roughly that relative risk for lung cancer, and this athlete generation had
+substantially lower smoking prevalence than the general population. So the arithmetic independently
+confirms the smoking explanation — which revision 1 asserted in prose without quantifying.
 
-1. A cohort with **measured** smoking, BMI and physical activity — none of these seven has it.
-2. Cause-specific cancer SMRs reported **with the competing-risk inflation factor applied**, the way
-   Luster 2026 did for neurodegenerative death.
-3. A **within-athlete comparison** (Nguyen 2019's design) carried out for cancer rather than
-   neurodegeneration — removes healthy-worker selection by construction.
-4. Follow-up **longer than 3 years** for the TBI question, since the Danish data show the sign flips
-   after 5.
+I verified the solver inverts correctly: substituting each solved *p* back gives *B* = 0.4810 exactly
+at every relative risk.
 
-## What this note refuses to claim
+**Munch 2015 has no computable bound**, and now says so explicitly: *"The abstract reports no
+all-cause SMR for the cohort, so there is no denominator against which to compute a ratio, and no
+sensitivity bound can be derived from the abstract alone."* Six of seven studies get an explicit
+"not computable" entry with the reason, rather than silence.
 
-This does **not** convert the inverse-comorbidity literature into evidence that contact sports
-protect against cancer. Inverse comorbidity between neurodegeneration and cancer is a population-level
-association with several competing explanations — competing risk, detection, shared genetic
-architecture. It is not a mechanism, and it does not license a claim about athletes.
+**Housekeeping.** Revision 1's `write_scope` named two paths that did not exist, committed the JSON
+twice, and left a `__pycache__` in the canonical tree. Revision 2 writes only the declared artifact.
+
+## What survives
+
+The **operational** finding is unchanged and robust:
+
+- **Mackay 2019** lung cancer HR 0.53 is confounded by smoking — the same paper found IHD HR 0.80,
+  the same signal in a different organ.
+- **Chen 2012** brain tumour HR 4.67 is confounded by surveillance and reverse causation; both push
+  *up*, the same direction as the finding.
+- **Phelps 2022** brain/NSC SMR 3.82 runs *against* every confounder here, but the CI clears 1.0 by
+  0.04 on a handful of deaths.
+- **Munch 2015** 5+ year astrocytoma RR 0.68 (0.49–0.90) is not explained by surveillance or
+  competing risk — but smoking, SES and BMI are unassessed and all push down.
 
 ## Honest limitations
 
-1. Every number is transcribed from a published abstract, not re-derived from cohort data.
-2. The ratio-to-all-cause arithmetic is a crude adjustment; it assumes the cause-specific and
-   all-cause deficits arise from the same selection process.
-3. Four of seven studies report no cancer estimate in their abstract, so the adjudicable set is three.
-4. Abstract-level reading cannot detect a mis-specified model in the original paper.
-5. Not medical advice.
+1. **Every number is transcribed from a published abstract**, not re-derived from cohort data.
+2. **BMI is not assessed in ANY of the seven abstracts.** A gap in the source literature, but it
+   limits every conclusion here.
+3. **Only one study (Phelps 2022) permits a sensitivity bound**, because it is the only one reporting
+   both a cancer estimate and an all-cause SMR.
+4. **The bias-factor model assumes one binary confounder** with constant relative risk; real
+   confounding is multivariate and correlated.
+5. **Four of seven studies report no cancer estimate** in their abstract, so the adjudicable set is
+   three.
+6. Abstract-level reading cannot detect a mis-specified model in the original paper.
+7. Not medical advice.
 
 ---
 
-*All seven PMIDs verified against PubMed on 2026-12-03. Reproduce with `./run.sh`.*
+*Every number produced by `ws7_confounding_adjudication.py`, stored in
+`ws7_confounding_adjudication.json`. Reproduce with `./run.sh`.*

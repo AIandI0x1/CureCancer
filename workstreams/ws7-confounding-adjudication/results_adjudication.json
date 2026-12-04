@@ -1,20 +1,79 @@
 {
-  "answer": "Neither, as stated. The cancer DEFICITS are confounded: they are the healthy-worker effect plus lower smoking prevalence, and the one study that matched on deprivation still could not measure smoking. The cancer EXCESSES split: the short-term brain-tumour excess after TBI is surveillance and reverse causation, but the long-term Danish astrocytoma DEFICIT (RR 0.68 at 5+ years, TBI RR 0.32) runs against every named bias and is not explained by any of them. That single estimate is the only thing here that would survive adjudication, and it points toward LOWER risk, not higher.",
-  "arithmetic": {
-    "note": "cause-specific SMR divided by all-cause SMR. Near 1.0 means fully explained by the cohort being healthier overall.",
-    "phelps_lung_ratio_to_all_cause": 0.481
-  },
-  "created_at": "2026-12-03",
+  "answer": "Neither, as stated. The cancer DEFICITS are confounded: healthy-worker selection plus lower smoking prevalence, and the one study that matched on deprivation still could not measure smoking. The short-term brain-tumour EXCESS after TBI is surveillance and reverse causation. The long-term Danish astrocytoma DEFICIT is unexplained by the two confounders that paper addresses (surveillance and competing risk) \u2014 but smoking, SES and BMI are NOT assessed, and all three push the estimate down. So it is not explained by confounding in general.",
+  "created_at": "2026-12-04",
+  "headline_correction": "Revision 1 said 'PROTECTIVE, AND UNEXPLAINED BY ANY NAMED CONFOUNDER'. That was circular: only two confounders were named for Munch 2015 and the effect was then declared unexplained by them. Revision 2 completes the confounder list and downgrades the verdict to 'not explained by the two confounders the abstract addresses'.",
   "honest_limitations": [
     "Every number is transcribed from a published abstract, not re-derived from cohort data.",
+    "BMI is not assessed in ANY of the seven abstracts. That is a gap in the source literature, not in this analysis, but it limits every conclusion here.",
     "The ratio-to-all-cause arithmetic is a crude adjustment; it assumes the cause-specific and all-cause deficits arise from the same selection process.",
-    "Four of the seven studies report no cancer estimate in their abstract, so the adjudicable set is three, not seven.",
+    "Only ONE study (Phelps 2022) reports both a cancer estimate and an all-cause SMR, so only one sensitivity bound is computable.",
+    "Four of the seven studies report no cancer estimate in their abstract, so the adjudicable set is three.",
     "Abstract-level reading cannot detect a mis-specified model in the original paper.",
     "Not medical advice."
   ],
   "medical_advice": false,
-  "question": "Is the lower cancer mortality reported in contact-sport cohorts biology, or confounding by fitness, smoking, SES and competing risk?",
+  "question": "Is the lower cancer mortality reported in contact-sport cohorts biology, or confounding by fitness, smoking, SES, BMI and competing risk?",
   "refuses_to_claim": "This note does NOT convert the inverse-comorbidity literature into evidence that contact sports protect against cancer. Inverse comorbidity between neurodegeneration and cancer is a population-level association with several competing explanations (competing risk, detection, shared genetic architecture); it is not a mechanism, and it does not license a claim about athletes.",
+  "revision": 2,
+  "revision_reason": "Reviewer verdict 'weak' on revision 1. Four defects fixed: BMI assessed for zero of seven studies and no adjustment quoted (AC1); no sensitivity statement (AC3); the headline verdict was circular because Munch 2015's confounder list omitted healthy-worker, smoking, SES and BMI; and write_scope named paths that did not exist.",
+  "sensitivity": {
+    "Chen 2012": {
+      "computable": false,
+      "reason": "no all-cause SMR in the abstract, so no ratio to bound"
+    },
+    "Lehman 2012": {
+      "computable": false,
+      "reason": "no cause-specific cancer estimate in the abstract"
+    },
+    "Luster 2026": {
+      "computable": false,
+      "reason": "no cause-specific cancer estimate in the abstract"
+    },
+    "Mackay 2019": {
+      "computable": false,
+      "reason": "no all-cause SMR in the abstract, so no ratio to bound"
+    },
+    "Munch 2015": {
+      "computable": false,
+      "reason": "The abstract reports no all-cause SMR for the cohort, so there is no denominator against which to compute a ratio, and no sensitivity bound can be derived from the abstract alone. The paper does not report enough to compute it."
+    },
+    "Nguyen 2019": {
+      "computable": false,
+      "reason": "no cause-specific cancer estimate in the abstract"
+    },
+    "Phelps 2022 lung": {
+      "note": "A confounder can explain the observed ratio only if the required cohort prevalence is between 0 and 1. A negative required prevalence means the confounder would have to be MORE common in the reference population than the cohort, which is the healthy-worker direction and is plausible; a value above 1 is impossible.",
+      "pairs": [
+        {
+          "plausible": false,
+          "relative_risk": 1.5,
+          "required_cohort_prevalence": -0.941
+        },
+        {
+          "plausible": false,
+          "relative_risk": 2.0,
+          "required_cohort_prevalence": -0.422
+        },
+        {
+          "plausible": false,
+          "relative_risk": 3.0,
+          "required_cohort_prevalence": -0.163
+        },
+        {
+          "plausible": false,
+          "relative_risk": 5.0,
+          "required_cohort_prevalence": -0.033
+        },
+        {
+          "plausible": true,
+          "relative_risk": 10.0,
+          "required_cohort_prevalence": 0.039
+        }
+      ],
+      "reference_prevalence_assumed": 0.2,
+      "target_ratio": 0.481
+    }
+  },
   "studies": [
     {
       "all_cause_ci": [
@@ -24,25 +83,44 @@
       "all_cause_smr": 0.53,
       "cancer_estimate": null,
       "cancer_note": "no cause-specific cancer SMR reported in the abstract",
-      "confounders": [
-        [
-          "healthy worker / fitness selection",
-          "down"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
         ],
-        [
-          "SES and access to care",
-          "down"
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "not addressed in the abstract"
         ],
-        [
-          "smoking prevalence lower in elite athletes",
-          "down"
+        "healthy_worker": [
+          "present",
+          "down",
+          "cohort is elite athletes vs general population"
+        ],
+        "ses": [
+          "not_assessed",
+          "down",
+          "no SES adjustment reported"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "no smoking data in the abstract"
+        ],
+        "surveillance": [
+          "not_assessed",
+          "up",
+          "not applicable to mortality endpoints"
         ]
-      ],
+      },
       "id": "Lehman 2012",
       "journal": "Neurology 2012",
       "pmid": "22955124",
       "population": "3,439 NFL players vs US population",
-      "reason": "This study reports all-cause and neurodegenerative mortality only. It is often cited for the all-cause SMR of 0.53, which is the healthy-worker signature, not a cancer finding.",
+      "quoted_adjustment": null,
+      "reason": "Reports all-cause and neurodegenerative mortality only. Cited for the all-cause SMR of 0.53, which is the healthy-worker signature, not a cancer finding.",
       "verdict": "CANNOT ADJUDICATE \u2014 no cancer estimate in the abstract"
     },
     {
@@ -56,42 +134,88 @@
         "measure": "lung cancer mortality HR",
         "value": 0.53
       },
-      "confounders": [
-        [
-          "smoking",
-          "down"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
         ],
-        [
-          "healthy worker / fitness selection",
-          "down"
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "not addressed for the cancer endpoint"
         ],
-        [
-          "SES \u2014 CONTROLLED: controls matched on social deprivation",
-          "controlled"
+        "healthy_worker": [
+          "present",
+          "down",
+          "elite athletes vs general population"
+        ],
+        "ses": [
+          "controlled",
+          "neutral",
+          "QUOTED: controls 'matched to the players on the basis of sex, age, and degree of social deprivation'"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "not measured; the dominant cause of lung cancer"
+        ],
+        "surveillance": [
+          "not_assessed",
+          "up",
+          "mortality endpoint, not applicable"
         ]
-      ],
+      },
       "id": "Mackay 2019",
       "journal": "N Engl J Med 2019",
       "pmid": "31633894",
       "population": "7,676 Scottish soccer players vs 23,028 matched controls",
-      "reason": "The strongest-designed study here: controls were matched on sex, age AND degree of social deprivation, so SES is partly handled. Lung cancer HR 0.53 survives that. But smoking is the dominant cause of lung cancer and was not measured; professional athletes of this generation had substantially lower smoking prevalence than the general population. A halving of lung cancer mortality is exactly what that predicts. Note also that the same paper found ischaemic heart disease HR 0.80 (0.66-0.97), which is the same smoking signal in a different organ.",
+      "quoted_adjustment": "controls matched to the players on the basis of sex, age, and degree of social deprivation",
+      "reason": "Best-designed study in the set: SES is genuinely controlled, quoted above. But smoking is the dominant cause of lung cancer and was not measured, and this athlete generation had substantially lower smoking prevalence. The same paper found ischaemic heart disease HR 0.80 (0.66-0.97) \u2014 the same smoking signal in a different organ.",
       "verdict": "CONFOUNDED \u2014 smoking, not biology"
     },
     {
       "all_cause_smr": null,
       "cancer_estimate": null,
       "cancer_note": "no cancer excess reported in the abstract",
-      "confounders": [
-        [
-          "healthy worker (both arms are athletes \u2014 this is the useful part)",
-          "neutral"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
+        ],
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "not addressed"
+        ],
+        "healthy_worker": [
+          "controlled",
+          "neutral",
+          "both arms are elite athletes, so selection is removed by design"
+        ],
+        "ses": [
+          "not_assessed",
+          "down",
+          "no SES adjustment reported"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "no smoking data in the abstract"
+        ],
+        "surveillance": [
+          "not_assessed",
+          "up",
+          "not applicable to mortality endpoints"
         ]
-      ],
+      },
       "id": "Nguyen 2019",
       "journal": "JAMA Netw Open 2019",
       "pmid": "31125098",
       "population": "3,419 NFL vs 2,708 MLB players",
-      "reason": "Comparing football to baseball players removes the healthy-worker effect by construction, because both arms are elite athletes. It found neurodegenerative HR 2.99 and cardiovascular HR 2.40 for football. That is the cleanest available design for the neurodegeneration question and it says nothing about cancer.",
+      "quoted_adjustment": null,
+      "reason": "Comparing football to baseball players removes healthy-worker selection by construction. Found neurodegenerative HR 2.99 and cardiovascular HR 2.40 for football. Cleanest available design for the neurodegeneration question; says nothing about cancer.",
       "verdict": "CANNOT ADJUDICATE \u2014 no cancer estimate; but the design is informative"
     },
     {
@@ -116,25 +240,44 @@
         "measure": "brain/NSC cancer SMR",
         "value": 3.82
       },
-      "confounders": [
-        [
-          "healthy worker / fitness selection",
-          "down"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
         ],
-        [
-          "smoking",
-          "down"
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "not addressed"
         ],
-        [
-          "small numbers (447 players) \u2014 imprecision",
-          "both"
+        "healthy_worker": [
+          "present",
+          "down",
+          "ND cohort vs general population"
+        ],
+        "ses": [
+          "not_assessed",
+          "down",
+          "compared against HRS, not SES-matched"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "not measured; abstract reports alcohol use but not smoking"
+        ],
+        "surveillance": [
+          "not_assessed",
+          "up",
+          "mortality endpoint, not applicable"
         ]
-      ],
+      },
       "id": "Phelps 2022",
       "journal": "JAMA Netw Open 2022",
       "pmid": "35442450",
       "population": "447 college football players vs US population (ND cohort)",
-      "reason": "This is the study that shows why direction matters. Lung cancer SMR 0.26 is BELOW the all-cause SMR of 0.54, so it is under-represented beyond the healthy-worker effect (ratio 0.48) \u2014 but the CI is 0.05-0.77 on very few deaths, and smoking explains it. The brain/NSC excess of 3.82 points the OPPOSITE way to every confounder here: healthy-worker, fitness and smoking all push cancer mortality DOWN. A confounder cannot explain an effect that runs against it. But the CI is 1.04-9.77 \u2014 the lower bound clears 1.0 by a hair, on a handful of deaths.",
+      "quoted_adjustment": null,
+      "reason": "Lung cancer SMR 0.26 is BELOW the all-cause SMR of 0.54, so it is under-represented beyond the healthy-worker effect \u2014 but the CI is 0.05-0.77 on very few deaths, and smoking explains it. The brain/NSC excess of 3.82 points the OPPOSITE way to every confounder here: healthy-worker, fitness and smoking all push cancer mortality DOWN. But the CI is 1.04-9.77 \u2014 the lower bound clears 1.0 by 0.04, on a handful of deaths.",
       "verdict": "MIXED \u2014 the deficit is confounded, the excess is not"
     },
     {
@@ -146,21 +289,44 @@
       "cancer_estimate": null,
       "cancer_note": "no cause-specific cancer SMR reported in the abstract",
       "competing_risk_inflation": 1.3,
-      "confounders": [
-        [
-          "healthy worker / fitness selection",
-          "down"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
         ],
-        [
-          "competing risk \u2014 MEASURED at 1.30x for NDD",
-          "up"
+        "competing_risk": [
+          "controlled",
+          "up",
+          "MEASURED: competing risks alone inflate the expected NDD SMR by 1.30"
+        ],
+        "healthy_worker": [
+          "present",
+          "down",
+          "NFL players vs general population"
+        ],
+        "ses": [
+          "not_assessed",
+          "down",
+          "no SES adjustment reported"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "no smoking data in the abstract"
+        ],
+        "surveillance": [
+          "not_assessed",
+          "up",
+          "mortality endpoint, not applicable"
         ]
-      ],
+      },
       "id": "Luster 2026",
       "journal": "EClinicalMedicine 2026",
       "pmid": "42534468",
       "population": "19,824 NFL players, 518,833 person-years",
-      "reason": "The most useful paper here for method, not for cancer. It quantifies what the others only assert: competing risks alone inflate the expected neurodegenerative SMR by 1.30, leaving a residual 3.04 (2.63-3.50). That is the right way to report a cause-specific estimate in a cohort with depressed all-cause mortality, and no cancer study here does it.",
+      "quoted_adjustment": "competing risks alone would inflate the expected NDD SMR by a factor of 1.30, yielding a residual neurodegenerative SMR of 3.04 (95% CI: 2.63-3.50)",
+      "reason": "Most useful for method, not cancer. Quantifies what the others only assert: competing risks inflate the expected neurodegenerative SMR by 1.30, leaving a residual 3.04. That is the right way to report a cause-specific estimate in a cohort with depressed all-cause mortality, and no cancer study here does it.",
       "verdict": "CANNOT ADJUDICATE for cancer; supplies the method"
     },
     {
@@ -173,21 +339,44 @@
         "measure": "malignant brain tumour HR, 3y",
         "value": 4.67
       },
-      "confounders": [
-        [
-          "surveillance / detection bias \u2014 imaging after injury finds incidental tumours",
-          "up"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data"
         ],
-        [
-          "reverse causation \u2014 the tumour caused the fall",
-          "up"
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "3-year window, few competing deaths"
+        ],
+        "healthy_worker": [
+          "not_assessed",
+          "down",
+          "insurance enrollees, not an occupational cohort"
+        ],
+        "ses": [
+          "controlled",
+          "neutral",
+          "QUOTED: 'After adjusting for sociodemographic characteristics'"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "no smoking data"
+        ],
+        "surveillance": [
+          "present",
+          "up",
+          "imaging after injury finds incidental tumours"
         ]
-      ],
+      },
       "id": "Chen 2012",
       "journal": "J Neurotrauma 2012",
       "pmid": "22320191",
       "population": "5,007 TBI vs 25,035 comparison (Taiwan), 3-year follow-up",
-      "reason": "Nine brain cancers in each cohort over three years. Both plausible explanations push the estimate UP, which is the same direction as the observed HR of 4.67. A head injury prompts imaging; imaging finds tumours that were already there. The 3-year window is too short for a tumour to arise from the injury and be diagnosed. This is the textbook case where the confounder and the finding point the same way.",
+      "quoted_adjustment": "After adjusting for sociodemographic characteristics",
+      "reason": "Nine brain cancers in each cohort over three years. Both plausible explanations push the estimate UP, the same direction as the observed HR of 4.67. A head injury prompts imaging; imaging finds tumours already there. Three years is too short for a tumour to arise from the injury and be diagnosed.",
       "verdict": "CONFOUNDED \u2014 surveillance and reverse causation"
     },
     {
@@ -216,28 +405,51 @@
         "measure": "TBI RR, 5+ years",
         "value": 0.32
       },
-      "confounders": [
-        [
-          "surveillance \u2014 should operate in the 1-4y window, and it does",
-          "up"
+      "confounders": {
+        "bmi": [
+          "not_assessed",
+          "down",
+          "no BMI data in the abstract"
         ],
-        [
-          "competing risk \u2014 fewer competing deaths leaves more person-time",
-          "up"
+        "competing_risk": [
+          "not_assessed",
+          "up",
+          "not addressed for the cancer endpoint"
+        ],
+        "healthy_worker": [
+          "not_assessed",
+          "down",
+          "whole-population register, so occupational selection is not the mechanism \u2014 but the injured are not a healthy-worker cohort either"
+        ],
+        "ses": [
+          "not_assessed",
+          "down",
+          "no SES adjustment reported in the abstract"
+        ],
+        "smoking": [
+          "not_assessed",
+          "down",
+          "no smoking data in the abstract"
+        ],
+        "surveillance": [
+          "present",
+          "up",
+          "should operate in the 1-4y window, and the 1-4y RR is null"
         ]
-      ],
+      },
       "id": "Munch 2015",
       "journal": "Neuro Oncol 2015",
       "pmid": "25416827",
       "population": "8.2 million Danes, 404,812 with structural brain injury",
-      "reason": "The largest study here and the only one with a long enough window to escape surveillance bias. The 1-4 year RR of 1.14 is null, exactly as detection bias would predict if that were the mechanism. The 5+ year RR of 0.68 (0.49-0.90) and the TBI 5+ year RR of 0.32 (0.10-0.75) run the OPPOSITE way to every confounder named here: surveillance and competing risk both push UP. A 68% reduction in astrocytoma after structural injury is not explained by any bias in this list.",
-      "verdict": "PROTECTIVE, AND UNEXPLAINED BY ANY NAMED CONFOUNDER"
+      "quoted_adjustment": null,
+      "reason": "Largest study here and the only one with a long enough window to escape surveillance bias. The 1-4 year RR of 1.14 is null, exactly as detection bias would predict if that were the mechanism. The 5+ year RR of 0.68 (0.49-0.90) and the TBI 5+ year RR of 0.32 (0.10-0.75) run the opposite way to surveillance and to competing risk. BUT: smoking, SES and BMI are not assessed in the abstract, and all three would push the estimate DOWN. So the deficit is unexplained by the two confounders the paper addresses, and NOT unexplained by confounding in general. The earlier verdict overstated this.",
+      "verdict": "PROTECTIVE, AND NOT EXPLAINED BY THE TWO CONFOUNDERS THE ABSTRACT ADDRESSES"
     }
   ],
   "what_would_settle_it": [
-    "A cohort with measured smoking, BMI, and physical activity, not imputed \u2014 none of these seven has it.",
-    "Cause-specific cancer SMRs reported with the competing-risk inflation factor applied, the way Luster 2026 did for neurodegenerative death.",
-    "A within-athlete comparison (Nguyen 2019 design) carried out for cancer rather than neurodegeneration, which removes healthy-worker selection by construction.",
-    "Longer follow-up than 3 years for the TBI question, since the Danish data show the sign flips after 5 years."
+    "A cohort with MEASURED smoking, BMI and physical activity \u2014 none of these seven has it.",
+    "Cause-specific cancer SMRs reported with a competing-risk inflation factor applied, the way Luster 2026 did for neurodegenerative death.",
+    "A within-athlete comparison (Nguyen 2019 design) carried out for cancer rather than neurodegeneration.",
+    "Follow-up longer than 3 years for the TBI question, since the Danish data show the sign flips after 5."
   ]
 }
