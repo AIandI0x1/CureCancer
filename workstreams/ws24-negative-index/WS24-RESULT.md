@@ -1,7 +1,7 @@
 # WS24: a negative-results index for cancer trials
 
 **Date:** 2026-12-04
-**Task:** G339:T036 (T11278)
+**Task:** G339:T036 (T11288)
 **Code:** `ws24_negative_index.py`
 **Artifact:** `ws24_negative_index.json`
 
