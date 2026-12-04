@@ -1,0 +1,1364 @@
+{
+  "audit": "reproducibility of every CureCancer workstream on this host",
+  "blocked": [
+    "ws1-mapt-idh-glioma",
+    "ws2-pin1-depmap",
+    "ws3-cte-expression-search",
+    "ws4-pin1-single-nucleus"
+  ],
+  "conclusion": "9 of 27 workstreams were executed end to end on this host (Python 3.15.2). 1 reproduced their committed output byte-identically: ws7-confounding-adjudication. 7 more matched once self-written wall-clock stamps were excluded (ws23-novelty-pathway, ws24-negative-index, ws25-failure-rates, ws26-phase-split, ws27-futility-fix, ws28-whystopped-read, ws8-cavity-adjudication). 1 ran but diverged from the committed output beyond a timestamp: ws13-novelty-audit. The remaining 18 were not executed and are named with their reason in honesty_limitations; no runtime claim is made about them.",
+  "created_at": "2026-12-04",
+  "false_positive_caught": "Guard implemented: a module that resolves to a local sibling .py inside the workstream is not reported as a missing third-party package. Without it the audit would manufacture phantom dependencies. Modules currently protected by that guard: ws3-cte-expression-search:genesets, ws4-pin1-single-nucleus:genes.",
+  "generated_at_utc": "2026-12-04T01:19:41Z",
+  "honesty_limitations": [
+    "This measures importability, pinned-input integrity, and end-to-end execution where it was possible. It does not measure numerical correctness against an independent implementation.",
+    "A workstream blocked here may run fine on a host with its requirements installed; the blocker is a dependency gap, not necessarily a defect.",
+    "9 of 27 workstreams were actually executed by this run; 18 were not. The 18 not executed are: ws1-mapt-idh-glioma (missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws10-lineage-resolved (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws11-therapeutic-window (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws12-codependency (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws14-coessentiality (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws15-expression-test (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws16-dph-pathway (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws17-drug-proxy (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws19-repro-audit (self-reference: this workstream contains a copy of the audit script that is running (ws19_repro_audit.py); executing it would recursively audit the audit); ws2-pin1-depmap (missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws20-two-gate (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws21-holdout (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws22-dph6-specificity (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws3-cte-expression-search (missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws4-pin1-single-nucleus (missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)); ws5-cte-pin1-age-adjustment (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws5-snrna-pin1-globalshift (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer); ws9-selective-dependencies (run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer).",
+    "Executed workstreams run in an isolated temp copy of the workstream directory, not in place, so a run cannot mutate the committed tree.",
+    "Network-dependent workstreams (GEO, cBioPortal, DepMap, PubMed, ClinicalTrials.gov) can fail or drift at fetch time for reasons this audit cannot control; a differing output is reported, not explained away.",
+    "Outputs that differ from the committed copy beyond a wall-clock stamp: ws13-novelty-audit (results_counts.json).",
+    "Workstreams whose ONLY byte difference is a self-written wall-clock stamp (checked_at / retrieved_at etc.), which is expected to change every run and carries no analysis content: ws23-novelty-pathway, ws24-negative-index, ws25-failure-rates, ws26-phase-split, ws27-futility-fix, ws28-whystopped-read, ws8-cavity-adjudication. These are counted as reproduced only under the modulo-time comparison, and the strict byte result is kept in outputs_differing so the distinction stays visible.",
+    "Workstreams with a mixed result - some outputs differ only by a wall-clock stamp while others differ substantively: ws13-novelty-audit (stamp-only: results_verification.json; substantive: results_counts.json). These are counted as NOT reproduced, because at least one output changed beyond a timestamp.",
+    "git diff is NOT used as reproduction evidence anywhere in this audit: third_party/* is gitignored, so `git diff` on a workstream output is vacuously empty regardless of content. Reproduction is decided by sha256 byte comparison of the fresh output against the committed file."
+  ],
+  "host_python": "3.15.2",
+  "method": "Workstreams are enumerated from every directory under the workstreams root that contains a run.sh. Imports are extracted by AST from every .py and each module is checked with importlib.util.find_spec. Pinned inputs are verified by running sha256sum -c SHA256SUMS.pinned. A workstream is executed only if it has an executable run.sh, all its imports resolve on this host, it does not download a bulk dataset, and it is not this audit itself; execution copies the workstream to a temp dir, runs ./run.sh under a timeout, records the real exit code, and sha256-compares every produced .json/.csv/.tsv/.log against the committed copy; a file that differs is re-compared with self-written wall-clock stamp keys removed, and both results are reported. runtime_check carries exit_code and reproduces_committed only when a subprocess actually ran.",
+  "n_blocked_here": 4,
+  "n_runnable_here": 23,
+  "n_workstreams": 27,
+  "results": [
+    {
+      "blocker": "missing modules: lifelines, pandas, scipy",
+      "download_urls": [
+        "https://www.cbioportal.org/api"
+      ],
+      "downloads_bulk_dataset": false,
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "lifelines",
+        "pandas",
+        "scipy"
+      ],
+      "input_pin_check": {
+        "checked": true,
+        "n_files_verified": 1,
+        "ok": true,
+        "verified_relative_to": "ws1-mapt-idh-glioma"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 2,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "runtime_check": {
+        "ran": false,
+        "reason": "missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "lifelines",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "workstream": "ws1-mapt-idh-glioma"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws10-lineage-resolved"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995",
+        "https://storage.googleapis.com/adult-gtex/bulk-gex/v8/rna-seq/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws11-therapeutic-window"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995",
+        "https://storage.googleapis.com/adult-gtex/bulk-gex/v8/rna-seq/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws12-codependency"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 2,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "results_counts.json": {
+            "modulo_time": false,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "created_at",
+              "queried_at"
+            ]
+          },
+          "results_verification.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "created_at",
+              "queried_at"
+            ]
+          }
+        },
+        "duration_s": 86.87,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_counts.json",
+          "results_verification.json"
+        ],
+        "outputs_differing": [
+          "results_counts.json",
+          "results_verification.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "results_verification.json"
+        ],
+        "outputs_differing_substantively": [
+          "results_counts.json"
+        ],
+        "outputs_identical": [],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": false,
+        "stderr_tail": "    [TANGENTIAL       ] 2023 Jan     Silencing of KNTC1 inhibits hepatocellular carcinoma cells progression via sup\n    [TANGENTIAL       ] 2022         Identification and Validation of Three Hub Genes Involved in Cell Proliferatio\n    [TANGENTIAL       ] 2019 Mar     shRNA\u2011mediated knockdown of KNTC1 suppresses cell viability and induces apopto\n    [TANGENTIAL       ] 2018 Jul     Dynamic kinetochore size regulation promotes microtubule capture and chromosom\n\nwrote results_verification.json",
+        "stdout_tail": "[ws13] pass 2: read the titles behind the counts and classify them\n\nNOVEL after reading titles: ['DPH6', 'C3orf38', 'DPH3', 'CENPP', 'DARS2', 'ATP1B3', 'KNTC1']\nALREADY STUDIED: ['ELMO2']\n[ws13] done -> results_counts.json, results_verification.json\n[ws13] NOTE: counts drift as PubMed grows; the query timestamp is recorded in each artifact.",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws13-novelty-audit"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws14-coessentiality"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL15nnn/GPL15308/soft/GPL15308_family.soft.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36133/matrix/GSE36133_series_matrix.txt.gz"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws15-expression-test"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws16-dph-pathway"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ndownloader.figshare.com/files/36794595",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws17-drug-proxy"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "self-reference: this workstream contains a copy of the audit script that is running (ws19_repro_audit.py); executing it would recursively audit the audit"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws19-repro-audit"
+    },
+    {
+      "blocker": "missing modules: pandas, pyreadr, scipy",
+      "download_urls": [
+        "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/depmap"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "pyreadr",
+        "scipy"
+      ],
+      "input_pin_check": {
+        "checked": true,
+        "n_files_verified": 2,
+        "ok": true,
+        "verified_relative_to": "ws2-pin1-depmap"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "runtime_check": {
+        "ran": false,
+        "reason": "missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy",
+        "pandas",
+        "pyreadr",
+        "scipy"
+      ],
+      "workstream": "ws2-pin1-depmap"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL15nnn/GPL15308/soft/GPL15308_family.soft.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36133/matrix/GSE36133_series_matrix.txt.gz",
+        "https://ndownloader.figshare.com/files/36794589",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": true,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws20-two-gate"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 2,
+      "readme_names_data_source": true,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws21-holdout"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz",
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws22-dph6-specificity"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "results_novelty_pathway.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "checked_at"
+            ]
+          }
+        },
+        "duration_s": 28.92,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_novelty_pathway.json",
+          "ws23_novelty_pathway.json"
+        ],
+        "outputs_differing": [
+          "results_novelty_pathway.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "results_novelty_pathway.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "ws23_novelty_pathway.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "wrote results_novelty_pathway.json",
+        "stdout_tail": "  C3orf38    PRIOR ART\n  DARS2      PRIOR ART\n  ATP1B3     PRIOR ART\n  KNTC1      PRIOR ART\n  CENPP      PRIOR ART\n[ws23] done -> results_novelty_pathway.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws23-novelty-pathway"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws24_negative_index.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "retrieved_at"
+            ]
+          }
+        },
+        "duration_s": 2.37,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_negative_index.json",
+          "ws24_negative_index.json"
+        ],
+        "outputs_differing": [
+          "ws24_negative_index.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws24_negative_index.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_negative_index.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "[ws24] wrote ws24_negative_index.json",
+        "stdout_tail": "    supply_or_logistics             14  ( 2.3%)\n    administrative_unspecified      13  ( 2.2%)\n    compliance_or_interest           6  ( 1.0%)\n    interim_result_other             2  ( 0.3%)\n    dosing_or_schedule               1  ( 0.2%)\n[ws24] done -> ws24_negative_index.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws24-negative-index"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws25_failure_rates.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "retrieved_at"
+            ]
+          }
+        },
+        "duration_s": 53.16,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_failure_rates.json",
+          "ws25_failure_rates.json"
+        ],
+        "outputs_differing": [
+          "ws25_failure_rates.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws25_failure_rates.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_failure_rates.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "[ws25] wrote ws25_failure_rates.json",
+        "stdout_tail": "  bortezomib         total= 1004  stopped= 184  rate= 18.3%\n  lenalidomide       total= 1154  stopped= 182  rate= 15.8%\n  azacitidine        total= 1056  stopped= 191  rate= 18.1%\n\n[ws25] 25 agents measured, mean stop rate 16.2% (range 12.3\u201320.4%)\n[ws25] done -> ws25_failure_rates.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws25-failure-rates"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws26_phase_split.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "retrieved_at"
+            ]
+          }
+        },
+        "duration_s": 52.66,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_phase_split.json",
+          "ws26_phase_split.json"
+        ],
+        "outputs_differing": [
+          "ws26_phase_split.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws26_phase_split.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_phase_split.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "[ws26] wrote ws26_phase_split.json",
+        "stdout_tail": "  PHASE3         futility share of stops=3.8%  rate of all trials=0.44%\n  PHASE4         futility share of stops=0.3%  rate of all trials=0.04%\n\n[ws26] phase shape: not monotone \u2014 neither simple prediction held\n[ws26] Phase I share of measured trials: 33.6%\n[ws26] done -> ws26_phase_split.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws26-phase-split"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws27_futility_fix.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "retrieved_at"
+            ]
+          }
+        },
+        "duration_s": 23.05,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_futility_fix.json",
+          "ws27_futility_fix.json"
+        ],
+        "outputs_differing": [
+          "ws27_futility_fix.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws27_futility_fix.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_futility_fix.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "[ws27] wrote ws27_futility_fix.json",
+        "stdout_tail": "  PHASE2         95\n  PHASE3         49\n  PHASE4         1\n\n[ws27] Phase3/Phase1 futility ratio: lower-bound basis 1.4666666666666668, upper-bound basis 1.2549019607843137\n[ws27] done -> ws27_futility_fix.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws27-futility-fix"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws28_whystopped_read.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "retrieved_at"
+            ]
+          }
+        },
+        "duration_s": 13.34,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_whystopped.json",
+          "ws28_whystopped_read.json"
+        ],
+        "outputs_differing": [
+          "ws28_whystopped_read.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws28_whystopped_read.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_whystopped.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "[ws28] wrote ws28_whystopped_read.json",
+        "stdout_tail": "    EARLY_PHASE1      2/   69  2.9%\n    PHASE1           59/ 1204  4.9%\n    PHASE2          109/ 1325  8.23%\n    PHASE3           32/  307  10.42%\n    PHASE4            2/   83  2.41%\n[ws28] done -> ws28_whystopped_read.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws28-whystopped-read"
+    },
+    {
+      "blocker": "missing modules: pandas, scipy, statsmodels",
+      "download_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319253/suppl/GSE319253_featureCounts_count_matrix_human.txt.gz"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "genesets",
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "input_pin_check": {
+        "checked": true,
+        "n_files_verified": 1,
+        "ok": true,
+        "verified_relative_to": "ws3-cte-expression-search"
+      },
+      "local_sibling_modules": [
+        "genesets"
+      ],
+      "n_python_files": 4,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "runtime_check": {
+        "ran": false,
+        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "genesets",
+        "numpy",
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "workstream": "ws3-cte-expression-search"
+    },
+    {
+      "blocker": "missing modules: pandas, scipy, statsmodels",
+      "download_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": true,
+      "has_run_sh": true,
+      "has_sha256_pins": true,
+      "imports_available_here": [
+        "genes",
+        "numpy"
+      ],
+      "imports_missing_here": [
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "input_pin_check": {
+        "checked": true,
+        "n_files_verified": 85,
+        "ok": true,
+        "verified_relative_to": "data"
+      },
+      "local_sibling_modules": [
+        "genes"
+      ],
+      "n_python_files": 5,
+      "readme_names_data_source": true,
+      "requirements_pinned": true,
+      "run_sh_executable": true,
+      "runnable_on_this_host": false,
+      "runtime_check": {
+        "ran": false,
+        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "genes",
+        "numpy",
+        "pandas",
+        "scipy",
+        "statsmodels"
+      ],
+      "workstream": "ws4-pin1-single-nucleus"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157330/matrix/GSE157330_series_matrix.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157330/suppl/GSE157330_all_htseq_counts_InterNERev.csv.gz"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": true,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws5-cte-pin1-age-adjustment"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261807/matrix/GSE261807_series_matrix.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261807/suppl"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 3,
+      "readme_names_data_source": true,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws5-snrna-pin1-globalshift"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {},
+        "duration_s": 0.05,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_adjudication.json",
+          "ws7_confounding_adjudication.json"
+        ],
+        "outputs_differing": [],
+        "outputs_differing_only_by_timestamp": [],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_adjudication.json",
+          "ws7_confounding_adjudication.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "wrote ws7_confounding_adjudication.json",
+        "stdout_tail": "Munch 2015 is the one that survives. 8.2 million people, long follow-up, and a\n5+ year astrocytoma RR of 0.68 (0.49-0.90) that runs against surveillance bias\nand against competing risk. That is the only estimate in this set that is both\nlarge-sample and unexplained by a named bias.\n\n[ws7] done -> ws7_confounding_adjudication.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws7-confounding-adjudication"
+    },
+    {
+      "blocker": null,
+      "download_urls": [],
+      "downloads_bulk_dataset": false,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 1,
+      "readme_names_data_source": false,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "comparison_detail": {
+          "ws8_cavity_adjudication.json": {
+            "modulo_time": true,
+            "strict": false,
+            "volatile_keys_ignored": [
+              "checked_at"
+            ]
+          }
+        },
+        "duration_s": 9.57,
+        "executed_in": "isolated temp copy (data/, __pycache__, .venv excluded)",
+        "exit_code": 0,
+        "outputs_compared": [
+          "results_cavity.json",
+          "ws8_cavity_adjudication.json"
+        ],
+        "outputs_differing": [
+          "ws8_cavity_adjudication.json"
+        ],
+        "outputs_differing_only_by_timestamp": [
+          "ws8_cavity_adjudication.json"
+        ],
+        "outputs_differing_substantively": [],
+        "outputs_identical": [
+          "results_cavity.json"
+        ],
+        "outputs_only_in_fresh_run": [],
+        "python": "3.15.2",
+        "ran": true,
+        "reproduces_committed": true,
+        "stderr_tail": "wrote ws8_cavity_adjudication.json",
+        "stdout_tail": "\nH1 LINK: the query connecting p53 aggregation to tau returns 0. There is no\npublished work in either direction. H1 is not a small hypothesis with thin\nsupport; it is a hypothesis with zero support and, as written, no test.\n\n[ws8] done -> ws8_cavity_adjudication.json",
+        "timed_out": false,
+        "timeout_s": 240
+      },
+      "syntax_errors": [],
+      "third_party_imports": [],
+      "workstream": "ws8-cavity-adjudication"
+    },
+    {
+      "blocker": null,
+      "download_urls": [
+        "https://ndownloader.figshare.com/files/72158995"
+      ],
+      "downloads_bulk_dataset": true,
+      "has_requirements": false,
+      "has_run_sh": true,
+      "has_sha256_pins": false,
+      "imports_available_here": [
+        "numpy"
+      ],
+      "imports_missing_here": [],
+      "input_pin_check": {
+        "checked": false,
+        "reason": "no SHA256SUMS.pinned"
+      },
+      "local_sibling_modules": [],
+      "n_python_files": 2,
+      "readme_names_data_source": true,
+      "requirements_pinned": false,
+      "run_sh_executable": true,
+      "runnable_on_this_host": true,
+      "runtime_check": {
+        "ran": false,
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer"
+      },
+      "syntax_errors": [],
+      "third_party_imports": [
+        "numpy"
+      ],
+      "workstream": "ws9-selective-dependencies"
+    }
+  ],
+  "runnable": [
+    "ws10-lineage-resolved",
+    "ws11-therapeutic-window",
+    "ws12-codependency",
+    "ws13-novelty-audit",
+    "ws14-coessentiality",
+    "ws15-expression-test",
+    "ws16-dph-pathway",
+    "ws17-drug-proxy",
+    "ws19-repro-audit",
+    "ws20-two-gate",
+    "ws21-holdout",
+    "ws22-dph6-specificity",
+    "ws23-novelty-pathway",
+    "ws24-negative-index",
+    "ws25-failure-rates",
+    "ws26-phase-split",
+    "ws27-futility-fix",
+    "ws28-whystopped-read",
+    "ws5-cte-pin1-age-adjustment",
+    "ws5-snrna-pin1-globalshift",
+    "ws7-confounding-adjudication",
+    "ws8-cavity-adjudication",
+    "ws9-selective-dependencies"
+  ],
+  "runtime_summary": {
+    "diverged": [
+      "ws13-novelty-audit"
+    ],
+    "execution_enabled": true,
+    "execution_timeout_s": 240,
+    "failed_exit_code": [],
+    "mixed_timestamp_and_substantive": [
+      "ws13-novelty-audit"
+    ],
+    "n_diverged": 1,
+    "n_failed_exit_code": 0,
+    "n_inconclusive": 0,
+    "n_mixed_timestamp_and_substantive": 1,
+    "n_not_run": 18,
+    "n_ran": 9,
+    "n_reproduced": 8,
+    "n_reproduced_byte_identical": 1,
+    "n_reproduced_modulo_timestamp": 7,
+    "n_timed_out": 0,
+    "n_workstreams": 27,
+    "not_run": [
+      {
+        "reason": "missing dependencies on this host: lifelines, pandas, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
+        "workstream": "ws1-mapt-idh-glioma"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws10-lineage-resolved"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws11-therapeutic-window"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 3 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws12-codependency"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws14-coessentiality"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws15-expression-test"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws16-dph-pathway"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws17-drug-proxy"
+      },
+      {
+        "reason": "self-reference: this workstream contains a copy of the audit script that is running (ws19_repro_audit.py); executing it would recursively audit the audit",
+        "workstream": "ws19-repro-audit"
+      },
+      {
+        "reason": "missing dependencies on this host: pandas, pyreadr, scipy (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
+        "workstream": "ws2-pin1-depmap"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 5 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws20-two-gate"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws21-holdout"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws22-dph6-specificity"
+      },
+      {
+        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
+        "workstream": "ws3-cte-expression-search"
+      },
+      {
+        "reason": "missing dependencies on this host: pandas, scipy, statsmodels (pandas==2.3.3 publishes no cp315 wheel, so the pinned requirements.txt cannot be installed as pinned on Python 3.15.2)",
+        "workstream": "ws4-pin1-single-nucleus"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws5-cte-pin1-age-adjustment"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 2 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws5-snrna-pin1-globalshift"
+      },
+      {
+        "reason": "run.sh downloads a bulk pinned dataset before it can execute (run.sh:curl; 1 URL(s)); not run here to avoid a multi-hundred-MB to 22 GB transfer",
+        "workstream": "ws9-selective-dependencies"
+      }
+    ],
+    "ran": [
+      "ws13-novelty-audit",
+      "ws23-novelty-pathway",
+      "ws24-negative-index",
+      "ws25-failure-rates",
+      "ws26-phase-split",
+      "ws27-futility-fix",
+      "ws28-whystopped-read",
+      "ws7-confounding-adjudication",
+      "ws8-cavity-adjudication"
+    ],
+    "reproduced": [
+      "ws23-novelty-pathway",
+      "ws24-negative-index",
+      "ws25-failure-rates",
+      "ws26-phase-split",
+      "ws27-futility-fix",
+      "ws28-whystopped-read",
+      "ws7-confounding-adjudication",
+      "ws8-cavity-adjudication"
+    ],
+    "reproduced_byte_identical": [
+      "ws7-confounding-adjudication"
+    ],
+    "reproduced_modulo_timestamp": [
+      "ws23-novelty-pathway",
+      "ws24-negative-index",
+      "ws25-failure-rates",
+      "ws26-phase-split",
+      "ws27-futility-fix",
+      "ws28-whystopped-read",
+      "ws8-cavity-adjudication"
+    ],
+    "timed_out": []
+  }
+}
