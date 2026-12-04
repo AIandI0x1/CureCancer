@@ -1,0 +1,141 @@
+{
+  "corpus": {
+    "all_phases": 125231,
+    "by_phase": {
+      "EARLY_PHASE1": 1974,
+      "PHASE1": 25375,
+      "PHASE2": 40300,
+      "PHASE3": 11132,
+      "PHASE4": 2628
+    }
+  },
+  "futility_union_by_phase": {
+    "EARLY_PHASE1": {
+      "lower_bound": 4,
+      "lower_pct_of_trials": 0.2,
+      "n_trials": 1974,
+      "upper_bound": 5,
+      "upper_pct_of_trials": 0.25
+    },
+    "PHASE1": {
+      "lower_bound": 75,
+      "lower_pct_of_trials": 0.3,
+      "n_trials": 25375,
+      "upper_bound": 130,
+      "upper_pct_of_trials": 0.51
+    },
+    "PHASE2": {
+      "lower_bound": 131,
+      "lower_pct_of_trials": 0.33,
+      "n_trials": 40300,
+      "upper_bound": 261,
+      "upper_pct_of_trials": 0.65
+    },
+    "PHASE3": {
+      "lower_bound": 49,
+      "lower_pct_of_trials": 0.44,
+      "n_trials": 11132,
+      "upper_bound": 71,
+      "upper_pct_of_trials": 0.64
+    },
+    "PHASE4": {
+      "lower_bound": 2,
+      "lower_pct_of_trials": 0.08,
+      "n_trials": 2628,
+      "upper_bound": 3,
+      "upper_pct_of_trials": 0.11
+    }
+  },
+  "honest_limitations": [
+    "AREA[WhyStopped] is still a text match: a sponsor writing 'did not meet its primary endpoint' is not caught by any phrase here.",
+    "The union is a bounded interval, not a point estimate; the width is reported.",
+    "DISEASE PROGRESSION is included as a control and is a different concept, not futility.",
+    "Registered trials only; the field is free text and inconsistently completed.",
+    "A futility stop is not the same as a drug that does not work \u2014 it is a trial that stopped for that stated reason.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "phase3_over_phase1_ratio": {
+    "lower_bound_basis": 1.47,
+    "upper_bound_basis": 1.25,
+    "ws26_single_phrase": 4.3
+  },
+  "phrase_by_phase": {
+    "futility": {
+      "EARLY_PHASE1": 4,
+      "PHASE1": 26,
+      "PHASE2": 95,
+      "PHASE3": 49,
+      "PHASE4": 1
+    },
+    "ineffective": {
+      "EARLY_PHASE1": 0,
+      "PHASE1": 5,
+      "PHASE2": 10,
+      "PHASE3": 0,
+      "PHASE4": 0
+    },
+    "lack_of_efficacy": {
+      "EARLY_PHASE1": 1,
+      "PHASE1": 75,
+      "PHASE2": 131,
+      "PHASE3": 17,
+      "PHASE4": 0
+    },
+    "no_benefit": {
+      "EARLY_PHASE1": 0,
+      "PHASE1": 22,
+      "PHASE2": 22,
+      "PHASE3": 4,
+      "PHASE4": 2
+    },
+    "not_effective": {
+      "EARLY_PHASE1": 0,
+      "PHASE1": 1,
+      "PHASE2": 2,
+      "PHASE3": 0,
+      "PHASE4": 0
+    },
+    "poor_efficacy": {
+      "EARLY_PHASE1": 0,
+      "PHASE1": 1,
+      "PHASE2": 1,
+      "PHASE3": 1,
+      "PHASE4": 0
+    }
+  },
+  "phrase_totals": {
+    "disease_progression": 19,
+    "futility": 175,
+    "ineffective": 15,
+    "lack_of_efficacy": 193,
+    "no_benefit": 40,
+    "not_effective": 3,
+    "poor_efficacy": 2
+  },
+  "query": {
+    "condition": "cancer",
+    "control_phrase": {
+      "disease_progression": "DISEASE PROGRESSION"
+    },
+    "phrases": {
+      "futility": "FUTILITY",
+      "ineffective": "INEFFECTIVE",
+      "lack_of_efficacy": "LACK OF EFFICACY",
+      "no_benefit": "NO BENEFIT",
+      "not_effective": "\"NOT EFFECTIVE\"",
+      "poor_efficacy": "POOR EFFICACY"
+    },
+    "retrieved_at": "2026-12-04T00:49:58Z",
+    "source": "ClinicalTrials.gov API v2 (countTotal=true, AREA[WhyStopped])"
+  },
+  "what_this_fixes": "WS26 measured futility with one keyword. A sponsor writing 'lack of efficacy' describes the same event and was not counted. This measures the concept with six phrasings and reports the union as a bounded interval rather than a point.",
+  "why_bounded_not_exact": "A single whyStopped string can contain two phrasings, so summing them double-counts. The largest single phrase is a lower bound (cannot double-count); the sum is an upper bound. The truth is between them and this API cannot resolve it without reading every string.",
+  "ws26_single_phrase_by_phase": {
+    "EARLY_PHASE1": 4,
+    "PHASE1": 26,
+    "PHASE2": 95,
+    "PHASE3": 49,
+    "PHASE4": 1
+  }
+}
