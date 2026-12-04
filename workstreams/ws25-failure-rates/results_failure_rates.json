@@ -1,0 +1,485 @@
+{
+  "all_rows": [
+    {
+      "agent": "cyclophosphamide",
+      "n_completed": 2058,
+      "n_stopped": 708,
+      "n_terminated": 529,
+      "n_trials": 4834,
+      "n_withdrawn": 179,
+      "stop_rate_pct": 14.6
+    },
+    {
+      "agent": "cisplatin",
+      "n_completed": 1974,
+      "n_stopped": 648,
+      "n_terminated": 470,
+      "n_trials": 5051,
+      "n_withdrawn": 178,
+      "stop_rate_pct": 12.8
+    },
+    {
+      "agent": "carboplatin",
+      "n_completed": 1622,
+      "n_stopped": 568,
+      "n_terminated": 439,
+      "n_trials": 4255,
+      "n_withdrawn": 129,
+      "stop_rate_pct": 13.3
+    },
+    {
+      "agent": "paclitaxel",
+      "n_completed": 2144,
+      "n_stopped": 707,
+      "n_terminated": 523,
+      "n_trials": 5505,
+      "n_withdrawn": 184,
+      "stop_rate_pct": 12.8
+    },
+    {
+      "agent": "docetaxel",
+      "n_completed": 1488,
+      "n_stopped": 469,
+      "n_terminated": 378,
+      "n_trials": 3085,
+      "n_withdrawn": 91,
+      "stop_rate_pct": 15.2
+    },
+    {
+      "agent": "gemcitabine",
+      "n_completed": 1529,
+      "n_stopped": 542,
+      "n_terminated": 417,
+      "n_trials": 3557,
+      "n_withdrawn": 125,
+      "stop_rate_pct": 15.2
+    },
+    {
+      "agent": "doxorubicin",
+      "n_completed": 1405,
+      "n_stopped": 387,
+      "n_terminated": 291,
+      "n_trials": 2867,
+      "n_withdrawn": 96,
+      "stop_rate_pct": 13.5
+    },
+    {
+      "agent": "fludarabine",
+      "n_completed": 761,
+      "n_stopped": 414,
+      "n_terminated": 315,
+      "n_trials": 2178,
+      "n_withdrawn": 99,
+      "stop_rate_pct": 19.0
+    },
+    {
+      "agent": "rituximab",
+      "n_completed": 923,
+      "n_stopped": 337,
+      "n_terminated": 260,
+      "n_trials": 1909,
+      "n_withdrawn": 77,
+      "stop_rate_pct": 17.7
+    },
+    {
+      "agent": "dexamethasone",
+      "n_completed": 1041,
+      "n_stopped": 356,
+      "n_terminated": 256,
+      "n_trials": 2314,
+      "n_withdrawn": 100,
+      "stop_rate_pct": 15.4
+    },
+    {
+      "agent": "prednisone",
+      "n_completed": 625,
+      "n_stopped": 184,
+      "n_terminated": 131,
+      "n_trials": 1339,
+      "n_withdrawn": 53,
+      "stop_rate_pct": 13.7
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_completed": 834,
+      "n_stopped": 513,
+      "n_terminated": 387,
+      "n_trials": 2891,
+      "n_withdrawn": 126,
+      "stop_rate_pct": 17.7
+    },
+    {
+      "agent": "nivolumab",
+      "n_completed": 730,
+      "n_stopped": 342,
+      "n_terminated": 255,
+      "n_trials": 1917,
+      "n_withdrawn": 87,
+      "stop_rate_pct": 17.8
+    },
+    {
+      "agent": "durvalumab",
+      "n_completed": 253,
+      "n_stopped": 130,
+      "n_terminated": 82,
+      "n_trials": 883,
+      "n_withdrawn": 48,
+      "stop_rate_pct": 14.7
+    },
+    {
+      "agent": "atezolizumab",
+      "n_completed": 314,
+      "n_stopped": 185,
+      "n_terminated": 142,
+      "n_trials": 959,
+      "n_withdrawn": 43,
+      "stop_rate_pct": 19.3
+    },
+    {
+      "agent": "ipilimumab",
+      "n_completed": 402,
+      "n_stopped": 164,
+      "n_terminated": 126,
+      "n_trials": 937,
+      "n_withdrawn": 38,
+      "stop_rate_pct": 17.5
+    },
+    {
+      "agent": "trastuzumab",
+      "n_completed": 686,
+      "n_stopped": 211,
+      "n_terminated": 167,
+      "n_trials": 1722,
+      "n_withdrawn": 44,
+      "stop_rate_pct": 12.3
+    },
+    {
+      "agent": "bevacizumab",
+      "n_completed": 1285,
+      "n_stopped": 407,
+      "n_terminated": 316,
+      "n_trials": 2908,
+      "n_withdrawn": 91,
+      "stop_rate_pct": 14.0
+    },
+    {
+      "agent": "sorafenib",
+      "n_completed": 508,
+      "n_stopped": 149,
+      "n_terminated": 119,
+      "n_trials": 832,
+      "n_withdrawn": 30,
+      "stop_rate_pct": 17.9
+    },
+    {
+      "agent": "sunitinib",
+      "n_completed": 347,
+      "n_stopped": 113,
+      "n_terminated": 96,
+      "n_trials": 572,
+      "n_withdrawn": 17,
+      "stop_rate_pct": 19.8
+    },
+    {
+      "agent": "everolimus",
+      "n_completed": 381,
+      "n_stopped": 114,
+      "n_terminated": 100,
+      "n_trials": 668,
+      "n_withdrawn": 14,
+      "stop_rate_pct": 17.1
+    },
+    {
+      "agent": "temsirolimus",
+      "n_completed": 382,
+      "n_stopped": 128,
+      "n_terminated": 101,
+      "n_trials": 627,
+      "n_withdrawn": 27,
+      "stop_rate_pct": 20.4
+    },
+    {
+      "agent": "bortezomib",
+      "n_completed": 554,
+      "n_stopped": 184,
+      "n_terminated": 145,
+      "n_trials": 1004,
+      "n_withdrawn": 39,
+      "stop_rate_pct": 18.3
+    },
+    {
+      "agent": "lenalidomide",
+      "n_completed": 518,
+      "n_stopped": 182,
+      "n_terminated": 142,
+      "n_trials": 1154,
+      "n_withdrawn": 40,
+      "stop_rate_pct": 15.8
+    },
+    {
+      "agent": "azacitidine",
+      "n_completed": 363,
+      "n_stopped": 191,
+      "n_terminated": 148,
+      "n_trials": 1056,
+      "n_withdrawn": 43,
+      "stop_rate_pct": 18.1
+    }
+  ],
+  "honest_limitations": [
+    "Measures REGISTERED trials only; agents tested mostly outside the registry are undercounted.",
+    "The intervention field is free text, so name variants split one agent across rows (e.g. brand vs generic).",
+    "query.intr matches the intervention field broadly; a trial listing an agent as a comparator may be included.",
+    "TERMINATED and WITHDRAWN are not the same: withdrawn often means never started.",
+    "A stop rate is not an efficacy signal and must not be read as one.",
+    "Not medical advice."
+  ],
+  "max_stop_rate_pct": 20.4,
+  "mean_stop_rate_pct": 16.2,
+  "medical_advice": false,
+  "min_stop_rate_pct": 12.3,
+  "n_agents": 25,
+  "query": {
+    "condition": "cancer",
+    "retrieved_at": "2026-12-04T00:25:12Z",
+    "source": "ClinicalTrials.gov API v2 (countTotal=true)",
+    "stop_statuses": [
+      "TERMINATED",
+      "WITHDRAWN"
+    ]
+  },
+  "ranked_by_stop_rate": [
+    {
+      "agent": "temsirolimus",
+      "n_completed": 382,
+      "n_stopped": 128,
+      "n_terminated": 101,
+      "n_trials": 627,
+      "n_withdrawn": 27,
+      "stop_rate_pct": 20.4
+    },
+    {
+      "agent": "sunitinib",
+      "n_completed": 347,
+      "n_stopped": 113,
+      "n_terminated": 96,
+      "n_trials": 572,
+      "n_withdrawn": 17,
+      "stop_rate_pct": 19.8
+    },
+    {
+      "agent": "atezolizumab",
+      "n_completed": 314,
+      "n_stopped": 185,
+      "n_terminated": 142,
+      "n_trials": 959,
+      "n_withdrawn": 43,
+      "stop_rate_pct": 19.3
+    },
+    {
+      "agent": "fludarabine",
+      "n_completed": 761,
+      "n_stopped": 414,
+      "n_terminated": 315,
+      "n_trials": 2178,
+      "n_withdrawn": 99,
+      "stop_rate_pct": 19.0
+    },
+    {
+      "agent": "bortezomib",
+      "n_completed": 554,
+      "n_stopped": 184,
+      "n_terminated": 145,
+      "n_trials": 1004,
+      "n_withdrawn": 39,
+      "stop_rate_pct": 18.3
+    },
+    {
+      "agent": "azacitidine",
+      "n_completed": 363,
+      "n_stopped": 191,
+      "n_terminated": 148,
+      "n_trials": 1056,
+      "n_withdrawn": 43,
+      "stop_rate_pct": 18.1
+    },
+    {
+      "agent": "sorafenib",
+      "n_completed": 508,
+      "n_stopped": 149,
+      "n_terminated": 119,
+      "n_trials": 832,
+      "n_withdrawn": 30,
+      "stop_rate_pct": 17.9
+    },
+    {
+      "agent": "nivolumab",
+      "n_completed": 730,
+      "n_stopped": 342,
+      "n_terminated": 255,
+      "n_trials": 1917,
+      "n_withdrawn": 87,
+      "stop_rate_pct": 17.8
+    },
+    {
+      "agent": "rituximab",
+      "n_completed": 923,
+      "n_stopped": 337,
+      "n_terminated": 260,
+      "n_trials": 1909,
+      "n_withdrawn": 77,
+      "stop_rate_pct": 17.7
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_completed": 834,
+      "n_stopped": 513,
+      "n_terminated": 387,
+      "n_trials": 2891,
+      "n_withdrawn": 126,
+      "stop_rate_pct": 17.7
+    },
+    {
+      "agent": "ipilimumab",
+      "n_completed": 402,
+      "n_stopped": 164,
+      "n_terminated": 126,
+      "n_trials": 937,
+      "n_withdrawn": 38,
+      "stop_rate_pct": 17.5
+    },
+    {
+      "agent": "everolimus",
+      "n_completed": 381,
+      "n_stopped": 114,
+      "n_terminated": 100,
+      "n_trials": 668,
+      "n_withdrawn": 14,
+      "stop_rate_pct": 17.1
+    },
+    {
+      "agent": "lenalidomide",
+      "n_completed": 518,
+      "n_stopped": 182,
+      "n_terminated": 142,
+      "n_trials": 1154,
+      "n_withdrawn": 40,
+      "stop_rate_pct": 15.8
+    },
+    {
+      "agent": "dexamethasone",
+      "n_completed": 1041,
+      "n_stopped": 356,
+      "n_terminated": 256,
+      "n_trials": 2314,
+      "n_withdrawn": 100,
+      "stop_rate_pct": 15.4
+    },
+    {
+      "agent": "docetaxel",
+      "n_completed": 1488,
+      "n_stopped": 469,
+      "n_terminated": 378,
+      "n_trials": 3085,
+      "n_withdrawn": 91,
+      "stop_rate_pct": 15.2
+    },
+    {
+      "agent": "gemcitabine",
+      "n_completed": 1529,
+      "n_stopped": 542,
+      "n_terminated": 417,
+      "n_trials": 3557,
+      "n_withdrawn": 125,
+      "stop_rate_pct": 15.2
+    },
+    {
+      "agent": "durvalumab",
+      "n_completed": 253,
+      "n_stopped": 130,
+      "n_terminated": 82,
+      "n_trials": 883,
+      "n_withdrawn": 48,
+      "stop_rate_pct": 14.7
+    },
+    {
+      "agent": "cyclophosphamide",
+      "n_completed": 2058,
+      "n_stopped": 708,
+      "n_terminated": 529,
+      "n_trials": 4834,
+      "n_withdrawn": 179,
+      "stop_rate_pct": 14.6
+    },
+    {
+      "agent": "bevacizumab",
+      "n_completed": 1285,
+      "n_stopped": 407,
+      "n_terminated": 316,
+      "n_trials": 2908,
+      "n_withdrawn": 91,
+      "stop_rate_pct": 14.0
+    },
+    {
+      "agent": "prednisone",
+      "n_completed": 625,
+      "n_stopped": 184,
+      "n_terminated": 131,
+      "n_trials": 1339,
+      "n_withdrawn": 53,
+      "stop_rate_pct": 13.7
+    },
+    {
+      "agent": "doxorubicin",
+      "n_completed": 1405,
+      "n_stopped": 387,
+      "n_terminated": 291,
+      "n_trials": 2867,
+      "n_withdrawn": 96,
+      "stop_rate_pct": 13.5
+    },
+    {
+      "agent": "carboplatin",
+      "n_completed": 1622,
+      "n_stopped": 568,
+      "n_terminated": 439,
+      "n_trials": 4255,
+      "n_withdrawn": 129,
+      "stop_rate_pct": 13.3
+    },
+    {
+      "agent": "cisplatin",
+      "n_completed": 1974,
+      "n_stopped": 648,
+      "n_terminated": 470,
+      "n_trials": 5051,
+      "n_withdrawn": 178,
+      "stop_rate_pct": 12.8
+    },
+    {
+      "agent": "paclitaxel",
+      "n_completed": 2144,
+      "n_stopped": 707,
+      "n_terminated": 523,
+      "n_trials": 5505,
+      "n_withdrawn": 184,
+      "stop_rate_pct": 12.8
+    },
+    {
+      "agent": "trastuzumab",
+      "n_completed": 686,
+      "n_stopped": 211,
+      "n_terminated": 167,
+      "n_trials": 1722,
+      "n_withdrawn": 44,
+      "stop_rate_pct": 12.3
+    }
+  ],
+  "usage_vs_rate_cross_check": {
+    "interpretation": "A correlation near zero between how often an agent is used and how often its trials stop means usage tells you nothing about reliability. A negative correlation means widely-tested agents stop LESS often \u2014 consistent with well-established agents having known-safe protocols and better-powered designs.",
+    "question": "WS24 ranked agents by stop COUNT and explicitly refused to call it a failure rate. Was that caution warranted?",
+    "spearman_total_trials_vs_stop_rate": -0.644
+  },
+  "what_this_is": "A real stop rate per agent: (TERMINATED + WITHDRAWN) / all registered cancer trials using that intervention. This is the denominator WS24 lacked.",
+  "what_this_is_NOT": "A failure rate in the sense a patient cares about. A trial can stop for accrual with the drug perfectly fine. Read each rate BESIDE the dominant stop reason from WS24. High rate + accrual reason means the field could not recruit; high rate + futility reason means something different."
+}
