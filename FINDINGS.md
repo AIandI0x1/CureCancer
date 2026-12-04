@@ -476,9 +476,21 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS24 | build a negative-results index for cancer trials | 600 studies, 89.0% with a stated stop reason; 55.3% operational vs 5.7% efficacy/futility |
 | WS25 | what is the real failure rate WS24 was missing? | 25 agents, stop rate 12.3–20.4% (mean 16.2%); usage vs rate Spearman **−0.644** |
 | WS26 | does stop rate depend on phase — and does it correct WS24? | **neither prediction held** — inverted U peaking at Phase 1 (18.7%); WS24's 5.7% futility is a **phase-composition artefact** (0.5% Phase 1 → 3.8% Phase 3) |
+| WS6 | does CTE brain tissue carry excess somatic mutation? | **answered in the literature** — *Science* 2025 (PMID 41166474) reports increased somatic SNVs in CTE neurons; data are controlled-access, so this repo cannot re-run it |
 
-The 21 rows above cover 25 workstream directories: `WS1–WS4` accounts for 4 and `WS5` for 2, the
-rest one each. There is no WS6 or WS18 directory.
+The 22 rows above cover 26 workstream directories: `WS1–WS4` accounts for 4 and `WS5` for 2, the
+rest one each. There is no WS18 directory.
+
+**One question in this repository was closed by someone else's paper, not by our analysis.** WS6
+found that `cte-and-cancer.md` still marked somatic mutation as *"Untested in CTE"* when Dong et al.,
+*Science* 2025;390(6772):eadu1351 (PMID 41166474) had already reported **increased somatic
+single-nucleotide variants in CTE neurons** — single-cell whole-genome sequencing, hundreds of
+neurons, prefrontal cortex, **15 CTE vs 4 RHI-without-CTE**. The RHI arm is the informative control:
+repetitive head impacts alone did not reproduce the signal. **This repository cannot re-run that
+analysis, and the blocker is access, not compute** — the reads sit behind NIAGADS NG00183 and dbGaP
+phs001485, while the code is public (Zenodo 15300743). Bulk RNA-seq cannot substitute: it sequences
+transcripts rather than the genome, RNA editing produces apparent variants that are not genomic, and
+germline variants dominate any bulk call set.
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.

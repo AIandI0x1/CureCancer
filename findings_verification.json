@@ -218,13 +218,18 @@
       "check": "FINDINGS states 10 of 27 reproduce, 4 byte-identical",
       "detail": false,
       "pass": false
+    },
+    {
+      "check": "FINDINGS records WS6: CTE somatic mutation answered, PMID 41166474",
+      "detail": true,
+      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 27255,
-  "document_sha256": "c625680d00dd6b27db26dccf586ccc163e26fbe41b88ee25c10f0a05497dfc06",
+  "document_bytes": 28419,
+  "document_sha256": "4f624ee17f5b0077e9e746889618c06a33a82f72d875b8ec9eccd4fce20a8571",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
-  "n_checks": 43,
-  "n_passed": 43
+  "n_checks": 44,
+  "n_passed": 44
 }
