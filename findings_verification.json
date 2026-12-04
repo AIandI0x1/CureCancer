@@ -213,13 +213,18 @@
       "check": "FINDINGS states the 2.1x gradient from reading strings",
       "detail": true,
       "pass": true
+    },
+    {
+      "check": "FINDINGS states 8 of 27 reproduce, not 4 of 4",
+      "detail": false,
+      "pass": false
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 26199,
-  "document_sha256": "c5dee7e4bae1ed374f444189ab143370b051367bf7ed13c3f5a63b4710195dd1",
+  "document_bytes": 26808,
+  "document_sha256": "02eac8ea05b354bf1bfd8c002c99eda67f71325810d3222e313fdf59de4de979",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
-  "n_checks": 42,
-  "n_passed": 42
+  "n_checks": 43,
+  "n_passed": 43
 }

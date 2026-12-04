@@ -366,27 +366,35 @@ pathway activity, and neither gate is a dose-response.
 
 ---
 
-## Part 2.6 — The workstreams actually reproduce
+## Part 2.6 — What actually reproduces, measured properly
 
-"Reproducible or it didn't happen" is this repository's second principle, so it was measured rather
-than assumed (WS19).
+"Reproducible or it didn't happen" is this repository's second principle. The first audit of it
+(WS19) covered 4 workstreams and its committed artifact **contradicted itself**: `runtime_summary`
+said `n_ran: 4, n_reproduced: 4` while `honesty_limitations` said *"It does not execute any
+workstream end to end."* Both cannot be true. The artifact had been hand-augmented.
 
-**Static finding: 0 of 4 original workstreams run on a bare host.** All four have an executable
-`run.sh`, a pinned `requirements.txt` and `SHA256SUMS.pinned`, but every one imports pandas/scipy
-plus one of lifelines, pyreadr or statsmodels.
+The audit was rebuilt to enforce the rule structurally — a `runtime_check` block carries `exit_code`
+**only** when a subprocess actually ran — and re-run across **all 27 workstreams**:
 
-**Runtime finding: install the pins and all four reproduce.**
+```
+n_workstreams 27 | n_ran 9 | n_reproduced 8 | n_diverged 1 | n_not_run 18
+n_failed_exit_code 0 | n_timed_out 0
+```
 
-| Workstream | Exit | Reproduction |
+| Outcome | Count | Which |
 |---|---|---|
-| ws1-mapt-idh-glioma | 0 | numerically exact (hr 0.83/0.95, n 615/198) |
-| ws2-pin1-depmap | 0 | **byte-identical** (empty `git diff`) |
-| ws3-cte-expression-search | 0 | **byte-identical** analysis (`h2_results.json`) |
-| ws4-pin1-single-nucleus | 0 | **byte-identical** after 22 GB download |
+| **byte-identical** | 1 | ws7-confounding-adjudication |
+| reproduced modulo a self-written wall-clock stamp | 7 | ws8, ws23–ws28 |
+| **ran but diverged** | 1 | ws13-novelty-audit |
+| not executed, with a real reason | 18 | 4 missing deps, 13 bulk downloads, 1 self-reference |
 
-Two READMEs were missing the install step and now carry it. ws3's `hits.json` legitimately varies
-between runs because it records a live GEO/Synapse search; the analysis downstream of it is
-byte-identical.
+**The divergence is correct, not a defect.** ws13 ran, exited 0, and did not reproduce because its
+artifact records live PubMed counts: *"counts drift as PubMed grows."* That is precisely the class of
+failure the old audit could not detect, because it never executed anything.
+
+**The honest headline is weaker than the old one, not stronger.** The old artifact implied 4 of 4
+reproduced. The truth is **8 of 27 reproduced, 18 could not be executed on this host, and 1 diverged
+for a documented reason.** Less flattering and more useful.
 
 ---
 
@@ -454,7 +462,7 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS15 | does C3orf38 survive expression | **refuted** |
 | WS16 | DPH6 in the tagraxofusp lineage | 2.37×, p=5.6e-09 |
 | WS17 | does dependency predict drug sensitivity | **the proxy failed** — NH125 null and opposite (p=0.16); 2 of 7 compounds significant, both pro-WS16 |
-| WS19 | do the workstreams actually reproduce? | **4 of 4 reproduce**, 3 byte-identically |
+| WS19 | do the workstreams actually reproduce? | **8 of 27 reproduce**; 18 not executable here; 1 diverges (live PubMed counts) |
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 | WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
 | WS22 | is the DPH6 enrichment gene-specific or pathway-level? | **gene-specific** — 90% survives pathway control |
