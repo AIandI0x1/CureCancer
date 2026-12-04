@@ -195,7 +195,7 @@
       "pass": true
     },
     {
-      "check": "FINDINGS says 23 workstreams",
+      "check": "FINDINGS says 25 workstreams",
       "detail": true,
       "pass": true
     },
@@ -203,13 +203,18 @@
       "check": "FINDINGS states no novel target produced",
       "detail": true,
       "pass": true
+    },
+    {
+      "check": "FINDINGS cites the WS24-26 trial-stop index",
+      "detail": true,
+      "pass": true
     }
   ],
   "created_at": "2026-12-03",
   "document": "FINDINGS.md",
-  "document_bytes": 21936,
-  "document_sha256": "9eaf1624db3568de9700cfcf7e5d018d48de66e4cf5c6f7f0c1cfa5f2ea3e029",
+  "document_bytes": 25096,
+  "document_sha256": "89fc20280b9c855a1a0a7c3af3c613c948d61e16c3c8c77af14e707f10034e03",
   "method": "each numeric claim in FINDINGS.md is recomputed from the committed JSON artifact it cites; citation claims audited for whether the source names a publication",
-  "n_checks": 40,
-  "n_passed": 40
+  "n_checks": 41,
+  "n_passed": 41
 }

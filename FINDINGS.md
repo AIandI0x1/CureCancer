@@ -2,8 +2,10 @@
 
 **What this repository has established, what it has refuted, and what remains open.**
 
-Last updated: 2026-12-03. Every number below is traceable to a committed script and a JSON artifact
-in `workstreams/`. Nothing here is a summary of intent; it is a summary of results.
+Last updated: 2026-12-04. Every number below is traceable to a committed JSON artifact in
+`workstreams/`. Nothing here is a summary of intent; it is a summary of results. One caveat on
+traceability: `findings_verification.json` is an output whose producer script is not committed, so
+its checks can be read but not re-run from this repository.
 
 **Not medical advice. No clinical implication. No drug, no therapy, no treatment recommendation.**
 
@@ -18,7 +20,8 @@ in `workstreams/`. Nothing here is a summary of intent; it is a summary of resul
 
 ## The one-paragraph version
 
-Twenty-three workstreams ran against public data. **Two hypotheses were tested and refuted** (PIN1 in
+Twenty-five workstream directories ran against public data (24 distinct workstream numbers — `ws5` has
+two directories). **Two hypotheses were tested and refuted** (PIN1 in
 CTE; C3orf38 in integrin signalling). **No lead survived.** The one candidate that came closest,
 **DPH6**, is a haematopoietic-enriched selective dependency in the diphthamide pathway — the same
 pathway an FDA-approved drug's payload requires — and it failed two of seven filters, including the
@@ -42,7 +45,14 @@ methods recover known biology.
 
 **The bottom line, stated without softening:** this repository has not produced a novel cancer
 target. It produced a reproducible pipeline, six refuted or retracted claims, and a set of
-measurements that agree with work published elsewhere. The DPH6 hypothesis in particular was
+measurements that agree with work published elsewhere.
+
+The most useful thing it produced is not in the target space at all. WS24-WS26 index **what cancer
+trials stop for**: 125,231 registered trials, 12.4% stop rate overall, peaking at Phase 1 (18.7%) and
+falling to 11.5% by Phase 3. Operational reasons — accrual and funding — dominate at every phase.
+Futility is 0.5% of Phase 1 stops and 3.8% of Phase 3 stops, so an aggregate futility figure is a
+phase-composition artefact. Two of WS24's headline numbers turned out to be aggregation artefacts,
+both caught by asking for the denominator. The DPH6 hypothesis in particular was
 published in *J Clin Invest* in 2019 and carried into a phase 1 trial (PMID 31437130). What is
 genuinely new here is the audit trail, not the biology.
 
@@ -112,20 +122,38 @@ dependency (33/82, p=1.2e-09); it has no validated mechanism.
 
 WS16 argued that DPH6 dependency implies an intact diphthamide pathway, which implies sensitivity
 to a diphtheria-toxin payload. That was reasoning from mechanism, and it was flagged as such.
-Tested against PRISM dose-response data using NH125 (annotated eEF2 inhibitor):
+Tested against PRISM dose-response data using NH125 (annotated eEF2 inhibitor) and a six-compound
+specificity panel.
 
-| Compound | AUC dep | AUC ind | difference | p |
-|---|---|---|---|---|
-| homoharringtonine | 0.580 | 0.613 | −0.033 | 1.3e-03 |
-| **NH125 (eEF2)** | 0.866 | 0.843 | **+0.023** | **0.16** |
-| puromycin | 0.731 | 0.742 | −0.010 | 0.21 |
-| cycloheximide | 0.773 | 0.782 | −0.009 | 0.35 |
+All seven compounds in the `specificity_panel` of `ws17_drug_proxy.json`, ordered by absolute AUC
+difference:
+
+| Compound | AUC dep | AUC ind | difference | p | n dep |
+|---|---|---|---|---|---|
+| homoharringtonine | 0.580 | 0.613 | −0.033 | **1.3e-03** | 120 |
+| bruceantin | 0.535 | 0.558 | **−0.023** | **0.038** | 45 |
+| **NH125 (eEF2)** | 0.866 | 0.843 | **+0.023** | **0.16** | 44 |
+| harringtonine | 0.743 | 0.759 | −0.016 | 0.083 | 45 |
+| puromycin | 0.731 | 0.742 | −0.010 | 0.21 | 42 |
+| cycloheximide | 0.773 | 0.782 | −0.009 | 0.35 | 42 |
+| emetine | 0.576 | 0.580 | −0.004 | 0.36 | 45 |
 
 **The eEF2 compound goes the wrong way** — DPH6-dependent lines are *less* sensitive — and it is not
-significant. The only significant hit is a general translation inhibitor with no eEF2 specificity.
+significant (p=0.16).
 
-**Verdict: the inferential bridge is removed.** "DPH6-dependent lines will be tagraxofusp-sensitive"
-is unsupported and must not be repeated as if it were.
+**Two hits reach p<0.05, not one.** Homoharringtonine (p=1.3e-03) and bruceantin (p=0.038) both
+clear the threshold, and both have a **negative** AUC difference: dependent lines are *more*
+sensitive, which is the direction WS16 predicted. The two are not equivalent evidence —
+homoharringtonine is the stronger and has the larger group (n=120 vs 45), while bruceantin sits just
+under the line and would not survive a correction for seven comparisons. But the honest reading is
+that the panel does not refute the WS16 direction; it fails to establish it.
+
+**Verdict: the proxy failed.** NH125 — the one compound annotated as an eEF2 inhibitor, and therefore
+the only one that could have tested the diphthamide mechanism — is null and points opposite to the
+hypothesis. The other six are general translation inhibitors with no eEF2 specificity, so their
+results cannot confirm or deny the mechanism either way. "DPH6-dependent lines will be
+tagraxofusp-sensitive" remains unsupported and must not be repeated as if it were — but that is a
+failure of the proxy to test the claim, not evidence that the claim is false.
 
 ---
 
@@ -394,8 +422,10 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 
 | Workstream | Question | Outcome |
 |---|---|---|
-| WS1–WS4 | tau/glioma, PIN1 DepMap, CTE expression | published, merged |
-| WS5 | does the CTE PIN1 decrease survive age and global shift? | **refuted** |
+| WS1–WS4 | tau/glioma, PIN1 DepMap, CTE expression (4 directories) | published, merged |
+| WS5 | does the CTE PIN1 decrease survive age and global shift? (2 directories) | **refuted** |
+| WS7 | is the contact-sport cancer signal biology or confounding? | **neither, as stated** — deficits confounded; the one estimate that survives adjudication points to **lower** risk |
+| WS8 | is the CTE filament cavity a p53 link? | **closed as stated** — open and unadvanced since 2019; p53 link has zero published support |
 | WS9 | rank selective dependencies | validated, **3 of 31** with a real citation (was claimed as 29/31) |
 | WS10 | assign to lineage | validated, HNF1B→kidney |
 | WS11 | therapeutic window | validated, NMNAT1→AML |
@@ -404,12 +434,18 @@ scored at its own 2nd percentile because it is higher elsewhere. Absolute TPM is
 | WS14 | what do the leads move with | DPH6→diphthamide complex |
 | WS15 | does C3orf38 survive expression | **refuted** |
 | WS16 | DPH6 in the tagraxofusp lineage | 2.37×, p=5.6e-09 |
-| WS17 | does dependency predict drug sensitivity | **refuted** |
+| WS17 | does dependency predict drug sensitivity | **the proxy failed** — NH125 null and opposite (p=0.16); 2 of 7 compounds significant, both pro-WS16 |
 | WS19 | do the workstreams actually reproduce? | **4 of 4 reproduce**, 3 byte-identically |
 | WS20 | who clears both mechanistic gates for a CD123/diphthamide therapy? | 15 of 510 lines |
 | WS21 | does the ranking replicate, and does DPH6 survive resampling? | ranking **yes** (+0.928); DPH6 rank **no**; DPH6 effect **yes** (CI 1.70–3.13) |
 | WS22 | is the DPH6 enrichment gene-specific or pathway-level? | **gene-specific** — 90% survives pathway control |
 | WS23 | is any of this actually novel? | **no** — all 7 "novel" genes have prior art; DPH6's hypothesis published 2019 |
+| WS24 | build a negative-results index for cancer trials | 600 studies, 89.0% with a stated stop reason; 55.3% operational vs 5.7% efficacy/futility |
+| WS25 | what is the real failure rate WS24 was missing? | 25 agents, stop rate 12.3–20.4% (mean 16.2%); usage vs rate Spearman **−0.644** |
+| WS26 | does stop rate depend on phase — and does it correct WS24? | **neither prediction held** — inverted U peaking at Phase 1 (18.7%); WS24's 5.7% futility is a **phase-composition artefact** (0.5% Phase 1 → 3.8% Phase 3) |
+
+The 21 rows above cover 25 workstream directories: `WS1–WS4` accounts for 4 and `WS5` for 2, the
+rest one each. There is no WS6 or WS18 directory.
 
 Every workstream directory contains its script, its JSON artifact, and a `run.sh` that reproduces
 the result from pinned public data.
