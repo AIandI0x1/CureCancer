@@ -5,8 +5,15 @@ That is the question cancer target discovery actually asks. A gene that kills ev
 pan-essential (a toxicity target); a gene that kills only some lines is a *selective* dependency,
 and that is where targets come from.
 
-Dataset: **DepMap Public 26Q3 Chronos gene effect**, 1,268 cell lines × 18,530 genes, from
-figshare article 35199892 (`gene_effect.csv`, SHA256 `e1fa03bf…`).
+Dataset: **DepMap Public 26Q3 Chronos gene effect**, 1,253 cell lines × 18,530 genes, from
+figshare article 35199892 (`gene_effect.csv`, 447,458,513 bytes, SHA256
+`bcdcd3c13574313e80e8875444ccbe4c5f52babe4ed9eafa99ee98c7231b2599`).
+
+**Correction (2026-12-04).** This line previously said **1,268** cell lines and cited SHA256
+`e1fa03bf…`. Both were wrong. 1,268 was the row count of a **corrupted download** that was caught and
+replaced; the verified file has 1,253 lines and hashes to `bcdcd3c1…`, which is the SHA the other
+eleven workstreams cite. The 1,268 figure is documented as discarded in `WS9-RESULT.md` line 100 —
+this README simply never got the correction.
 
 Full write-up: [`WS9-RESULT.md`](WS9-RESULT.md). Machine-readable: [`results_ranking.json`](results_ranking.json), [`results_validation.json`](results_validation.json).
 

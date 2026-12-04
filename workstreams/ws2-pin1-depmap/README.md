@@ -3,9 +3,10 @@
 Issue: #3 · Background: `research/notes/cte-and-cancer.md` (Pin1 theme). Not medical advice.
 
 ## Data (pinned) — and why not 26Q3
-- The issue asked for the newest public release (26Q3). From this analysis machine, the DepMap portal download API sits behind a human-verification page and the figshare API returned HTTP 403, so no 26Q3 file could be fetched without bypassing a bot check (not done).
+- The issue asked for the newest public release (26Q3). **At the time this workstream was written**, the DepMap portal download API sat behind a human-verification page and the figshare API returned HTTP 403, so no 26Q3 file could be fetched without bypassing a bot check (not done).
 - Used instead: **DepMap 22Q2** CRISPR gene effect (17,386 genes × 1,086 cell lines) and cell-line metadata, as redistributed by the Bioconductor `depmap` package on ExperimentHub (EH7554 `crispr_22Q2.rda`, EH7558 `metadata_22Q2.rda`). sha256 pinned in `SHA256SUMS.pinned`.
-- Rerunning on 26Q3 is the obvious next step once a sanctioned download path works.
+
+**Correction (2026-12-04): the 26Q3 blocker is gone.** Re-checked today: `api.figshare.com/v2/articles/35199892` returns **200** and `ndownloader.figshare.com/files/72158995` returns **302** (a redirect to the file). Eleven later workstreams in this repository download and verify 26Q3 from exactly that URL, with SHA256 `bcdcd3c13574313e80e8875444ccbe4c5f52babe4ed9eafa99ee98c7231b2599` (447,458,513 bytes). So this workstream's 22Q2 dataset is **outdated by choice of circumstance, not necessity** — rerunning it on 26Q3 is now a straightforward next step, and the blocker described above no longer applies.
 
 ## Reproduce
 ```
