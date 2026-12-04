@@ -1,0 +1,311 @@
+{
+  "by_agent_phase": [
+    {
+      "agent": "pembrolizumab",
+      "n_stopped": 10,
+      "n_terminated": 5,
+      "n_trials": 52,
+      "n_withdrawn": 5,
+      "phase": "EARLY_PHASE1",
+      "stop_rate_pct": 19.2
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_stopped": 230,
+      "n_terminated": 184,
+      "n_trials": 1042,
+      "n_withdrawn": 46,
+      "phase": "PHASE1",
+      "stop_rate_pct": 22.1
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_stopped": 339,
+      "n_terminated": 247,
+      "n_trials": 1709,
+      "n_withdrawn": 92,
+      "phase": "PHASE2",
+      "stop_rate_pct": 19.8
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_stopped": 36,
+      "n_terminated": 31,
+      "n_trials": 358,
+      "n_withdrawn": 5,
+      "phase": "PHASE3",
+      "stop_rate_pct": 10.1
+    },
+    {
+      "agent": "pembrolizumab",
+      "n_stopped": 1,
+      "n_terminated": 0,
+      "n_trials": 21,
+      "n_withdrawn": 1,
+      "phase": "PHASE4",
+      "stop_rate_pct": 4.8
+    },
+    {
+      "agent": "cisplatin",
+      "n_stopped": 5,
+      "n_terminated": 5,
+      "n_trials": 32,
+      "n_withdrawn": 0,
+      "phase": "EARLY_PHASE1",
+      "stop_rate_pct": 15.6
+    },
+    {
+      "agent": "cisplatin",
+      "n_stopped": 174,
+      "n_terminated": 125,
+      "n_trials": 906,
+      "n_withdrawn": 49,
+      "phase": "PHASE1",
+      "stop_rate_pct": 19.2
+    },
+    {
+      "agent": "cisplatin",
+      "n_stopped": 386,
+      "n_terminated": 283,
+      "n_trials": 2895,
+      "n_withdrawn": 103,
+      "phase": "PHASE2",
+      "stop_rate_pct": 13.3
+    },
+    {
+      "agent": "cisplatin",
+      "n_stopped": 125,
+      "n_terminated": 95,
+      "n_trials": 1210,
+      "n_withdrawn": 30,
+      "phase": "PHASE3",
+      "stop_rate_pct": 10.3
+    },
+    {
+      "agent": "cisplatin",
+      "n_stopped": 4,
+      "n_terminated": 4,
+      "n_trials": 70,
+      "n_withdrawn": 0,
+      "phase": "PHASE4",
+      "stop_rate_pct": 5.7
+    },
+    {
+      "agent": "temsirolimus",
+      "n_stopped": 3,
+      "n_terminated": 3,
+      "n_trials": 12,
+      "n_withdrawn": 0,
+      "phase": "EARLY_PHASE1",
+      "stop_rate_pct": 25.0
+    },
+    {
+      "agent": "temsirolimus",
+      "n_stopped": 66,
+      "n_terminated": 48,
+      "n_trials": 303,
+      "n_withdrawn": 18,
+      "phase": "PHASE1",
+      "stop_rate_pct": 21.8
+    },
+    {
+      "agent": "temsirolimus",
+      "n_stopped": 71,
+      "n_terminated": 58,
+      "n_trials": 330,
+      "n_withdrawn": 13,
+      "phase": "PHASE2",
+      "stop_rate_pct": 21.5
+    },
+    {
+      "agent": "temsirolimus",
+      "n_stopped": 6,
+      "n_terminated": 4,
+      "n_trials": 44,
+      "n_withdrawn": 2,
+      "phase": "PHASE3",
+      "stop_rate_pct": 13.6
+    },
+    {
+      "agent": "temsirolimus",
+      "n_stopped": 2,
+      "n_terminated": 2,
+      "n_trials": 10,
+      "n_withdrawn": 0,
+      "phase": "PHASE4",
+      "stop_rate_pct": 20.0
+    },
+    {
+      "agent": "trastuzumab",
+      "n_stopped": 4,
+      "n_terminated": 2,
+      "n_trials": 13,
+      "n_withdrawn": 2,
+      "phase": "EARLY_PHASE1",
+      "stop_rate_pct": 30.8
+    },
+    {
+      "agent": "trastuzumab",
+      "n_stopped": 66,
+      "n_terminated": 52,
+      "n_trials": 345,
+      "n_withdrawn": 14,
+      "phase": "PHASE1",
+      "stop_rate_pct": 19.1
+    },
+    {
+      "agent": "trastuzumab",
+      "n_stopped": 140,
+      "n_terminated": 111,
+      "n_trials": 961,
+      "n_withdrawn": 29,
+      "phase": "PHASE2",
+      "stop_rate_pct": 14.6
+    },
+    {
+      "agent": "trastuzumab",
+      "n_stopped": 24,
+      "n_terminated": 19,
+      "n_trials": 288,
+      "n_withdrawn": 5,
+      "phase": "PHASE3",
+      "stop_rate_pct": 8.3
+    },
+    {
+      "agent": "trastuzumab",
+      "n_stopped": 2,
+      "n_terminated": 2,
+      "n_trials": 26,
+      "n_withdrawn": 0,
+      "phase": "PHASE4",
+      "stop_rate_pct": 7.7
+    }
+  ],
+  "by_phase": [
+    {
+      "agent": "ALL",
+      "futility_rate_of_all_trials_pct": 0.2,
+      "futility_share_of_stops_pct": 1.2,
+      "n_futility": 4,
+      "n_stopped": 330,
+      "n_terminated": 207,
+      "n_trials": 1974,
+      "n_withdrawn": 123,
+      "phase": "EARLY_PHASE1",
+      "stop_rate_pct": 16.7
+    },
+    {
+      "agent": "ALL",
+      "futility_rate_of_all_trials_pct": 0.1,
+      "futility_share_of_stops_pct": 0.5,
+      "n_futility": 26,
+      "n_stopped": 4748,
+      "n_terminated": 3694,
+      "n_trials": 25375,
+      "n_withdrawn": 1054,
+      "phase": "PHASE1",
+      "stop_rate_pct": 18.7
+    },
+    {
+      "agent": "ALL",
+      "futility_rate_of_all_trials_pct": 0.24,
+      "futility_share_of_stops_pct": 1.4,
+      "n_futility": 95,
+      "n_stopped": 6830,
+      "n_terminated": 5173,
+      "n_trials": 40300,
+      "n_withdrawn": 1657,
+      "phase": "PHASE2",
+      "stop_rate_pct": 16.9
+    },
+    {
+      "agent": "ALL",
+      "futility_rate_of_all_trials_pct": 0.44,
+      "futility_share_of_stops_pct": 3.8,
+      "n_futility": 49,
+      "n_stopped": 1285,
+      "n_terminated": 1020,
+      "n_trials": 11132,
+      "n_withdrawn": 265,
+      "phase": "PHASE3",
+      "stop_rate_pct": 11.5
+    },
+    {
+      "agent": "ALL",
+      "futility_rate_of_all_trials_pct": 0.04,
+      "futility_share_of_stops_pct": 0.3,
+      "n_futility": 1,
+      "n_stopped": 295,
+      "n_terminated": 208,
+      "n_trials": 2628,
+      "n_withdrawn": 87,
+      "phase": "PHASE4",
+      "stop_rate_pct": 11.2
+    }
+  ],
+  "futility_by_phase": [
+    {
+      "n_futility": 4,
+      "phase": "EARLY_PHASE1"
+    },
+    {
+      "n_futility": 26,
+      "phase": "PHASE1"
+    },
+    {
+      "n_futility": 95,
+      "phase": "PHASE2"
+    },
+    {
+      "n_futility": 49,
+      "phase": "PHASE3"
+    },
+    {
+      "n_futility": 1,
+      "phase": "PHASE4"
+    }
+  ],
+  "honest_limitations": [
+    "Phase is a registry field and is sometimes missing or mislabelled; trials with no phase are excluded from the per-phase rows but included in ALL.",
+    "EARLY_PHASE1 and PHASE1 are separate registry values; some analyses merge them.",
+    "The per-agent-within-phase cells get small fast, so those rates are noisy and should not be ranked.",
+    "Registered trials only; the registry's intervention field is free text.",
+    "A stop rate is not an efficacy signal \u2014 read it beside the stop-reason distribution from WS24.",
+    "Not medical advice."
+  ],
+  "medical_advice": false,
+  "overall": {
+    "agent": "ALL",
+    "n_stopped": 15528,
+    "n_terminated": 11355,
+    "n_trials": 125231,
+    "n_withdrawn": 4173,
+    "phase": "ALL",
+    "stop_rate_pct": 12.4
+  },
+  "phase1_share_of_measured_pct": 33.6,
+  "phase_shape": "not monotone \u2014 neither simple prediction held",
+  "prediction_b_test": "Prediction (b) said futility concentrates in later phases. The futility SHARE of stops and the futility RATE per phase are in by_phase as futility_share_of_stops_pct and futility_rate_of_all_trials_pct. Note the absolute futility counts are small (4-95 per phase), so shares are noisy.",
+  "predictions_written_before_the_data": {
+    "(a)_falls_with_phase": "Later-phase trials are better resourced and better powered; a Phase III that reaches accrual usually finishes.",
+    "(b)_rises_with_phase": "Phase III is where futility actually gets called. Phase I almost never fails on efficacy because it is not testing efficacy. If this holds, WS24's 5.7% futility figure is a phase-composition artefact.",
+    "which_held": "not monotone \u2014 neither simple prediction held"
+  },
+  "query": {
+    "condition": "cancer",
+    "phases": [
+      "EARLY_PHASE1",
+      "PHASE1",
+      "PHASE2",
+      "PHASE3",
+      "PHASE4"
+    ],
+    "retrieved_at": "2026-12-04T00:37:25Z",
+    "source": "ClinicalTrials.gov API v2 (countTotal=true, AREA[Phase] filter)",
+    "stop_statuses": [
+      "TERMINATED",
+      "WITHDRAWN"
+    ]
+  },
+  "what_this_is": "Stop rate (terminated + withdrawn over all registered trials) split by trial phase, so the phase effect can be separated from the agent effect."
+}
