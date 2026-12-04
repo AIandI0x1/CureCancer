@@ -50,9 +50,15 @@ measurements that agree with work published elsewhere.
 The most useful thing it produced is not in the target space at all. WS24-WS26 index **what cancer
 trials stop for**: 125,231 registered trials, 12.4% stop rate overall, peaking at Phase 1 (18.7%) and
 falling to 11.5% by Phase 3. Operational reasons — accrual and funding — dominate at every phase.
-Futility is 0.5% of Phase 1 stops and 3.8% of Phase 3 stops, so an aggregate futility figure is a
-phase-composition artefact. Two of WS24's headline numbers turned out to be aggregation artefacts,
-both caught by asking for the denominator. The DPH6 hypothesis in particular was
+Futility is rare at every phase — roughly 0.2–0.5% of trials — and somewhat more common in Phase 3
+than Phase 1, by a factor of about 1.3–1.5× (WS27). WS26 first reported that gradient as 7.6×, but
+that was **vocabulary drift**: Phase 1 sponsors write "lack of efficacy" (75 trials) far more often
+than "futility" (26), while Phase 3 sponsors do the reverse. Measuring the concept across six
+phrasings collapsed the gradient to 1.4×.
+
+So **three of WS24's headline numbers turned out to be aggregation artefacts**, each caught by asking
+what the measurement actually measured: the count ranking (usage-weighted, ρ=+0.024 against the real
+rate), the futility share (phase-weighted), and then the phase gradient itself (keyword-weighted). The DPH6 hypothesis in particular was
 published in *J Clin Invest* in 2019 and carried into a phase 1 trial (PMID 31437130). What is
 genuinely new here is the audit trail, not the biology.
 
