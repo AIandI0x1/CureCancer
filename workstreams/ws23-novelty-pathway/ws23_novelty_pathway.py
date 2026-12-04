@@ -53,7 +53,13 @@ UA = "curecancer-novelty-audit/2.0"
 GENES = {
     "DPH6": "diphthamide",
     "DPH3": "diphthamide",
-    "C3orf38": "C3orf38",
+    # C3orf38 has NO defined pathway in the literature. Three papers mention it
+    # (PMID 36003381 TMB risk model, 34139469 ketogenic-diet methylome,
+    # 19347865 older) and none assigns it to a pathway or process. Mapping it to
+    # its own symbol made the "pathway" query a byte-for-byte duplicate of the
+    # gene query, so the pathway arm carried no independent information. None
+    # means the pathway arm is skipped and the verdict says so.
+    "C3orf38": None,
     "DARS2": "aspartyl-tRNA synthetase",
     "ATP1B3": "Na/K-ATPase",
     "KNTC1": "kinetochore",
@@ -91,14 +97,36 @@ def main() -> int:
     results = []
 
     for gene, pathway in GENES.items():
+        # The therapy arm asks whether the PATHWAY has been used as a therapeutic
+        # mechanism, so it must search the pathway term, not the gene symbol.
+        # Narrowing it to the gene (DPH6 AND toxin...) drops the count from 125 to
+        # 4 and hides exactly the literature this arm exists to find.
+        therapy_term = pathway if pathway else gene
         queries = {
             "narrow": f'{gene} AND (dependency OR essential OR CRISPR) AND cancer',
-            "pathway": f'{pathway} AND (dependency OR essential) AND cancer',
-            "therapy": f'{pathway} AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)',
+            "therapy": f'{therapy_term} AND (toxin OR immunotoxin OR tagraxofusp OR ADPRT)',
         }
+        if pathway:
+            queries["pathway"] = f'{pathway} AND (dependency OR essential) AND cancer'
+        else:
+            # No pathway term: record the skip explicitly instead of silently
+            # running the gene symbol again under the "pathway" label.
+            queries["pathway"] = None
         entry = {"gene": gene, "pathway": pathway, "queries": {}}
         print(f"\n=== {gene} (pathway: {pathway}) ===")
         for scope, term in queries.items():
+            if term is None:
+                # The pathway arm was deliberately skipped: this gene has no
+                # defined pathway, so there is no term to search. Record the skip
+                # rather than running the gene symbol under a misleading label.
+                entry["queries"][scope] = {
+                    "term": None,
+                    "skipped": True,
+                    "reason": "no pathway defined for this gene in the literature",
+                    "count": None,
+                }
+                print(f"  {scope:8} SKIPPED (no pathway defined)")
+                continue
             try:
                 count, ids = esearch(term)
             except Exception as e:
@@ -128,7 +156,27 @@ def main() -> int:
         path = entry["queries"].get("pathway", {}).get("count", 0)
         therapy = entry["queries"].get("therapy", {}).get("count", 0)
 
-        if narrow == 0 and path == 0 and therapy == 0:
+        no_pathway = entry["pathway"] is None
+
+        if no_pathway:
+            # There is no pathway term to test, so the pathway arm cannot
+            # contribute. The verdict rests on the gene and therapy arms alone,
+            # and it must say that the pathway question was never asked rather
+            # than implying it was answered.
+            if narrow == 0 and therapy == 0:
+                verdict = "NO PATHWAY DEFINED — GENE ARM ONLY"
+                note = ("this gene has no defined pathway in the literature, so the "
+                        "pathway query was skipped rather than run against the gene "
+                        "symbol again. Both remaining arms are empty, but that is a "
+                        "weaker statement than NOVEL: the pathway question is "
+                        "unanswered, not answered negatively.")
+            else:
+                verdict = "NO PATHWAY DEFINED — GENE ARM HAS HITS"
+                note = ("this gene has no defined pathway, so the pathway query was "
+                        "skipped. The gene arm returned hits, but a hit is not "
+                        "automatically a dependency study — check the titles before "
+                        "reading this as prior art.")
+        elif narrow == 0 and path == 0 and therapy == 0:
             verdict = "NOVEL"
             note = "no prior art at gene, pathway, or therapeutic level"
         elif narrow == 0 and (path > 0 or therapy > 0):
@@ -138,7 +186,9 @@ def main() -> int:
                     "pathway-level claim is not novel.")
         else:
             verdict = "PRIOR ART"
-            note = "the gene symbol itself returns dependency literature"
+            note = ("the gene symbol itself returns hits. Whether those hits are "
+                    "dependency studies must be read from the titles, not assumed "
+                    "from the count.")
 
         entry["verdict"] = verdict
         entry["note"] = note

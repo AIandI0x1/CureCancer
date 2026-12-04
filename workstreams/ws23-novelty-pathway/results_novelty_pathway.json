@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T21:40:18Z",
+  "checked_at": "2026-12-04T03:28:34Z",
   "honest_limitations": [
     "PubMed abstracts only; a paper that discusses the pathway without naming it in the abstract is still missed.",
     "Counts are not relevance: a hit may be tangential, and a zero may reflect indexing rather than absence.",
@@ -156,7 +156,7 @@
     },
     {
       "gene": "DPH3",
-      "note": "the gene symbol itself returns dependency literature",
+      "note": "the gene symbol itself returns hits. Whether those hits are dependency studies must be read from the titles, not assumed from the count.",
       "pathway": "diphthamide",
       "queries": {
         "narrow": {
@@ -308,8 +308,8 @@
     },
     {
       "gene": "C3orf38",
-      "note": "the gene symbol itself returns dependency literature",
-      "pathway": "C3orf38",
+      "note": "this gene has no defined pathway, so the pathway query was skipped. The gene arm returned hits, but a hit is not automatically a dependency study \u2014 check the titles before reading this as prior art.",
+      "pathway": null,
       "queries": {
         "narrow": {
           "count": 1,
@@ -324,16 +324,10 @@
           ]
         },
         "pathway": {
-          "count": 1,
-          "term": "C3orf38 AND (dependency OR essential) AND cancer",
-          "top_titles": [
-            {
-              "date": "2022",
-              "journal": "Front Immunol",
-              "pmid": "36003381",
-              "title": "A novel tumor mutational burden-based risk model predicts prognosis and correlates with immune infiltration in ovarian cancer."
-            }
-          ]
+          "count": null,
+          "reason": "no pathway defined for this gene in the literature",
+          "skipped": true,
+          "term": null
         },
         "therapy": {
           "count": 0,
@@ -341,11 +335,11 @@
           "top_titles": []
         }
       },
-      "verdict": "PRIOR ART"
+      "verdict": "NO PATHWAY DEFINED \u2014 GENE ARM HAS HITS"
     },
     {
       "gene": "DARS2",
-      "note": "the gene symbol itself returns dependency literature",
+      "note": "the gene symbol itself returns hits. Whether those hits are dependency studies must be read from the titles, not assumed from the count.",
       "pathway": "aspartyl-tRNA synthetase",
       "queries": {
         "narrow": {
@@ -449,7 +443,7 @@
     },
     {
       "gene": "ATP1B3",
-      "note": "the gene symbol itself returns dependency literature",
+      "note": "the gene symbol itself returns hits. Whether those hits are dependency studies must be read from the titles, not assumed from the count.",
       "pathway": "Na/K-ATPase",
       "queries": {
         "narrow": {
@@ -625,7 +619,7 @@
     },
     {
       "gene": "KNTC1",
-      "note": "the gene symbol itself returns dependency literature",
+      "note": "the gene symbol itself returns hits. Whether those hits are dependency studies must be read from the titles, not assumed from the count.",
       "pathway": "kinetochore",
       "queries": {
         "narrow": {
@@ -819,7 +813,7 @@
     },
     {
       "gene": "CENPP",
-      "note": "the gene symbol itself returns dependency literature",
+      "note": "the gene symbol itself returns hits. Whether those hits are dependency studies must be read from the titles, not assumed from the count.",
       "pathway": "centromere",
       "queries": {
         "narrow": {
@@ -991,7 +985,7 @@
   "source": "NCBI PubMed E-utilities",
   "verdicts": {
     "ATP1B3": "PRIOR ART",
-    "C3orf38": "PRIOR ART",
+    "C3orf38": "NO PATHWAY DEFINED \u2014 GENE ARM HAS HITS",
     "CENPP": "PRIOR ART",
     "DARS2": "PRIOR ART",
     "DPH3": "PRIOR ART",

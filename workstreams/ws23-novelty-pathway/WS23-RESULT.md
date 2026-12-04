@@ -46,7 +46,25 @@ found nothing."
 | KNTC1 | 8 | 769 | 67 | PRIOR ART |
 | CENPP | 4 | 1246 | 165 | PRIOR ART |
 
-**Not one of the seven is novel.** WS13's list of "novel after reading titles" is empty in substance.
+**Six of the seven are prior art. The seventh cannot be tested, and saying so is the honest verdict.**
+
+A reviewer caught that C3orf38's "pathway" was mapped to `C3orf38` — its own gene symbol — so the pathway query
+was a byte-for-byte duplicate of the gene query and carried no independent information. Its single hit
+(PMID 36003381) is the TMB risk model that WS13 itself classified as **TANGENTIAL, not a dependency study**.
+The old code nevertheless returned `PRIOR ART` with the note *"the gene symbol itself returns dependency
+literature"*, which the artifact's own `top_titles` refute.
+
+**C3orf38 has no defined pathway.** Three papers mention it (PMID 36003381 TMB risk model, 34139469
+ketogenic-diet methylome, 19347865 older) and none assigns it to a pathway or process. The mapping is now
+`None`, the pathway arm is **skipped and recorded as skipped**, and the verdict reads:
+
+> **NO PATHWAY DEFINED — GENE ARM HAS HITS**
+
+That is deliberately weaker than `NOVEL`: the pathway question is *unanswered*, not answered negatively.
+The old `PRIOR ART` label overreached in the other direction, on evidence that did not support it.
+
+The other six verdicts are unchanged and their counts reproduce exactly: DPH6 0/11/125, DPH3 1/11/125,
+DARS2 3/1/9, ATP1B3 5/478/1183, KNTC1 8/769/67, CENPP 4/1246/165.
 
 ## The paper that ends the DPH6 thread
 
