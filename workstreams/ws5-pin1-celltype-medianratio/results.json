@@ -1,0 +1,790 @@
+{
+ "gse157330_stage_trend_rerun": {
+  "age_confounding": {
+   "corr_stage_age": 0.6055576454999473,
+   "corr_stage_rin": -0.14766147731159887,
+   "mean_age_by_stage": {
+    "CTE_mild": 52.84615384615385,
+    "CTE_severe": 74.69811320754717,
+    "RHI": 49.1
+   },
+   "r2_stage_on_age_rin": 0.3668000095910279,
+   "vif_stage": 1.5792798723103558
+  },
+  "assay": "bulk RNA-seq, HTSeq counts",
+  "covariate_cascade": [
+   {
+    "covariates": [
+     "intercept",
+     "stage"
+    ],
+    "dof": 74,
+    "frac_genes_p_lt_0.05": 0.40179307002665376,
+    "model": "stage only",
+    "n_genes_q_lt_0.05": 5026,
+    "pin1_beta_stage": -0.5249181252921745,
+    "pin1_p": 0.000312390564841003,
+    "pin1_q_bh": 0.00810184078420053,
+    "pin1_se": 0.14561633967653143
+   },
+   {
+    "covariates": [
+     "intercept",
+     "stage",
+     "age"
+    ],
+    "dof": 73,
+    "frac_genes_p_lt_0.05": 0.1130603343833293,
+    "model": "stage + age",
+    "n_genes_q_lt_0.05": 1,
+    "pin1_beta_stage": -0.18974772107967577,
+    "pin1_p": 0.27123928825650157,
+    "pin1_q_bh": 0.7106428025867076,
+    "pin1_se": 0.17246451864171236
+   },
+   {
+    "covariates": [
+     "intercept",
+     "stage",
+     "rin"
+    ],
+    "dof": 73,
+    "frac_genes_p_lt_0.05": 0.3468378967773201,
+    "model": "stage + rin",
+    "n_genes_q_lt_0.05": 3257,
+    "pin1_beta_stage": -0.46577122932005033,
+    "pin1_p": 0.0009259305357695036,
+    "pin1_q_bh": 0.01702903440784644,
+    "pin1_se": 0.14062647288295294
+   },
+   {
+    "covariates": [
+     "intercept",
+     "stage",
+     "batch_B2",
+     "batch_B3",
+     "batch_B4"
+    ],
+    "dof": 71,
+    "frac_genes_p_lt_0.05": 0.3795977707778047,
+    "model": "stage + batch",
+    "n_genes_q_lt_0.05": 4027,
+    "pin1_beta_stage": -0.5071231711279871,
+    "pin1_p": 0.0006200227295315441,
+    "pin1_q_bh": 0.01383153407987396,
+    "pin1_se": 0.14816462020904106
+   },
+   {
+    "covariates": [
+     "intercept",
+     "stage",
+     "age",
+     "rin"
+    ],
+    "dof": 72,
+    "frac_genes_p_lt_0.05": 0.13869638962927067,
+    "model": "stage + age + rin",
+    "n_genes_q_lt_0.05": 15,
+    "pin1_beta_stage": -0.19461227891608293,
+    "pin1_p": 0.24548482763302992,
+    "pin1_q_bh": 0.6329032550395016,
+    "pin1_se": 0.16756894300422587
+   },
+   {
+    "covariates": [
+     "intercept",
+     "stage",
+     "age",
+     "rin",
+     "batch_B2",
+     "batch_B3",
+     "batch_B4"
+    ],
+    "dof": 69,
+    "frac_genes_p_lt_0.05": 0.13525563363217835,
+    "model": "stage + age + rin + batch",
+    "n_genes_q_lt_0.05": 0,
+    "pin1_beta_stage": -0.18876871052611155,
+    "pin1_p": 0.2687573882447901,
+    "pin1_q_bh": 0.6538326699400193,
+    "pin1_se": 0.17068795956387736
+   }
+  ],
+  "dataset": "GSE157330",
+  "genome_wide_context_full_model": {
+   "frac_genes_beta_negative": 0.5218803004603828,
+   "frac_genes_p_lt_0.05": 0.13525563363217835,
+   "median_beta_all_genes": -0.007089372136698292,
+   "n_genes_beta_negative": 10769,
+   "n_genes_q_lt_0.05": 0
+  },
+  "honesty_limitations": [
+   "GSE157330 has NO healthy control group: RHI donors are the lowest stage, not controls.",
+   "A significant negative stage trend would be consistent with, not identical to, the WS3/WS4 CTE-vs-control PIN1 decrease.",
+   "Stage is confounded with AT8 tau burden by construction; the trend cannot separate severity from exposure.",
+   "Bulk tissue: cell-composition shifts between stages can move a gene without any per-cell change.",
+   "Age and stage are correlated (r=0.61); the age-adjusted estimate is the defensible one, and it is null here."
+  ],
+  "n_by_stage": {
+   "CTE_mild(1)": 13,
+   "CTE_severe(2)": 53,
+   "RHI(0)": 10
+  },
+  "n_genes_tested": 20635,
+  "n_samples": 76,
+  "normalisation": "median-ratio size factors, then log2(CPM+1)",
+  "pin1_full_model": {
+   "beta_stage": -0.18876871052611155,
+   "by_stage": {
+    "CTE_mild": {
+     "mean_age": 52.84615384615385,
+     "mean_log2cpm": 7.7908951308134515,
+     "median_log2cpm": 7.869428410699644,
+     "n": 13
+    },
+    "CTE_severe": {
+     "mean_age": 74.69811320754717,
+     "mean_log2cpm": 6.561871509795309,
+     "median_log2cpm": 6.432453676973118,
+     "n": 53
+    },
+    "RHI": {
+     "mean_age": 49.1,
+     "mean_log2cpm": 7.280955682975628,
+     "median_log2cpm": 7.399172831447165,
+     "n": 10
+    }
+   },
+   "ci95": [
+    -0.5233171112713112,
+    0.1457796902190881
+   ],
+   "covariate_coefficients": {
+    "age": -0.019285606514779667,
+    "batch_B2": -0.255486144510839,
+    "batch_B3": -0.10666360752636116,
+    "batch_B4": 0.021966132932011894,
+    "intercept": 7.491174394914287,
+    "rin": 0.16756991676963615,
+    "stage": -0.18876871052611155
+   },
+   "covariates": [
+    "intercept",
+    "stage",
+    "age",
+    "rin",
+    "batch_B2",
+    "batch_B3",
+    "batch_B4"
+   ],
+   "dof": 69,
+   "gene_id": "ENSG00000127445.14",
+   "model": "stage + age + rin + batch",
+   "n_permutations": 10000,
+   "p": 0.2687573882447901,
+   "percentile_abs_beta": 15.619093772716258,
+   "percentile_beta_most_negative_first": 7.477586624666828,
+   "permutation_p": 0.1795,
+   "q_bh": 0.6538326699400193,
+   "se": 0.17068795956387736,
+   "t": -1.1059286841815443
+  },
+  "pmid": "36895005",
+  "stage_coding": {
+   "CTE_mild": 1,
+   "CTE_severe": 2,
+   "RHI": 0
+  },
+  "tissue": "prefrontal cortex (BA9)",
+  "upstream_adjustment_audit": {
+   "consequence": "The WS3/WS4 CTE-vs-control PIN1 decrease was not adjusted for age. In this cohort age differs by ~25 years between the lowest and highest stage, so an unadjusted PIN1 decrease is not separable from an age effect without the covariate model reported here.",
+   "ws3_test_h2_py_adjustment": "adjusted for neuronal-marker score only (composition), not age",
+   "ws4_analyze_py_age_handling": "none found (grep for age|covar|adjust|confound|rin|batch returns zero matches in workstreams/ws4-pin1-single-nucleus/analyze.py)"
+  }
+ },
+ "gse261807_celltype_medianratio": {
+  "Astrocyte": {
+   "bh_q_matched_null": 0.32558139534883723,
+   "bh_q_permutation": 0.17473252674732528,
+   "bh_q_qpois_library_offset": 0.0673488906971369,
+   "bh_q_qpois_median_ratio": 0.16501033684182242,
+   "bh_q_welch": 0.1453740452717222,
+   "donors_excluded_lt_min_nuclei": [],
+   "genome_wide_context": {
+    "frac_genes_welch_p_lt_0.05": 0.14749137565817347,
+    "median_log2RR_all_genes": -0.09510887747687669,
+    "n_genes_bh_q_lt_0.05": 0,
+    "pin1_percentile_most_decreased_first_all_genes": 20.522907462325243
+   },
+   "log2RR_median_ratio_welch": -0.3643179288397169,
+   "matched_null": {
+    "expression_decile": 4,
+    "n_genes_in_expression_band": 1652,
+    "n_genes_matched": 1444,
+    "p_lower_tail": 0.2041522491349481,
+    "p_two_sided": 0.23875432525951557,
+    "p_two_sided_expression_band_only": 0.2837265577737447,
+    "pin1_percentile_most_decreased_first": 20.3601108033241,
+    "rule": "genes in PIN1 baseline-expression decile (mean median-ratio log2CPM across CTE+Control donors) with across-donor SD within [0.5x, 2x] of PIN1"
+   },
+   "n_donors_CTE": 11,
+   "n_donors_Control": 8,
+   "n_donors_used_for_size_factors": 28,
+   "n_genes_tested": 16523,
+   "n_permutations": 10000,
+   "nuclei_by_donor": {
+    "GSM8152382_S1_CTE": 222,
+    "GSM8152383_S2_CTE": 2704,
+    "GSM8152384_S3_RHI": 616,
+    "GSM8152385_S4_CTE": 282,
+    "GSM8152386_S5_RHI": 1141,
+    "GSM8152387_S7_CTE": 380,
+    "GSM8152388_S8_Control": 1007,
+    "GSM8152389_S9_Control": 1224,
+    "GSM8152390_S11_RHI": 2096,
+    "GSM8152391_S12_RHI": 1731,
+    "GSM8152392_S14_Control": 744,
+    "GSM8152393_S15_Control": 952,
+    "GSM8152394_S16_CTE": 1111,
+    "GSM8152395_S17_CTE": 318,
+    "GSM8152396_S18_Control": 958,
+    "GSM8152397_S19_RHI": 174,
+    "GSM8152398_S20_CTE": 1941,
+    "GSM8152399_S22_RHI": 435,
+    "GSM8152400_S23_CTE": 733,
+    "GSM8152401_S24_Control": 1209,
+    "GSM8152402_S26_CTE": 198,
+    "GSM8152403_S27_Control": 1765,
+    "GSM8152404_S28_RHI": 544,
+    "GSM8152405_S30_CTE": 217,
+    "GSM8152406_S31_Control": 1802,
+    "GSM8152407_S32_RHI": 1942,
+    "GSM8152408_S34_CTE": 2504,
+    "GSM8152409_S35_RHI": 752
+   },
+   "permutation_p": 0.10918908109189081,
+   "pin1_mean_log2cpm_CTE": 3.7183745397644374,
+   "pin1_mean_log2cpm_Control": 4.082692468604154,
+   "qpois_library_offset_uncorrected": {
+    "ci95": [
+     -0.8140233419968621,
+     0.028068586920840893
+    ],
+    "dispersion": 9.117457322267203,
+    "log2RR": -0.3929773775380106,
+    "p": 0.0673488906971369,
+    "se_log2": 0.21481936962186302
+   },
+   "qpois_median_ratio_offset": {
+    "ci95": [
+     -0.6172747529314812,
+     0.10537048135208954
+    ],
+    "dispersion": 6.7143660668128575,
+    "log2RR": -0.25595213578969583,
+    "p": 0.16501033684182242,
+    "se_log2": 0.1843482740519313
+   },
+   "size_factors_median_ratio": {
+    "GSM8152382_S1_CTE": 0.37533925437204,
+    "GSM8152383_S2_CTE": 5.643053132575591,
+    "GSM8152384_S3_RHI": 0.4921311217576226,
+    "GSM8152385_S4_CTE": 0.6035700738951058,
+    "GSM8152386_S5_RHI": 1.0724599544963844,
+    "GSM8152387_S7_CTE": 1.005036427543363,
+    "GSM8152388_S8_Control": 3.2239603240083694,
+    "GSM8152389_S9_Control": 1.1019361562967844,
+    "GSM8152390_S11_RHI": 3.82013608883187,
+    "GSM8152391_S12_RHI": 2.197579340204168,
+    "GSM8152392_S14_Control": 0.6324350148099718,
+    "GSM8152393_S15_Control": 0.7475867771808441,
+    "GSM8152394_S16_CTE": 1.2611401497008508,
+    "GSM8152395_S17_CTE": 0.45706494951064364,
+    "GSM8152396_S18_Control": 0.6581066592277921,
+    "GSM8152397_S19_RHI": 0.2949183860604878,
+    "GSM8152398_S20_CTE": 1.857646692400223,
+    "GSM8152399_S22_RHI": 0.6918057580586071,
+    "GSM8152400_S23_CTE": 1.8503316610606924,
+    "GSM8152401_S24_Control": 1.5511169892245078,
+    "GSM8152402_S26_CTE": 0.3193425385254147,
+    "GSM8152403_S27_Control": 1.3750166817681038,
+    "GSM8152404_S28_RHI": 0.7986910515047873,
+    "GSM8152405_S30_CTE": 0.14421624700481642,
+    "GSM8152406_S31_Control": 1.4517186310924277,
+    "GSM8152407_S32_RHI": 2.8163544548079984,
+    "GSM8152408_S34_CTE": 2.478221077407723,
+    "GSM8152409_S35_RHI": 0.6568199455889289
+   },
+   "welch_df": 14.636413341360356,
+   "welch_p": 0.11629923621737777,
+   "welch_se": 0.2182454179389972
+  },
+  "Excitatory": {
+   "bh_q_matched_null": 0.32558139534883723,
+   "bh_q_permutation": 0.17678232176782321,
+   "bh_q_qpois_library_offset": 0.0384650997062172,
+   "bh_q_qpois_median_ratio": 0.07547334056326835,
+   "bh_q_welch": 0.15707002943403792,
+   "donors_excluded_lt_min_nuclei": [],
+   "genome_wide_context": {
+    "frac_genes_welch_p_lt_0.05": 0.1902441332323997,
+    "median_log2RR_all_genes": -0.11020292235276352,
+    "n_genes_bh_q_lt_0.05": 0,
+    "pin1_percentile_most_decreased_first_all_genes": 32.96271763815292
+   },
+   "log2RR_median_ratio_welch": -0.24271442262631204,
+   "matched_null": {
+    "expression_decile": 7,
+    "n_genes_in_expression_band": 2113,
+    "n_genes_matched": 1762,
+    "p_lower_tail": 0.2410663641520136,
+    "p_two_sided": 0.32558139534883723,
+    "p_two_sided_expression_band_only": 0.3618732261116367,
+    "pin1_percentile_most_decreased_first": 24.063564131668556,
+    "rule": "genes in PIN1 baseline-expression decile (mean median-ratio log2CPM across CTE+Control donors) with across-donor SD within [0.5x, 2x] of PIN1"
+   },
+   "n_donors_CTE": 11,
+   "n_donors_Control": 8,
+   "n_donors_used_for_size_factors": 28,
+   "n_genes_tested": 21136,
+   "n_permutations": 10000,
+   "nuclei_by_donor": {
+    "GSM8152382_S1_CTE": 1951,
+    "GSM8152383_S2_CTE": 723,
+    "GSM8152384_S3_RHI": 1191,
+    "GSM8152385_S4_CTE": 880,
+    "GSM8152386_S5_RHI": 1489,
+    "GSM8152387_S7_CTE": 642,
+    "GSM8152388_S8_Control": 633,
+    "GSM8152389_S9_Control": 1854,
+    "GSM8152390_S11_RHI": 506,
+    "GSM8152391_S12_RHI": 2324,
+    "GSM8152392_S14_Control": 1451,
+    "GSM8152393_S15_Control": 2462,
+    "GSM8152394_S16_CTE": 1341,
+    "GSM8152395_S17_CTE": 1283,
+    "GSM8152396_S18_Control": 3292,
+    "GSM8152397_S19_RHI": 740,
+    "GSM8152398_S20_CTE": 2425,
+    "GSM8152399_S22_RHI": 1309,
+    "GSM8152400_S23_CTE": 1382,
+    "GSM8152401_S24_Control": 1707,
+    "GSM8152402_S26_CTE": 1236,
+    "GSM8152403_S27_Control": 2371,
+    "GSM8152404_S28_RHI": 588,
+    "GSM8152405_S30_CTE": 2497,
+    "GSM8152406_S31_Control": 1615,
+    "GSM8152407_S32_RHI": 2528,
+    "GSM8152408_S34_CTE": 114,
+    "GSM8152409_S35_RHI": 1506
+   },
+   "permutation_p": 0.17678232176782321,
+   "pin1_mean_log2cpm_CTE": 5.166947993937574,
+   "pin1_mean_log2cpm_Control": 5.4096624165638865,
+   "qpois_library_offset_uncorrected": {
+    "ci95": [
+     -0.6940921494046401,
+     -0.03369501489904112
+    ],
+    "dispersion": 73.1960287107743,
+    "log2RR": -0.36389358215184064,
+    "p": 0.03077207976497376,
+    "se_log2": 0.1684686567616324
+   },
+   "qpois_median_ratio_offset": {
+    "ci95": [
+     -0.543938870179086,
+     0.011618776542541284
+    ],
+    "dispersion": 51.80067485337658,
+    "log2RR": -0.2661600468182724,
+    "p": 0.06037867245061468,
+    "se_log2": 0.14172388946980288
+   },
+   "size_factors_median_ratio": {
+    "GSM8152382_S1_CTE": 1.770378148287403,
+    "GSM8152383_S2_CTE": 0.20999513253276766,
+    "GSM8152384_S3_RHI": 1.4058946315001464,
+    "GSM8152385_S4_CTE": 1.3874793851482692,
+    "GSM8152386_S5_RHI": 2.14722064520136,
+    "GSM8152387_S7_CTE": 1.1442801359796193,
+    "GSM8152388_S8_Control": 0.7910859147529458,
+    "GSM8152389_S9_Control": 1.6844349008265118,
+    "GSM8152390_S11_RHI": 0.08170564097150891,
+    "GSM8152391_S12_RHI": 2.2999547951323835,
+    "GSM8152392_S14_Control": 1.315155814208374,
+    "GSM8152393_S15_Control": 1.84912749359865,
+    "GSM8152394_S16_CTE": 1.9381853593372045,
+    "GSM8152395_S17_CTE": 1.020437980555917,
+    "GSM8152396_S18_Control": 1.3891942212497168,
+    "GSM8152397_S19_RHI": 1.3615072971211706,
+    "GSM8152398_S20_CTE": 1.939879711597774,
+    "GSM8152399_S22_RHI": 1.7463700003253433,
+    "GSM8152400_S23_CTE": 1.4053459041457994,
+    "GSM8152401_S24_Control": 1.836427561631029,
+    "GSM8152402_S26_CTE": 1.688352478933715,
+    "GSM8152403_S27_Control": 1.3506407753835838,
+    "GSM8152404_S28_RHI": 0.1295339081915651,
+    "GSM8152405_S30_CTE": 1.290413765183656,
+    "GSM8152406_S31_Control": 1.064126410659813,
+    "GSM8152407_S32_RHI": 2.0706805763743064,
+    "GSM8152408_S34_CTE": 0.014336900060025482,
+    "GSM8152409_S35_RHI": 1.02294526388076
+   },
+   "welch_df": 16.997633952132883,
+   "welch_p": 0.15707002943403792,
+   "welch_se": 0.16395448924938022
+  },
+  "Inhibitory": {
+   "bh_q_matched_null": 0.32558139534883723,
+   "bh_q_permutation": 0.17473252674732528,
+   "bh_q_qpois_library_offset": 0.0019768003717304805,
+   "bh_q_qpois_median_ratio": 0.0055009396589426425,
+   "bh_q_welch": 0.1453740452717222,
+   "donors_excluded_lt_min_nuclei": [],
+   "genome_wide_context": {
+    "frac_genes_welch_p_lt_0.05": 0.23846364883401922,
+    "median_log2RR_all_genes": -0.16784794752354726,
+    "n_genes_bh_q_lt_0.05": 0,
+    "pin1_percentile_most_decreased_first_all_genes": 34.72153635116598
+   },
+   "log2RR_median_ratio_welch": -0.3145427259329123,
+   "matched_null": {
+    "expression_decile": 7,
+    "n_genes_in_expression_band": 1822,
+    "n_genes_matched": 1390,
+    "p_lower_tail": 0.24658519051042416,
+    "p_two_sided": 0.2796549245147376,
+    "p_two_sided_expression_band_only": 0.2627537026878771,
+    "pin1_percentile_most_decreased_first": 24.60431654676259,
+    "rule": "genes in PIN1 baseline-expression decile (mean median-ratio log2CPM across CTE+Control donors) with across-donor SD within [0.5x, 2x] of PIN1"
+   },
+   "n_donors_CTE": 11,
+   "n_donors_Control": 8,
+   "n_donors_used_for_size_factors": 28,
+   "n_genes_tested": 18225,
+   "n_permutations": 10000,
+   "nuclei_by_donor": {
+    "GSM8152382_S1_CTE": 1304,
+    "GSM8152383_S2_CTE": 825,
+    "GSM8152384_S3_RHI": 945,
+    "GSM8152385_S4_CTE": 616,
+    "GSM8152386_S5_RHI": 583,
+    "GSM8152387_S7_CTE": 300,
+    "GSM8152388_S8_Control": 495,
+    "GSM8152389_S9_Control": 1232,
+    "GSM8152390_S11_RHI": 363,
+    "GSM8152391_S12_RHI": 1333,
+    "GSM8152392_S14_Control": 1021,
+    "GSM8152393_S15_Control": 1710,
+    "GSM8152394_S16_CTE": 827,
+    "GSM8152395_S17_CTE": 589,
+    "GSM8152396_S18_Control": 1555,
+    "GSM8152397_S19_RHI": 555,
+    "GSM8152398_S20_CTE": 1505,
+    "GSM8152399_S22_RHI": 638,
+    "GSM8152400_S23_CTE": 553,
+    "GSM8152401_S24_Control": 1200,
+    "GSM8152402_S26_CTE": 570,
+    "GSM8152403_S27_Control": 1409,
+    "GSM8152404_S28_RHI": 261,
+    "GSM8152405_S30_CTE": 1644,
+    "GSM8152406_S31_Control": 1224,
+    "GSM8152407_S32_RHI": 1249,
+    "GSM8152408_S34_CTE": 69,
+    "GSM8152409_S35_RHI": 1899
+   },
+   "permutation_p": 0.13978602139786023,
+   "pin1_mean_log2cpm_CTE": 4.943283151148932,
+   "pin1_mean_log2cpm_Control": 5.257825877081844,
+   "qpois_library_offset_uncorrected": {
+    "ci95": [
+     -0.7330464679733112,
+     -0.1925028704880476
+    ],
+    "dispersion": 15.983489893790011,
+    "log2RR": -0.4627746692306794,
+    "p": 0.0007907201486921922,
+    "se_log2": 0.1378937748686897
+   },
+   "qpois_median_ratio_offset": {
+    "ci95": [
+     -0.5467071291274783,
+     -0.1170064019808147
+    ],
+    "dispersion": 10.100487433201813,
+    "log2RR": -0.3318567655541465,
+    "p": 0.002466624901661718,
+    "se_log2": 0.10961753243537338
+   },
+   "size_factors_median_ratio": {
+    "GSM8152382_S1_CTE": 1.3918359381168475,
+    "GSM8152383_S2_CTE": 0.8595290913631537,
+    "GSM8152384_S3_RHI": 1.459904698180296,
+    "GSM8152385_S4_CTE": 1.7423056486969395,
+    "GSM8152386_S5_RHI": 0.957707970320554,
+    "GSM8152387_S7_CTE": 0.5792724670957553,
+    "GSM8152388_S8_Control": 1.1218379418917734,
+    "GSM8152389_S9_Control": 1.7761117977613157,
+    "GSM8152390_S11_RHI": 0.1818981797273381,
+    "GSM8152391_S12_RHI": 1.7319647970389078,
+    "GSM8152392_S14_Control": 1.3344558019772434,
+    "GSM8152393_S15_Control": 1.9825578217722684,
+    "GSM8152394_S16_CTE": 1.4122073754723063,
+    "GSM8152395_S17_CTE": 0.8376764009225878,
+    "GSM8152396_S18_Control": 1.1498727760968825,
+    "GSM8152397_S19_RHI": 1.4403914998266583,
+    "GSM8152398_S20_CTE": 1.9580194001558975,
+    "GSM8152399_S22_RHI": 1.7714175311386486,
+    "GSM8152400_S23_CTE": 0.7363706588675771,
+    "GSM8152401_S24_Control": 1.9385103242734767,
+    "GSM8152402_S26_CTE": 1.014202785792597,
+    "GSM8152403_S27_Control": 1.3337386925819625,
+    "GSM8152404_S28_RHI": 0.15566554313058392,
+    "GSM8152405_S30_CTE": 1.53410770304962,
+    "GSM8152406_S31_Control": 1.3064684534482687,
+    "GSM8152407_S32_RHI": 1.2004128256056585,
+    "GSM8152408_S34_CTE": 0.018705886165242686,
+    "GSM8152409_S35_RHI": 1.9994124813373213
+   },
+   "welch_df": 16.94704917523796,
+   "welch_p": 0.11261755133654942,
+   "welch_se": 0.18797346348801217
+  },
+  "Microglia": {
+   "bh_q_matched_null": 0.23083264633140974,
+   "bh_q_permutation": 0.06824317568243175,
+   "bh_q_qpois_library_offset": 0.0011804695345257743,
+   "bh_q_qpois_median_ratio": 0.0030768860614466265,
+   "bh_q_welch": 0.07509986336652968,
+   "donors_excluded_lt_min_nuclei": [
+    "GSM8152383_S2_CTE",
+    "GSM8152390_S11_RHI",
+    "GSM8152404_S28_RHI",
+    "GSM8152408_S34_CTE"
+   ],
+   "genome_wide_context": {
+    "frac_genes_welch_p_lt_0.05": 0.07799628942486085,
+    "median_log2RR_all_genes": -0.12355471573602816,
+    "n_genes_bh_q_lt_0.05": 2,
+    "pin1_percentile_most_decreased_first_all_genes": 12.727272727272727
+   },
+   "log2RR_median_ratio_welch": -0.5826079552058978,
+   "matched_null": {
+    "expression_decile": 4,
+    "n_genes_in_expression_band": 1347,
+    "n_genes_matched": 1080,
+    "p_lower_tail": 0.06567992599444958,
+    "p_two_sided": 0.07770582793709528,
+    "p_two_sided_expression_band_only": 0.14020771513353117,
+    "pin1_percentile_most_decreased_first": 6.481481481481481,
+    "rule": "genes in PIN1 baseline-expression decile (mean median-ratio log2CPM across CTE+Control donors) with across-donor SD within [0.5x, 2x] of PIN1"
+   },
+   "n_donors_CTE": 9,
+   "n_donors_Control": 8,
+   "n_donors_used_for_size_factors": 24,
+   "n_genes_tested": 13475,
+   "n_permutations": 10000,
+   "nuclei_by_donor": {
+    "GSM8152382_S1_CTE": 147,
+    "GSM8152383_S2_CTE": 49,
+    "GSM8152384_S3_RHI": 355,
+    "GSM8152385_S4_CTE": 125,
+    "GSM8152386_S5_RHI": 360,
+    "GSM8152387_S7_CTE": 54,
+    "GSM8152388_S8_Control": 130,
+    "GSM8152389_S9_Control": 551,
+    "GSM8152390_S11_RHI": 43,
+    "GSM8152391_S12_RHI": 1009,
+    "GSM8152392_S14_Control": 385,
+    "GSM8152393_S15_Control": 611,
+    "GSM8152394_S16_CTE": 845,
+    "GSM8152395_S17_CTE": 889,
+    "GSM8152396_S18_Control": 311,
+    "GSM8152397_S19_RHI": 107,
+    "GSM8152398_S20_CTE": 450,
+    "GSM8152399_S22_RHI": 321,
+    "GSM8152400_S23_CTE": 213,
+    "GSM8152401_S24_Control": 509,
+    "GSM8152402_S26_CTE": 209,
+    "GSM8152403_S27_Control": 387,
+    "GSM8152404_S28_RHI": 6,
+    "GSM8152405_S30_CTE": 296,
+    "GSM8152406_S31_Control": 468,
+    "GSM8152407_S32_RHI": 291,
+    "GSM8152408_S34_CTE": 7,
+    "GSM8152409_S35_RHI": 462
+   },
+   "permutation_p": 0.0244975502449755,
+   "pin1_mean_log2cpm_CTE": 4.245532313314239,
+   "pin1_mean_log2cpm_Control": 4.828140268520137,
+   "qpois_library_offset_uncorrected": {
+    "ci95": [
+     -0.9869295314749579,
+     -0.30060017066771155
+    ],
+    "dispersion": 2.3378393369077783,
+    "log2RR": -0.6437648510713347,
+    "p": 0.00023609390690515486,
+    "se_log2": 0.17508402061409345
+   },
+   "qpois_median_ratio_offset": {
+    "ci95": [
+     -0.8509550244972113,
+     -0.23147465316113922
+    ],
+    "dispersion": 1.9046036204453576,
+    "log2RR": -0.5412148388291752,
+    "p": 0.0006153772122893253,
+    "se_log2": 0.15803070697348778
+   },
+   "size_factors_median_ratio": {
+    "GSM8152382_S1_CTE": 0.5679816225782298,
+    "GSM8152384_S3_RHI": 1.4993773455974009,
+    "GSM8152385_S4_CTE": 0.8343273143391212,
+    "GSM8152386_S5_RHI": 1.406785018596826,
+    "GSM8152387_S7_CTE": 0.10774634573456617,
+    "GSM8152388_S8_Control": 0.48524243254555843,
+    "GSM8152389_S9_Control": 1.44011542690977,
+    "GSM8152391_S12_RHI": 2.4028013781168296,
+    "GSM8152392_S14_Control": 0.9439043812008429,
+    "GSM8152393_S15_Control": 1.0311610915990543,
+    "GSM8152394_S16_CTE": 2.34644196529498,
+    "GSM8152395_S17_CTE": 2.694194019009352,
+    "GSM8152396_S18_Control": 1.1251363808217623,
+    "GSM8152397_S19_RHI": 0.6154865766511799,
+    "GSM8152398_S20_CTE": 0.7718832212131811,
+    "GSM8152399_S22_RHI": 2.2166011506338044,
+    "GSM8152400_S23_CTE": 1.2976996918275883,
+    "GSM8152401_S24_Control": 1.4300725714411653,
+    "GSM8152402_S26_CTE": 1.8510181602771607,
+    "GSM8152403_S27_Control": 0.7672063179828367,
+    "GSM8152405_S30_CTE": 0.4303264294216016,
+    "GSM8152406_S31_Control": 0.9072868019924821,
+    "GSM8152407_S32_RHI": 0.6467445392606274,
+    "GSM8152409_S35_RHI": 1.2732183244167627
+   },
+   "welch_df": 14.332180718329282,
+   "welch_p": 0.030039945346611873,
+   "welch_se": 0.24195079710538664
+  },
+  "Oligodendrocyte": {
+   "bh_q_matched_null": 0.23083264633140974,
+   "bh_q_permutation": 0.06824317568243175,
+   "bh_q_qpois_library_offset": 0.00828420200851295,
+   "bh_q_qpois_median_ratio": 0.0055009396589426425,
+   "bh_q_welch": 0.07509986336652968,
+   "donors_excluded_lt_min_nuclei": [
+    "GSM8152408_S34_CTE"
+   ],
+   "genome_wide_context": {
+    "frac_genes_welch_p_lt_0.05": 0.12027018165125582,
+    "median_log2RR_all_genes": -0.05156539126250159,
+    "n_genes_bh_q_lt_0.05": 1,
+    "pin1_percentile_most_decreased_first_all_genes": 7.7775591842088
+   },
+   "log2RR_median_ratio_welch": -0.5505594446899602,
+   "matched_null": {
+    "expression_decile": 5,
+    "n_genes_in_expression_band": 1524,
+    "n_genes_matched": 1212,
+    "p_lower_tail": 0.07502061005770816,
+    "p_two_sided": 0.09233305853256389,
+    "p_two_sided_expression_band_only": 0.09508196721311475,
+    "pin1_percentile_most_decreased_first": 7.425742574257425,
+    "rule": "genes in PIN1 baseline-expression decile (mean median-ratio log2CPM across CTE+Control donors) with across-donor SD within [0.5x, 2x] of PIN1"
+   },
+   "n_donors_CTE": 10,
+   "n_donors_Control": 8,
+   "n_donors_used_for_size_factors": 27,
+   "n_genes_tested": 15249,
+   "n_permutations": 10000,
+   "nuclei_by_donor": {
+    "GSM8152382_S1_CTE": 2286,
+    "GSM8152383_S2_CTE": 64,
+    "GSM8152384_S3_RHI": 969,
+    "GSM8152385_S4_CTE": 253,
+    "GSM8152386_S5_RHI": 227,
+    "GSM8152387_S7_CTE": 157,
+    "GSM8152388_S8_Control": 2553,
+    "GSM8152389_S9_Control": 2157,
+    "GSM8152390_S11_RHI": 995,
+    "GSM8152391_S12_RHI": 2204,
+    "GSM8152392_S14_Control": 1559,
+    "GSM8152393_S15_Control": 854,
+    "GSM8152394_S16_CTE": 1999,
+    "GSM8152395_S17_CTE": 1373,
+    "GSM8152396_S18_Control": 818,
+    "GSM8152397_S19_RHI": 122,
+    "GSM8152398_S20_CTE": 2416,
+    "GSM8152399_S22_RHI": 73,
+    "GSM8152400_S23_CTE": 569,
+    "GSM8152401_S24_Control": 2196,
+    "GSM8152402_S26_CTE": 282,
+    "GSM8152403_S27_Control": 1530,
+    "GSM8152404_S28_RHI": 1523,
+    "GSM8152405_S30_CTE": 482,
+    "GSM8152406_S31_Control": 2231,
+    "GSM8152407_S32_RHI": 1048,
+    "GSM8152408_S34_CTE": 14,
+    "GSM8152409_S35_RHI": 66
+   },
+   "permutation_p": 0.027297270272972702,
+   "pin1_mean_log2cpm_CTE": 4.100326199066659,
+   "pin1_mean_log2cpm_Control": 4.650885643756619,
+   "qpois_library_offset_uncorrected": {
+    "ci95": [
+     -0.9155826189261702,
+     -0.1629865823515499
+    ],
+    "dispersion": 8.607090561195161,
+    "log2RR": -0.5392846006388601,
+    "p": 0.00497052120510777,
+    "se_log2": 0.1919887848404644
+   },
+   "qpois_median_ratio_offset": {
+    "ci95": [
+     -0.8475581045360102,
+     -0.169271243048529
+    ],
+    "dispersion": 6.991322377933985,
+    "log2RR": -0.5084146737922696,
+    "p": 0.0033005637953655853,
+    "se_log2": 0.17303236262435745
+   },
+   "size_factors_median_ratio": {
+    "GSM8152382_S1_CTE": 3.5864758331622246,
+    "GSM8152383_S2_CTE": 0.14623795216390373,
+    "GSM8152384_S3_RHI": 1.2844770516718973,
+    "GSM8152385_S4_CTE": 0.63440123077627,
+    "GSM8152386_S5_RHI": 0.32484612474767766,
+    "GSM8152387_S7_CTE": 0.33374063027335615,
+    "GSM8152388_S8_Control": 4.683759185921967,
+    "GSM8152389_S9_Control": 2.582281806415812,
+    "GSM8152390_S11_RHI": 1.0736182042250562,
+    "GSM8152391_S12_RHI": 2.6060089223818714,
+    "GSM8152392_S14_Control": 1.8358797985451103,
+    "GSM8152393_S15_Control": 0.6930963031834972,
+    "GSM8152394_S16_CTE": 2.585672597351687,
+    "GSM8152395_S17_CTE": 2.3979460902484533,
+    "GSM8152396_S18_Control": 0.6834443345126526,
+    "GSM8152397_S19_RHI": 0.3325026829567576,
+    "GSM8152398_S20_CTE": 2.242470876520622,
+    "GSM8152399_S22_RHI": 0.1388598888027877,
+    "GSM8152400_S23_CTE": 1.550842527978584,
+    "GSM8152401_S24_Control": 2.7772827578254424,
+    "GSM8152402_S26_CTE": 0.8816379286046584,
+    "GSM8152403_S27_Control": 1.2210428143644676,
+    "GSM8152404_S28_RHI": 4.762324887964926,
+    "GSM8152405_S30_CTE": 0.3203285847771308,
+    "GSM8152406_S31_Control": 1.8087201209821413,
+    "GSM8152407_S32_RHI": 1.2632991416933204,
+    "GSM8152409_S35_RHI": 0.06851626237328223
+   },
+   "welch_df": 15.706646395698172,
+   "welch_p": 0.02320825154165956,
+   "welch_se": 0.21892781839121161
+  }
+ },
+ "task_id": "T11210"
+}
