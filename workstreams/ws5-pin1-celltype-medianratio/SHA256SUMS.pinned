@@ -1,0 +1,7 @@
+# Pinned inputs for ws5-pin1-celltype-medianratio (T11210 / G339:T010).
+# Verified by run.sh before any analysis; run.sh fails closed on mismatch.
+# Measured on node001 2026-12-17 and re-verified 2026-12-18.
+8678049850934a38bc80c1d5b627af844b4908be3a1a1fdd58863ecb8f8a3a0d  GSE261807_RAW.tar
+809a7f8b6ee1ad124bfffa218a0d4bf1eef0ee920a37ed5461fd3f9b8883e5d0  GSE157330_counts.csv.gz
+3959d9aa29d4711f353e81c7b1044b34c97128bb072805b0e8cbf92fc187f24e  GSE157330_series_matrix.txt.gz
+dfa509c7b2882ccfba8b71e558fa11406dd56b0a6cf5adc1d8bf7b9e154fb5cc  GSE261807_series_matrix.txt.gz
